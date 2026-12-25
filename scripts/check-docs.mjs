@@ -8,11 +8,14 @@
  *   node scripts/check-docs.mjs
  *
  * Works offline: addresses on other servers are counted but not requested.
+ * Also says whether the release notes are ready for a tag of this version. That
+ * is only a hint, because most versions are never released.
  */
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { releaseNotes } from "./release-notes.mjs";
 
 /** Remove code blocks, in which # starts no heading. @param {string} text */
 const withoutBlocks = (text) =>
@@ -86,6 +89,16 @@ export function checkDocs(root, files) {
   return { problems, local, external };
 }
 
+/** @param {string} version from package.json @param {string} notes */
+export function releaseHint(version, notes) {
+  try {
+    releaseNotes(`v${version}`, version, notes);
+    return `Version ${version} has release notes.`;
+  } catch (error) {
+    return `Version ${version} cannot be tagged yet: ${/** @type {Error} */ (error).message}`;
+  }
+}
+
 function main() {
   const root = fileURLToPath(new URL("..", import.meta.url));
   const files = execFileSync("git", ["ls-files", "-z", "--", "*.md"], {
@@ -101,5 +114,13 @@ function main() {
     console.log(
       `${files.length} Markdown files: ${local} local links are valid, ${external} external links not checked.`,
     );
+  const read = (/** @type {string} */ name) =>
+    readFileSync(path.join(root, name), "utf8");
+  console.log(
+    releaseHint(
+      JSON.parse(read("package.json")).version,
+      read("docs/release-notes.md"),
+    ),
+  );
 }
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) main();

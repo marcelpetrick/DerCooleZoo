@@ -4,7 +4,12 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, expect, test } from "vitest";
-import { anchors, checkDocs, targets } from "../scripts/check-docs.mjs";
+import {
+  anchors,
+  checkDocs,
+  releaseHint,
+  targets,
+} from "../scripts/check-docs.mjs";
 
 let root = "";
 beforeEach(() => {
@@ -76,4 +81,14 @@ test("reports missing files, missing headings and links out of the repository", 
       "docs/a.md: ../../other.md leaves the repository",
     ],
   });
+});
+
+test("says whether the current version is ready for a tag, without failing", () => {
+  const notes = "# Notes\n\n## 0.5.10\n\nFirst.\n";
+  expect(releaseHint("0.5.10", notes)).toBe(
+    "Version 0.5.10 has release notes.",
+  );
+  expect(releaseHint("0.5.11", notes)).toBe(
+    "Version 0.5.11 cannot be tagged yet: docs/release-notes.md has no notes for 0.5.11.",
+  );
 });

@@ -24,9 +24,10 @@ Use `npm run format` before verification to apply Prettier. `npm run lint` check
 formatting without changing files. `npm run typecheck` performs static analysis
 without generating output. `npm run docs` checks that every link and image in the
 Markdown files leads to an existing file and heading; it does not request addresses
-on other servers. `npm test` provides a faster unit/integration feedback
-loop; the full gate additionally collects coverage, builds, runs browser tests,
-and validates the container.
+on other servers. It also prints whether [release-notes.md](release-notes.md) has
+notes for the current version, as a hint that never fails. `npm test` provides a
+faster unit/integration feedback loop; the full local pipeline additionally collects
+coverage, builds, runs browser tests, and validates the container.
 
 `npm run preview` and the browser tests use port 4173. If another program already
 uses it, choose a free one: `ZOO_PORT=4273 npm run e2e`. Outside CI the browser

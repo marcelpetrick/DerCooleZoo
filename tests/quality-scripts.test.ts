@@ -203,4 +203,14 @@ describe("release notes", () => {
         `no notes for ${version}`,
       );
   });
+
+  test("refuse the zip file name of another version", () => {
+    const text = (name: string) => `## 1.2.3\n\nDownload \`${name}\`.\n`;
+    expect(
+      releaseNotes("v1.2.3", "1.2.3", text("DerCooleZoo-v1.2.3.zip")),
+    ).toContain("DerCooleZoo-v1.2.3.zip");
+    expect(() =>
+      releaseNotes("v1.2.3", "1.2.3", text("DerCooleZoo-v1.2.2.zip")),
+    ).toThrow("name the file DerCooleZoo-v1.2.2.zip");
+  });
 });

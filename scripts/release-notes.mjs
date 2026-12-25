@@ -7,7 +7,8 @@
  *   node scripts/release-notes.mjs v1.2.3
  *
  * Fails unless the tag equals the version in package.json and
- * docs/release-notes.md has a section "## 1.2.3" with content.
+ * docs/release-notes.md has a section "## 1.2.3" with content that names no zip
+ * file of another version.
  */
 import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
@@ -27,6 +28,9 @@ export function releaseNotes(tag, version, notes) {
   const text = section?.slice(section.indexOf("\n") + 1).trim();
   if (!section?.includes("\n") || !text)
     throw new Error(`docs/release-notes.md has no notes for ${version}.`);
+  for (const [name] of text.matchAll(/DerCooleZoo-v[\w.-]*?\.zip/g))
+    if (name !== `DerCooleZoo-${tag}.zip`)
+      throw new Error(`The notes for ${version} name the file ${name}.`);
   return `${text}\n`;
 }
 
