@@ -6,5 +6,5 @@ test-results
 reports
 .stryker-tmp
 package-lock.json
-Vision(1).md
+docs/vision.md
 LICENSE

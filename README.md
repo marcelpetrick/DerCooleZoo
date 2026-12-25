@@ -15,8 +15,11 @@ welcome visitors, and turn their tickets and donations into a growing little zoo
 
 [Play in your browser](https://marcelpetrick.github.io/DerCooleZoo/).
 The game starts in German when the browser is set to German, otherwise in
-English. Choose a language before starting, or switch in Settings at any time. The complete version-one requirements and verification are tracked in
-[PLAN.md](PLAN.md) and [the vision audit](docs/vision-status.md).
+English. Choose a language before starting, or switch in Settings at any time.
+
+The complete version-one requirements and verification are tracked in
+[the plan](docs/plan.md) and [the vision audit](docs/vision-status.md); the
+requirements themselves are in [the vision](docs/vision.md) (German).
 
 ![The running zoo game](docs/screenshot.png)
 

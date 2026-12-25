@@ -1,10 +1,10 @@
 # Vision implementation and validation
 
-Source: [Vision(1).md](<../Vision(1).md>). The current delivery target is the
+Source: [vision.md](vision.md). The current delivery target is the
 complete version-one vision, including live German/English switching, cute
 figures, practical in-game help, and visitors who can pass in both directions.
 The earlier English-only MVP deferrals have been superseded by the latest user
-instructions. [PLAN.md](../PLAN.md) is updated in every implementation commit.
+instructions. [plan.md](plan.md) lists the work for each version.
 
 This audit records implemented code, not proof of successful child playtesting.
 Browser, Docker, and remote-deployment results must be read from their actual test
@@ -115,7 +115,8 @@ gestures. Adoption and friendly events have temporary celebrations.
 ## Production and validation
 
 The repository includes the GPLv3 license, strict TypeScript, ESLint/Prettier, unit
-and integration tests, a 95% coverage gate, a production build and a local pipeline.
+and integration tests, a 99% coverage gate, a mutation gate of 80% in GitHub
+Actions, a production build and a local pipeline.
 Renderer tests use Babylon.js's real scene system with NullEngine; browser tests
 are still required to verify actual WebGL rendering and interaction.
 
@@ -134,6 +135,8 @@ the workflow also pulled and smoke-tested its published commit tag. Later change
 must repeat the same release gate.
 
 ## Completion verification
+
+This and the following sections record the results of the named versions.
 
 The complete version-one implementation was pushed as `ba519c5` (`0.4.0`).
 [Actions run 40132364867](https://github.com/marcelpetrick/DerCooleZoo/actions/runs/40132364867)

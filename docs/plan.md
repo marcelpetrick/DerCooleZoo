@@ -1,17 +1,17 @@
 # Der coole Zoo — implementation plan
 
-Source: [Vision(1).md](<Vision(1).md>). Audience: children aged eight and up.
+Source: [vision.md](vision.md). Audience: children aged eight and up.
 A desktop browser game with an isometric world, a visible keeper, and a zoo
 built from scratch. Original procedural artwork; no external proprietary assets.
 
 ## Current delivery scope
 
-Complete the version-one product described in [Vision(1).md](<Vision(1).md>),
+Complete the version-one product described in [vision.md](vision.md),
 including German/English live switching and the remaining simulation and visual
 feedback. The latest instructions supersede the previous English-only MVP scope.
-Make the zoo cute, preserve existing saves, work on main, and update this plan in
-every commit. Three subagents completed localization, simulation, and renderer polish;
-the primary agent integrated them and owns browser acceptance and release.
+Make the zoo cute, preserve existing saves, work on main, and update this plan
+whenever its content changes. The dated sections below record the numbers and the
+gates of their own version; the current gates are listed under Validation policy.
 
 ## Active work: simpler care and enclosures (0.5.0)
 
@@ -91,7 +91,7 @@ substitute for participants.
 ## Delivery sequence
 
 1. Establish TypeScript/Vite, strict checks, formatting, linting, GPLv3,
-   deterministic simulation tests, 95% coverage gates, and `localPipeline.sh`.
+   deterministic simulation tests, coverage gates, and `localPipeline.sh`.
 2. Deliver the playable vertical slice: starter choice, rough land, keeper
    movement and care, opening the gate, visitors, tickets, donations, a bench,
    popcorn, building, local saves, and live German/English switching.
@@ -133,9 +133,10 @@ as section 40 requires. No claims of child playtesting without actual participan
 ## Validation policy
 
 Unit and integration tests exercise real simulation invariants and malformed-save
-recovery. Coverage gates apply to every application TypeScript file, including the
-renderer and UI, with browser coverage merged where necessary. Browser tests use
-real UI controls. Docker checks run the image and request its health and assets.
+recovery. The coverage gate of 99% for statements, branches, functions and lines
+applies to every application TypeScript file, including the renderer and UI. It
+counts unit and integration tests only. On `main`, mutation tests must also detect
+at least 80% of all mutants. Browser tests use real UI controls. Docker checks run the image and request its health and assets.
 Every commit has a version bump and passes the available pipeline first.
 
 ## Additional user requirements

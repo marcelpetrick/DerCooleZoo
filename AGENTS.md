@@ -2,9 +2,10 @@
 
 ## Product scope
 
-- Read `visions.md` before implementing product behavior. It is the source of
+- Read `docs/vision.md` before implementing product behavior. It is the source of
   product requirements. If missing, obtain it from the user; do not invent it.
-- Maintain a requirement-by-requirement implementation and validation plan.
+- Maintain a requirement-by-requirement implementation and validation plan in
+  `docs/plan.md`.
 - Make routine design decisions independently and finish the complete vision.
 - Use a stack similar to AlliumAssault: TypeScript in strict mode, Vite,
   Babylon.js when 3D rendering is needed, Vitest with V8 coverage, and Playwright.
@@ -45,7 +46,7 @@
 ## Completion gate
 
 - Run the `reviewBranch` skill, resolve its findings, then run `githubAbout`.
-- Reconcile every requirement in `visions.md` with the implementation and tests.
+- Reconcile every requirement in `docs/vision.md` with the implementation and tests.
 - Run the complete local pipeline and verify the Docker image actually works.
 - Verify GitHub Actions are green and all intended changes are pushed.
 - Leave a clean working tree and report any unmet requirement honestly.
