@@ -19,19 +19,15 @@ jobs:
     uses: ./.github/workflows/verify.yml
     permissions:
       contents: read
-  pages:
-    name: Deploy GitHub Pages
+  site:
+    name: Prepare GitHub Pages
     needs: verify
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
       contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      pages: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Get the tested website
@@ -51,6 +47,22 @@ jobs:
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: site
+  # A job of its own, so that a failed deployment can be run again. Uploading the
+  # site a second time in the same run would make every further attempt fail.
+  pages:
+    name: Deploy GitHub Pages
+    needs: site
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Check that no newer commit is on main
         id: main
         run: ./scripts/check-newest.sh

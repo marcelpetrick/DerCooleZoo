@@ -3,13 +3,13 @@
 Each released version has a section named exactly like the version in
 `package.json`. The release workflow publishes that section.
 
-## 0.5.33
+## 0.5.34
 
 The first release of Der coole Zoo with a download: a kind, isometric zoo-building
 game for children aged eight and up, in German and English.
 
 [Play in your browser](https://marcelpetrick.github.io/DerCooleZoo/) or download
-`DerCooleZoo-v0.5.33.zip`. The zip file is the complete website for a web server of
+`DerCooleZoo-v0.5.34.zip`. The zip file is the complete website for a web server of
 your own; browsers do not start it by opening `index.html` directly from disk.
 
 ### For players

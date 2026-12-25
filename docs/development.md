@@ -167,8 +167,10 @@ releases. The gates are in the reusable workflow
 
 When all of them succeed on `main`, the pipeline publishes:
 
-1. **Deploy GitHub Pages:** publishes the tested `dist/` together with the badge data
-   using GitHub's Pages deployment action and OIDC permission.
+1. **Prepare and Deploy GitHub Pages:** the first job uploads the tested `dist/`
+   together with the badge data, the second one publishes it using GitHub's Pages
+   deployment action and OIDC permission. If only the deployment fails, run the failed
+   job again.
 2. **Publish GHCR image:** authenticates using
    the short-lived workflow token, and publishes `latest`, the package version,
    and `sha-<full-commit>` tags. The image includes source, license, version, and
@@ -178,15 +180,15 @@ When all of them succeed on `main`, the pipeline publishes:
 Pages and GHCR jobs run only on `main`, never for pull requests. A new push cancels
 the older run of a pull request, but runs on `main` are never cancelled: every
 push there is verified completely. Because an older run can end after a newer one,
-both jobs run `scripts/check-newest.sh` directly before publishing. If `main` has a
+the deployment and the image job run `scripts/check-newest.sh` directly before publishing. If `main` has a
 newer commit by then, they publish nothing and the run shows a notice. After several
 pushes in a row, only the newest commit gets a website and an image; the versions in
 between have no image tag. If the newest commit fails a gate, the last published
 version stays online.
 
 Verification has a timeout and does not require any application secrets. The image
-job alone receives `packages: write`; the Pages job alone receives Pages and OIDC
-permissions.
+job alone receives `packages: write`; the deployment job alone may write to Pages and
+receives the OIDC permission.
 
 The repository's Pages build source must be **GitHub Actions**. The deployment URL
 is <https://marcelpetrick.github.io/DerCooleZoo/>. Relative Vite asset URLs permit
