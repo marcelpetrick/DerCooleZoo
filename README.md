@@ -4,7 +4,7 @@
 [![Play on GitHub Pages](https://img.shields.io/badge/play-GitHub%20Pages-508565)](https://marcelpetrick.github.io/DerCooleZoo/)
 [![License: GPL v3 or later](https://img.shields.io/badge/license-GPLv3%20or%20later-blue.svg)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6.svg)](tsconfig.json)
-[![Coverage gate](https://img.shields.io/badge/coverage%20gate-%E2%89%A595%25-brightgreen.svg)](vite.config.ts)
+[![Coverage gate](https://img.shields.io/badge/coverage%20gate-%E2%89%A599%25-brightgreen.svg)](vite.config.ts)
 [![Container](https://img.shields.io/badge/container-GHCR-2496ed.svg)](https://github.com/marcelpetrick/DerCooleZoo/pkgs/container/dercoolezoo)
 
 An isometric zoo-building browser game for children aged eight and up. Start with
@@ -124,7 +124,7 @@ npx playwright install --with-deps chromium firefox
 
 The pipeline checks formatting, ESLint, strict TypeScript, unit and integration
 tests, coverage, the production build, browser end-to-end tests, and the production
-Docker image. Coverage must reach **95% statements, branches, functions, and lines**
+Docker image. Coverage must reach **99% statements, branches, functions, and lines**
 across application TypeScript. Reports are written to `coverage/`,
 `playwright-report/`, and `test-results/`.
 

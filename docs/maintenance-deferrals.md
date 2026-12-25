@@ -7,8 +7,8 @@ in each maintenance cycle and remove it once it is resolved.
 
 - **Kept:** `typescript` 6.0.3, the newest 6.x release. **Available:** 7.1.2.
 - **Reason:** `typescript-eslint` 8.77.0 is the newest release and declares
-  `typescript >=4.8.4 <6.1.0`. TypeScript 7 would leave the type-aware lint
-  rules on an unsupported compiler.
+  `typescript >=4.8.4 <6.1.0`. TypeScript 7 would leave the linter on an
+  unsupported compiler.
 - **Impact:** none known; `npm audit` reports no advisory for 6.0.3.
 - **Next review:** when `typescript-eslint` supports TypeScript 7.
 

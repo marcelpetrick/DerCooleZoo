@@ -9,8 +9,8 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       include: ["src/**/*.ts"],
-      reporter: ["text", "json", "html"],
-      thresholds: { statements: 95, branches: 95, functions: 95, lines: 95 },
+      reporter: ["text", "json", "json-summary", "html"],
+      thresholds: { statements: 99, branches: 99, functions: 99, lines: 99 },
     },
   },
 });

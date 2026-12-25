@@ -15,7 +15,7 @@ the browser with automatic local saves every ten seconds.
 - A little animal, a big adventure: build and care for your own isometric zoo in
   the browser, with a visible keeper and a kind, coin-powered economy.
 - A TypeScript and Babylon.js zoo simulation with deterministic care and visitor
-  systems, validated browser saves, Firefox/Chromium E2E tests, and a 95% coverage gate.
+  systems, validated browser saves, Firefox/Chromium E2E tests, and a 99% coverage gate.
 
 ## Ten topics
 
@@ -33,5 +33,5 @@ with one animal and zero coins, then models transported food and family visitors
 `src/app.ts` autosaves to browser storage every 10,000 milliseconds, with a reopen
 regression in `tests/app.test.ts`. Age eight is the intended audience specified in
 the vision, not a claim of completed child usability testing. `vite.config.ts`
-enforces the 95% coverage gate, and `playwright.config.ts` targets both browsers.
+enforces the 99% coverage gate, and `playwright.config.ts` targets both browsers.
 `LICENSE` supplies GPLv3. English and German support live switching in `src/app.ts` and paired locale files.

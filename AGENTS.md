@@ -27,7 +27,7 @@
 - Include formatting, linting, TypeScript/static analysis, unit and integration
   tests, coverage, and production builds. Add end-to-end and Docker checks as
   those capabilities become available.
-- Enforce at least 95% coverage for statements, branches, functions, and lines.
+- Enforce at least 99% coverage for statements, branches, functions, and lines.
   Do not weaken thresholds or exclude application logic to pass checks.
 - Mirror the local pipeline in GitHub Actions. Add Docker build and GHCR image
   publication workflows once the local product works.

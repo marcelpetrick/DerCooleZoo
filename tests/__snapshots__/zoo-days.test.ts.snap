@@ -1,0 +1,809 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`a balloon day 1`] = `
+[
+  [
+    "20s seed 1083814273 coins 22 stars 1 revision 1 "welcome" "balloon"",
+    "income 1/0/0 attraction 1 balloon",
+    "goals open",
+    "counters eventIndex:1 eventStarted:20 eventType:5",
+    "keeper 1,5 ready",
+    "raccoon 4,2 idle 67/77.6/73.6/0/72.733",
+    "fan 1,4 wave 67/73.2/78.65/64.1/2.25/40",
+    "mess ",
+  ],
+  [
+    "32s seed 1613448261 coins 23 stars 1 revision 2 "welcome" "coin"",
+    "income 1/1/0 attraction 1 balloon",
+    "goals open",
+    "counters eventIndex:1 eventStarted:20 eventType:5",
+    "keeper 1,5 ready",
+    "raccoon 4,2 sleep 65.2/76.16/72.76/0/71.373",
+    "fan 3,4 watch 74.112/63.6/71.45/59.3/14.25/40",
+    "mess 62:1path",
+  ],
+  [
+    "41s seed 3664477795 coins 25 stars 1 revision 2 "welcome" "coin"",
+    "income 3/1/0 attraction 1 quiet",
+    "goals open",
+    "counters eventIndex:1 eventStarted:20 eventType:5",
+    "keeper 1,5 ready",
+    "raccoon 4,2 idle 63.85/75.08/72.13/0/70.353",
+    "fan 2,4 walk 77.31/56.4/66.05/55.7/23.25/40",
+    "parent 5,4 walk 58.587/70.8/76.85/62.9/5.25/40",
+    "child 3,4 walk 55/70.8/76.85/62.9/5.25/40",
+    "mess 62:1path",
+  ],
+]
+`;
+
+exports[`a birthday day 1`] = `
+[
+  [
+    "20s seed 378494188 coins 22 stars 1 revision 1 "welcome" "birthday"",
+    "income 1/0/0 attraction 1 birthday",
+    "goals open",
+    "counters eventIndex:1 eventStarted:20 eventType:1",
+    "keeper 1,5 ready",
+    "raccoon 4,2 play 67/77.6/100/0/81.533",
+    "fan 1,4 wave 60/73.2/78.65/64.1/2.25/40",
+    "mess ",
+  ],
+  [
+    "32s seed 110225632 coins 22 stars 1 revision 2 "welcome" "birthday"",
+    "income 1/0/0 attraction 1 birthday",
+    "goals open",
+    "counters eventIndex:1 eventStarted:20 eventType:1",
+    "keeper 1,5 ready",
+    "raccoon 4,2 sleep 65.2/76.16/99.16/0/80.173",
+    "fan 6,4 watch 73.532/63.6/71.45/59.3/14.25/40",
+    "mess 51:1path",
+  ],
+  [
+    "41s seed 3699926152 coins 24 stars 1 revision 2 "welcome" "coin"",
+    "income 3/0/0 attraction 1 quiet",
+    "goals open",
+    "counters eventIndex:1 eventStarted:20 eventType:1",
+    "keeper 1,5 ready",
+    "raccoon 4,2 idle 63.85/75.08/98.53/0/79.153",
+    "fan 6,4 walk 74.918/56.4/66.05/55.7/23.25/40",
+    "parent 4,5 walk 54.95/70.8/76.85/62.9/5.25/40",
+    "child 5,5 walk 54.95/70.8/76.85/62.9/5.25/40",
+    "mess 51:1path",
+  ],
+]
+`;
+
+exports[`a busy zoo with helpers, stalls, playgrounds and pigs 1`] = `
+[
+  [
+    "0s seed 42 coins 390 stars 3 revision 3 "hired" "arrival"",
+    "income 0/0/0 attraction 2 quiet",
+    "goals ",
+    "counters adopted:1 enclosure:1",
+    "keeper 1,5 ready",
+    "keeper 1,6 ready",
+    "cleaner 3,3 ready",
+    "gardener 0,6 ready",
+    "vendor 2,6 ready",
+    "pig 4,2 idle 70/80/75/0/70.313",
+    "pig 8,6 idle 70/80/75/0/75",
+    "mess ",
+  ],
+  [
+    "15s seed 42 coins 397 stars 3 revision 4 "done" "goal"",
+    "income 0/0/0 attraction 2 quiet",
+    "goals open secondAnimal stars",
+    "counters adopted:1 enclosure:1 walk:1",
+    "keeper 1,5 ready",
+    "keeper 1,6 ready",
+    "cleaner 3,3 ready",
+    "gardener 1,4 clear",
+    "vendor 2,4 ready",
+    "pig 4,2 idle 67.75/78.2/73.95/0/68.719",
+    "pig 8,6 idle 67.75/78.2/73.95/0/73.3",
+    "mess ",
+  ],
+  [
+    "30s seed 42 coins 397 stars 3 revision 4 "done" "goal"",
+    "income 0/0/0 attraction 2 quiet",
+    "goals open secondAnimal stars",
+    "counters adopted:1 enclosure:1 walk:1",
+    "keeper 1,5 ready",
+    "keeper 1,6 ready",
+    "cleaner 3,3 ready",
+    "gardener 1,4 clear",
+    "vendor 2,4 ready",
+    "pig 4,2 sleep 65.5/76.4/72.9/0/67.125",
+    "pig 8,6 idle 65.5/76.4/72.9/0/71.6",
+    "mess ",
+  ],
+  [
+    "45s seed 2479403867 coins 398 stars 3 revision 6 "feed" "goal"",
+    "income 0/0/0 attraction 2 quiet",
+    "goals open secondAnimal stars feed",
+    "counters adopted:1 enclosure:1 feed:1 walk:2",
+    "keeper 1,5 ready",
+    "keeper 5,7 feed",
+    "cleaner 3,3 ready",
+    "gardener 10,2 clear",
+    "vendor 2,4 ready",
+    "pig 4,2 eat 98.95/99.16/71.85/1/84.363",
+    "pig 8,7 play 63.25/74.6/71.85/0/69.9",
+    "mess ",
+  ],
+  [
+    "60s seed 3699926152 coins 393 stars 3 revision 21 "walk" "sunny"",
+    "income 2/0/0 attraction 2 sunny",
+    "goals open secondAnimal stars feed clear",
+    "counters adopted:1 clean:1 clear:5 enclosure:1 eventIndex:1 eventStarted:60 eventType:2 feed:2 walk:6",
+    "keeper 1,5 ready",
+    "keeper 7,5 clean",
+    "cleaner 5,6 clean",
+    "gardener 10,1 clear",
+    "vendor 3,5 walk",
+    "pig 4,2 idle 96.7/97.36/70.8/0/82.769",
+    "pig 8,7 idle 98.088/98.47/70.8/0/86.119",
+    "parent 5,4 watch 60.028/68.8/75.35/61.9/7.75/45",
+    "child 4,4 watch 59.15/68.8/75.35/61.9/7.75/45",
+    "mess 36:2bin 92:1",
+  ],
+  [
+    "75s seed 3562223158 coins 399 stars 3 revision 31 "clear" "coin"",
+    "income 2/1/5 attraction 2 sunny",
+    "goals open secondAnimal stars feed clear",
+    "counters adopted:1 clean:2 clear:11 enclosure:1 eventIndex:1 eventStarted:60 eventType:2 feed:2 happy:2 walk:9",
+    "keeper 1,6 ready",
+    "keeper 0,4 clean",
+    "cleaner 1,4 clean",
+    "gardener 9,2 clear",
+    "vendor 4,4 walk",
+    "pig 4,3 idle 94.45/95.56/69.75/0/81.175",
+    "pig 10,8 idle 95.838/96.67/69.75/0/84.419",
+    "parent 5,5 watch 99.541/93.8/73.85/55.9/22.75/47.85",
+    "child 6,5 jump 87.525/91.8/76.35/100/22.75/48.05",
+    "mess 92:1",
+  ],
+  [
+    "90s seed 420590723 coins 401 stars 3 revision 38 "clear" "coin"",
+    "income 4/1/5 attraction 2 quiet",
+    "goals open secondAnimal stars feed clear",
+    "counters adopted:1 clean:4 clear:13 enclosure:1 eventIndex:1 eventStarted:60 eventType:2 feed:2 happy:2 walk:11",
+    "keeper 1,6 ready",
+    "keeper 7,6 clean",
+    "cleaner 8,6 walk",
+    "gardener 0,1 clear",
+    "vendor 3,3 ready",
+    "pig 4,3 sleep 92.2/93.76/68.7/0/79.581",
+    "pig 9,9 idle 93.588/94.87/68.7/0/85.719",
+    "parent 1,4 watch 100/81.8/79.85/49.9/37.75/49.35",
+    "child 4,5 sit 93.038/79.8/77.35/95.525/37.75/49.15",
+    "parent 4,4 watch 57.059/68.8/75.35/61.9/7.75/45",
+    "child 3,4 watch 54.65/68.8/75.35/61.9/7.75/45",
+    "mess 61:1path",
+  ],
+]
+`;
+
+exports[`a family day 1`] = `
+[
+  [
+    "20s seed 1083814273 coins 22 stars 1 revision 1 "welcome" "family"",
+    "income 1/0/0 attraction 1 family",
+    "goals open",
+    "counters eventIndex:1 eventStarted:20 eventType:3",
+    "keeper 1,5 ready",
+    "raccoon 4,2 idle 67/77.6/73.6/0/72.733",
+    "fan 1,4 watch 60/73.2/78.65/64.1/2.25/50",
+    "mess ",
+  ],
+  [
+    "32s seed 1613448261 coins 23 stars 1 revision 2 "welcome" "coin"",
+    "income 1/1/0 attraction 1 family",
+    "goals open",
+    "counters eventIndex:1 eventStarted:20 eventType:3",
+    "keeper 1,5 ready",
+    "raccoon 4,2 sleep 65.2/76.16/72.76/0/71.373",
+    "fan 3,4 watch 67.112/63.6/71.45/59.3/14.25/50",
+    "mess 62:1path",
+  ],
+  [
+    "41s seed 3664477795 coins 25 stars 1 revision 2 "welcome" "coin"",
+    "income 3/1/0 attraction 1 quiet",
+    "goals open",
+    "counters eventIndex:1 eventStarted:20 eventType:3",
+    "keeper 1,5 ready",
+    "raccoon 4,2 idle 63.85/75.08/72.13/0/70.353",
+    "fan 2,4 walk 70.31/56.4/66.05/55.7/23.25/50",
+    "parent 5,4 walk 58.587/70.8/76.85/62.9/5.25/55",
+    "child 3,4 walk 55/70.8/76.85/62.9/5.25/55",
+    "mess 62:1path",
+  ],
+]
+`;
+
+exports[`a photo day 1`] = `
+[
+  [
+    "20s seed 1083814273 coins 22 stars 1 revision 1 "welcome" "photo"",
+    "income 1/0/0 attraction 1 photo",
+    "goals open",
+    "counters eventIndex:1 eventStarted:20 eventType:4",
+    "keeper 1,5 ready",
+    "raccoon 4,2 idle 67/77.6/73.6/0/72.733",
+    "fan 1,4 watch 60/73.2/78.65/64.1/2.25/40",
+    "mess ",
+  ],
+  [
+    "32s seed 1613448261 coins 23 stars 1 revision 2 "welcome" "coin"",
+    "income 1/1/0 attraction 1 photo",
+    "goals open",
+    "counters eventIndex:1 eventStarted:20 eventType:4",
+    "keeper 1,5 ready",
+    "raccoon 4,2 sleep 65.2/76.16/72.76/0/71.373",
+    "fan 3,4 watch 69.862/63.6/71.45/59.3/14.25/40",
+    "mess 62:1path",
+  ],
+  [
+    "41s seed 3664477795 coins 25 stars 1 revision 2 "welcome" "coin"",
+    "income 3/1/0 attraction 1 quiet",
+    "goals open",
+    "counters eventIndex:1 eventStarted:20 eventType:4",
+    "keeper 1,5 ready",
+    "raccoon 4,2 idle 63.85/75.08/72.13/0/70.353",
+    "fan 2,4 walk 74.185/56.4/66.05/55.7/23.25/40",
+    "parent 5,4 walk 59.962/70.8/76.85/62.9/5.25/40",
+    "child 3,4 walk 55/70.8/76.85/62.9/5.25/40",
+    "mess 62:1path",
+  ],
+]
+`;
+
+exports[`a school day 1`] = `
+[
+  [
+    "20s seed 1083814273 coins 22 stars 1 revision 1 "welcome" "school"",
+    "income 1/0/0 attraction 1 school",
+    "goals open",
+    "counters eventIndex:1 eventStarted:20 eventType:0",
+    "keeper 1,5 ready",
+    "raccoon 4,2 idle 67/77.6/73.6/0/72.733",
+    "fan 1,4 watch 60/73.2/78.65/64.1/2.25/40",
+    "mess ",
+  ],
+  [
+    "32s seed 1613448261 coins 23 stars 1 revision 2 "welcome" "coin"",
+    "income 1/1/0 attraction 1 school",
+    "goals open",
+    "counters eventIndex:1 eventStarted:20 eventType:0",
+    "keeper 1,5 ready",
+    "raccoon 4,2 sleep 65.2/76.16/72.76/0/71.373",
+    "fan 3,4 watch 67.112/63.6/71.45/59.3/14.25/40",
+    "mess 62:1path",
+  ],
+  [
+    "41s seed 3699926152 coins 26 stars 1 revision 2 "walk" "coin"",
+    "income 4/1/0 attraction 1 quiet",
+    "goals open",
+    "counters eventIndex:1 eventStarted:20 eventType:0",
+    "keeper 1,6 walk",
+    "raccoon 4,2 idle 63.85/75.08/72.13/0/70.353",
+    "fan 1,5 walk 70.21/56.4/66.05/55.7/23.25/40",
+    "parent 3,5 watch 57.67/70.8/76.85/62.9/5.25/40",
+    "child 6,4 walk 55/70.8/76.85/62.9/5.25/40",
+    "child 5,5 walk 54.95/70.8/76.85/62.9/5.25/40",
+    "mess 62:1path",
+  ],
+]
+`;
+
+exports[`a sunny day 1`] = `
+[
+  [
+    "20s seed 1083814273 coins 22 stars 1 revision 1 "welcome" "sunny"",
+    "income 1/0/0 attraction 1 sunny",
+    "goals open",
+    "counters eventIndex:1 eventStarted:20 eventType:2",
+    "keeper 1,5 ready",
+    "raccoon 4,2 idle 67/77.6/73.6/0/72.733",
+    "fan 1,4 watch 60/73.2/78.65/64.1/2.25/40",
+    "mess ",
+  ],
+  [
+    "32s seed 1921058495 coins 25 stars 1 revision 2 "welcome" "coin"",
+    "income 3/1/0 attraction 1 sunny",
+    "goals open",
+    "counters eventIndex:1 eventStarted:20 eventType:2",
+    "keeper 1,5 ready",
+    "raccoon 4,2 sleep 65.2/76.16/72.76/0/71.373",
+    "fan 3,4 watch 67.112/63.6/71.45/59.3/14.25/40",
+    "parent 1,4 watch 54.55/73.2/78.65/64.1/2.25/40",
+    "child 0,4 watch 55/73.2/78.65/64.1/2.25/40",
+    "mess 62:1path",
+  ],
+  [
+    "41s seed 3699926152 coins 25 stars 1 revision 3 "done" "coin"",
+    "income 3/1/0 attraction 1 quiet",
+    "goals open",
+    "counters eventIndex:1 eventStarted:20 eventType:2 walk:1",
+    "keeper 1,6 ready",
+    "raccoon 5,1 idle 63.85/75.08/72.13/0/70.353",
+    "fan 3,5 walk 67.112/56.4/66.05/55.7/23.25/40",
+    "parent 7,5 watch 58.473/66/73.25/60.5/11.25/40",
+    "child 6,5 watch 54.3/66/73.25/60.5/11.25/40",
+    "mess 62:1path",
+  ],
+]
+`;
+
+exports[`the first minutes of a new zoo 1`] = `
+[
+  [
+    "0s seed 42 coins 0 stars 1 revision 1 "welcome" "welcome"",
+    "income 0/0/0 attraction 1 quiet",
+    "goals ",
+    "counters ",
+    "keeper 1,5 ready",
+    "goat 4,2 idle 70/80/75/0/75",
+    "mess ",
+  ],
+  [
+    "40s seed 955863294 coins 7 stars 2 revision 7 "done" "coin"",
+    "income 1/0/0 attraction 1 quiet",
+    "goals clear repair feed stars open",
+    "counters clear:1 feed:1 repair:1 repaired:1 walk:2",
+    "keeper 4,4 ready",
+    "goat 5,1 idle 95.95/96.76/72.2/0/85.303",
+    "fan 2,4 watch 55/71.6/77.45/63.3/4.25/40",
+    "mess 28:1",
+  ],
+  [
+    "60s seed 4080598076 coins 9 stars 2 revision 10 "done" "school"",
+    "income 3/0/0 attraction 1 school",
+    "goals clear repair feed stars open",
+    "counters clear:1 eventIndex:1 eventStarted:60 eventType:0 feed:1 repair:1 repaired:1 walk:3",
+    "keeper 4,3 ready",
+    "goat 4,1 idle 92.95/94.36/70.8/0/83.037",
+    "fan 3,5 watch 63.398/55.6/65.45/55.3/24.25/40",
+    "parent 2,5 watch 58.6/70/76.25/62.5/6.25/40",
+    "child 5,5 watch 60.396/70/76.25/62.5/6.25/40",
+    "mess 28:1 48:1path 49:1entrance",
+  ],
+  [
+    "80s seed 420590723 coins 12 stars 2 revision 10 "done" "coin"",
+    "income 6/0/0 attraction 1 quiet",
+    "goals clear repair feed stars open",
+    "counters clear:1 eventIndex:1 eventStarted:60 eventType:0 feed:1 repair:1 repaired:1 walk:3",
+    "keeper 4,3 ready",
+    "goat 4,2 idle 89.95/91.96/69.4/0/80.77",
+    "parent 3,5 watch 56.2/54/64.25/54.5/26.25/40",
+    "child 5,4 watch 75.183/54/64.25/54.5/26.25/40",
+    "parent 3,4 watch 59.867/68.4/75.05/61.7/8.25/40",
+    "child 7,4 watch 54.3/68.4/75.05/61.7/8.25/40",
+    "child 2,5 watch 54.908/68.4/75.05/61.7/8.25/40",
+    "mess 28:1 48:1path 49:1entrance",
+  ],
+  [
+    "100s seed 4208939882 coins 13 stars 2 revision 11 "done" "coin"",
+    "income 7/0/0 attraction 1 quiet",
+    "goals clear repair feed stars open",
+    "counters clear:1 eventIndex:1 eventStarted:60 eventType:0 feed:1 happy:1 repair:1 repaired:1 walk:3",
+    "keeper 4,3 ready",
+    "goat 3,1 idle 86.95/89.56/68/0/78.503",
+    "parent 2,5 watch 57.267/52.4/63.05/53.7/28.25/40",
+    "child 3,4 watch 57.333/52.4/63.05/53.7/28.25/40",
+    "child 3,5 watch 56.585/52.4/63.05/53.7/28.25/40",
+    "fan 4,4 watch 57.325/66.8/73.85/60.9/10.25/40",
+    "mess 28:1 48:1path 49:1entrance 54:1path",
+  ],
+  [
+    "120s seed 657804912 coins 15 stars 2 revision 15 "done" "photo"",
+    "income 9/0/0 attraction 1 photo",
+    "goals clear repair feed stars open",
+    "counters clear:1 eventIndex:2 eventStarted:120 eventType:4 feed:1 happy:1 repair:1 repaired:1 walk:3",
+    "keeper 4,3 ready",
+    "goat 4,1 idle 83.95/87.16/66.6/0/76.237",
+    "child 3,4 watch 62.021/36.4/51.05/45.7/48.25/40",
+    "fan 2,4 watch 63.375/50.8/61.85/52.9/30.25/40",
+    "parent 3,5 watch 62.046/65.2/72.65/60.1/12.25/40",
+    "child 6,5 watch 61.431/65.2/72.65/60.1/12.25/40",
+    "mess 28:1 48:2path 49:2entrance 54:1path 63:1path 65:1path",
+  ],
+]
+`;
+
+exports[`the plan of a ready-made earth home of size 4 1`] = `
+{
+  "added": [
+    "10,10|10,9 highfence",
+    "10,5|10,6 highfence",
+    "11,10|11,9 highfence",
+    "11,5|11,6 highfence",
+    "11,6|12,6 highfence",
+    "11,7|12,7 highfence",
+    "11,8|12,8 highfence",
+    "11,9|12,9 highfence",
+    "7,6|8,6 gate",
+    "7,7|8,7 highfence",
+    "7,8|8,8 highfence",
+    "7,9|8,9 highfence",
+    "8,10|8,9 highfence",
+    "8,5|8,6 highfence",
+    "9,10|9,9 highfence",
+    "9,5|9,6 highfence",
+  ],
+  "coins": 75,
+  "plan": [
+    "earth earth earth earth+trough",
+    "earth earth earth earth",
+    "earth earth earth earth",
+    "earth+shelter earth earth earth+feeder",
+  ],
+}
+`;
+
+exports[`the plan of a ready-made earth home of size 4 2`] = `
+[
+  "rabbit",
+  "guinea",
+  "goat",
+  "pig",
+  "raccoon",
+  "fox",
+]
+`;
+
+exports[`the plan of a ready-made grass home of size 3 1`] = `
+{
+  "added": [
+    "10,5|10,6 highfence",
+    "10,6|11,6 highfence",
+    "10,7|11,7 highfence",
+    "10,8|10,9 highfence",
+    "10,8|11,8 highfence",
+    "7,6|8,6 gate",
+    "7,7|8,7 highfence",
+    "7,8|8,8 highfence",
+    "8,5|8,6 highfence",
+    "8,8|8,9 highfence",
+    "9,5|9,6 highfence",
+    "9,8|9,9 highfence",
+  ],
+  "coins": 85,
+  "plan": [
+    "grass grass grass",
+    "grass grass grass+trough",
+    "grass grass+shelter grass+feeder",
+  ],
+}
+`;
+
+exports[`the plan of a ready-made grass home of size 3 2`] = `
+[
+  "rabbit",
+  "guinea",
+  "goat",
+  "raccoon",
+  "fox",
+  "zebra",
+  "giraffe",
+]
+`;
+
+exports[`the plan of a ready-made sand home of size 3 1`] = `
+{
+  "added": [
+    "10,5|10,6 highfence",
+    "10,6|11,6 highfence",
+    "10,7|11,7 highfence",
+    "10,8|10,9 highfence",
+    "10,8|11,8 highfence",
+    "7,6|8,6 gate",
+    "7,7|8,7 highfence",
+    "7,8|8,8 highfence",
+    "8,5|8,6 highfence",
+    "8,8|8,9 highfence",
+    "9,5|9,6 highfence",
+    "9,8|9,9 highfence",
+  ],
+  "coins": 85,
+  "plan": [
+    "sand sand sand",
+    "sand sand sand+trough",
+    "sand sand+shelter sand+feeder",
+  ],
+}
+`;
+
+exports[`the plan of a ready-made sand home of size 3 2`] = `
+[
+  "rabbit",
+  "guinea",
+  "goat",
+  "raccoon",
+  "fox",
+  "tortoise",
+  "meerkat",
+  "giraffe",
+  "camel",
+  "kangaroo",
+]
+`;
+
+exports[`the plan of a ready-made snow home of size 4 1`] = `
+{
+  "added": [
+    "10,10|10,9 highfence",
+    "10,5|10,6 highfence",
+    "11,10|11,9 highfence",
+    "11,5|11,6 highfence",
+    "11,6|12,6 highfence",
+    "11,7|12,7 highfence",
+    "11,8|12,8 highfence",
+    "11,9|12,9 highfence",
+    "7,6|8,6 gate",
+    "7,7|8,7 highfence",
+    "7,8|8,8 highfence",
+    "7,9|8,9 highfence",
+    "8,10|8,9 highfence",
+    "8,5|8,6 highfence",
+    "9,10|9,9 highfence",
+    "9,5|9,6 highfence",
+  ],
+  "coins": 75,
+  "plan": [
+    "snow snow snow snow+trough",
+    "snow snow snow water",
+    "rock snow water water",
+    "snow+shelter water water snow+feeder",
+  ],
+}
+`;
+
+exports[`the plan of a ready-made snow home of size 4 2`] = `
+[
+  "rabbit",
+  "guinea",
+  "goat",
+  "raccoon",
+  "fox",
+  "penguin",
+]
+`;
+
+exports[`the plan of a ready-made tropical home of size 3 1`] = `
+{
+  "added": [
+    "10,5|10,6 highfence",
+    "10,6|11,6 highfence",
+    "10,7|11,7 highfence",
+    "10,8|10,9 highfence",
+    "10,8|11,8 highfence",
+    "7,6|8,6 gate",
+    "7,7|8,7 highfence",
+    "7,8|8,8 highfence",
+    "8,5|8,6 highfence",
+    "8,8|8,9 highfence",
+    "9,5|9,6 highfence",
+    "9,8|9,9 highfence",
+  ],
+  "coins": 85,
+  "plan": [
+    "tropical tropical tropical+flowers",
+    "tropical tropical tropical+trough",
+    "rock tropical+shelter tropical+feeder",
+  ],
+}
+`;
+
+exports[`the plan of a ready-made tropical home of size 3 2`] = `
+[
+  "rabbit",
+  "guinea",
+  "goat",
+  "raccoon",
+  "fox",
+  "iguana",
+  "parrot",
+]
+`;
+
+exports[`the plan of a ready-made tropical home of size 4 1`] = `
+{
+  "added": [
+    "10,10|10,9 highfence",
+    "10,5|10,6 highfence",
+    "11,10|11,9 highfence",
+    "11,5|11,6 highfence",
+    "11,6|12,6 highfence",
+    "11,7|12,7 highfence",
+    "11,8|12,8 highfence",
+    "11,9|12,9 highfence",
+    "7,6|8,6 gate",
+    "7,7|8,7 highfence",
+    "7,8|8,8 highfence",
+    "7,9|8,9 highfence",
+    "8,10|8,9 highfence",
+    "8,5|8,6 highfence",
+    "9,10|9,9 highfence",
+    "9,5|9,6 highfence",
+  ],
+  "coins": 75,
+  "plan": [
+    "tropical tropical tropical tropical+trough",
+    "tropical tropical tropical tropical",
+    "rock tropical tropical tropical+flowers",
+    "tropical+shelter tropical tropical tropical+feeder",
+  ],
+}
+`;
+
+exports[`the plan of a ready-made tropical home of size 4 2`] = `
+[
+  "rabbit",
+  "guinea",
+  "goat",
+  "raccoon",
+  "fox",
+  "iguana",
+  "parrot",
+]
+`;
+
+exports[`the plan of a ready-made water home of size 3 1`] = `
+{
+  "added": [
+    "10,5|10,6 highfence",
+    "10,6|11,6 highfence",
+    "10,7|11,7 highfence",
+    "10,8|10,9 highfence",
+    "10,8|11,8 highfence",
+    "7,6|8,6 gate",
+    "7,7|8,7 highfence",
+    "7,8|8,8 highfence",
+    "8,5|8,6 highfence",
+    "8,8|8,9 highfence",
+    "9,5|9,6 highfence",
+    "9,8|9,9 highfence",
+  ],
+  "coins": 85,
+  "plan": [
+    "water water water",
+    "grass water grass+trough",
+    "water grass+shelter grass+feeder",
+  ],
+}
+`;
+
+exports[`the plan of a ready-made water home of size 3 2`] = `
+[
+  "rabbit",
+  "guinea",
+  "goat",
+  "raccoon",
+  "fox",
+  "otter",
+  "flamingo",
+  "zebra",
+  "giraffe",
+  "crocodile",
+]
+`;
+
+exports[`the plan of a ready-made water home of size 4 1`] = `
+{
+  "added": [
+    "10,10|10,9 highfence",
+    "10,5|10,6 highfence",
+    "11,10|11,9 highfence",
+    "11,5|11,6 highfence",
+    "11,6|12,6 highfence",
+    "11,7|12,7 highfence",
+    "11,8|12,8 highfence",
+    "11,9|12,9 highfence",
+    "7,6|8,6 gate",
+    "7,7|8,7 highfence",
+    "7,8|8,8 highfence",
+    "7,9|8,9 highfence",
+    "8,10|8,9 highfence",
+    "8,5|8,6 highfence",
+    "9,10|9,9 highfence",
+    "9,5|9,6 highfence",
+  ],
+  "coins": 75,
+  "plan": [
+    "grass grass water grass+trough",
+    "grass grass water water",
+    "grass water water water",
+    "grass+shelter water water grass+feeder",
+  ],
+}
+`;
+
+exports[`the plan of a ready-made water home of size 4 2`] = `
+[
+  "rabbit",
+  "guinea",
+  "goat",
+  "raccoon",
+  "fox",
+  "otter",
+  "flamingo",
+  "zebra",
+  "giraffe",
+  "crocodile",
+  "elephant",
+  "hippo",
+]
+`;
+
+exports[`ticket price 1 sets the pace of arrivals 1`] = `
+{
+  "arrivals": [
+    "18s +1",
+    "36s +2",
+    "54s +1",
+  ],
+  "tickets": 4,
+}
+`;
+
+exports[`ticket price 6 sets the pace of arrivals 1`] = `
+{
+  "arrivals": [],
+  "tickets": 0,
+}
+`;
+
+exports[`ticket price 12 sets the pace of arrivals 1`] = `
+{
+  "arrivals": [],
+  "tickets": 0,
+}
+`;
+
+exports[`what every species thinks of the starter enclosure 1`] = `
+[
+  "rabbit: happy | 75%",
+  "guinea: happy | 75%",
+  "goat: happy | 75%",
+  "pig: terrain | 70.313%",
+  "raccoon: happy | 75%",
+  "fox: happy | 75%",
+  "otter: terrain water | 65.625%",
+  "flamingo: terrain water | 65.625%",
+  "iguana: terrain shelter plants rocks | 56.25%",
+  "tortoise: terrain shelter | 65.625%",
+  "meerkat: terrain shelter | 65.625%",
+  "parrot: terrain shelter plants | 60.938%",
+  "zebra: fence shelter | 65.625%",
+  "giraffe: fence shelter | 65.625%",
+  "camel: terrain fence shelter | 60.938%",
+  "kangaroo: terrain fence shelter | 60.938%",
+  "crocodile: terrain water fence shelter | 56.25%",
+  "penguin: terrain water fence shelter rocks | 51.563%",
+  "elephant: space fence shelter | 60.938%",
+  "hippo: space terrain water fence shelter | 51.563%",
+]
+`;
+
+exports[`wild land always grows the same way 1`] = `
+[
+  "s.wT..wr..T..wr.",
+  "wTr......wwr....",
+  ".......srrwwwwww",
+  ".rw..s....ww..rw",
+  "w..w.w....w..w.r",
+  ".s.w....s.r.w.w.",
+  "..w...w..wr..ws.",
+  "r......wwTr.....",
+  "ww.......srTTwww",
+  "..Tw..rw..sw..sw",
+  "...T.sw.w.s..w.r",
+  "w....T.w..s.w.w.",
+  ".ws..ws..w...w..",
+  "....wwwwwr......",
+  "TTwww......srTww",
+  "w..Tw..w...Tw..T",
+]
+`;

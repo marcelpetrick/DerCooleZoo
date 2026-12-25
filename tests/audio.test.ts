@@ -316,3 +316,51 @@ test("five distinct original tunes skip immediately and all respect music mute",
   }
   audio.dispose();
 });
+
+test("every cue and tune keeps its exact notes", async () => {
+  const { species } = await import("../src/catalog");
+  const { context, oscillators, gains } = fakeContext();
+  const audio = createAudio();
+  audio.unlock();
+  /** Pitch, slide, waveform, start, stop and loudness of the newest notes. */
+  const played = (from: number) =>
+    oscillators.slice(from).map((note, i) => {
+      const envelope = gains[2 + from + i].gain;
+      const numbers = [
+        ...note.frequency.setValueAtTime.mock.calls[0],
+        ...note.frequency.linearRampToValueAtTime.mock.calls[0],
+        note.start.mock.calls[0][0],
+        note.stop.mock.calls[0][0],
+        ...envelope.setValueAtTime.mock.calls[0],
+        ...envelope.linearRampToValueAtTime.mock.calls[0],
+        ...envelope.exponentialRampToValueAtTime.mock.calls[0],
+      ];
+      return `${note.type} ${numbers.map((n) => Number(n.toFixed(4))).join(" ")}`;
+    });
+  const sounds: Record<string, string[]> = {};
+  for (const id of [
+    ...["coin", "ticket", "arrival", "built", "build", "clean", "done"],
+    ...["animal", "popcorn", "goal", "expansion", "select", "nav", "tap"],
+    ...["feed", "water", "pet", "clear", "repair", "buy", "food", "error"],
+    ...["save", "unlock", "walk", "fence", "remove", "hire", "laugh"],
+    ...["school", "birthday", "sunny", "family", "photo", "balloon"],
+    ...species.map((s) => `animal:${s.id}`),
+  ]) {
+    const from = oscillators.length;
+    audio.update(1, 0, id);
+    sounds[id] = played(from);
+  }
+  expect(sounds).toMatchSnapshot();
+  const tunes: string[][] = [];
+  for (let track = 0; track < musicTracksCount; track++) {
+    const from = oscillators.length;
+    // The tune starts at once; every beat then follows on the audio clock.
+    for (let beat = 0; beat < 400; beat++) {
+      context.currentTime = track * 100 + beat * 0.05;
+      audio.update(0, 1, "", track);
+    }
+    tunes.push(played(from));
+  }
+  expect(tunes).toMatchSnapshot();
+  audio.dispose();
+});

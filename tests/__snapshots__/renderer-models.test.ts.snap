@@ -1,0 +1,1408 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`a new animal arrives by van, hops out of its crate and the van drives on 1`] = `
+[
+  "transporter-body | #80b6ad | at 0 0.4 0 | size 1.5 0.7 0.75 | 24 points",
+  "transporter-cabin | #efc779 | at -0.6 0.75 0 | size 0.5 0.55 0.75 | 24 points",
+  "transporter-window | #d9f0ed | at -0.64 0.8 -0.39 | size 0.3 0.24 0.025 | 24 points",
+  "transporter-wheel | #4f655c | at -0.5 0.14 -0.4 | size 0.3 0.3 0.12 | 231 points",
+  "transporter-wheel | #4f655c | at -0.5 0.14 0.4 | size 0.3 0.3 0.12 | 231 points",
+  "transporter-wheel | #4f655c | at 0.5 0.14 -0.4 | size 0.3 0.3 0.12 | 231 points",
+  "transporter-wheel | #4f655c | at 0.5 0.14 0.4 | size 0.3 0.3 0.12 | 231 points",
+]
+`;
+
+exports[`a new animal arrives by van, hops out of its crate and the van drives on 2`] = `
+[
+  "0s | van -1.5 0 4 | crate 1.5 0.3 4 size 1 | goat 0.001",
+  "1s | van -0.4 0 4 | crate 1.5 0.3 4 size 1 | goat 0.001",
+  "2s | van 0.7 0 4 | crate 1.5 0.3 4 size 1 | goat 0.001",
+  "2.5s | van 0.7 0 4 | crate 2.75 0.7 2.5 size 1 | goat 0.001",
+  "3s | van 0.7 0 4 | crate 4 0.3 1 size 1 | goat 0.001",
+  "3.5s | van 0.7 0 4 | crate 4 0.3 1 size 0.5 | goat 0.5",
+  "4s | van 0.7 0 4 | crate 4 0.3 1 size 0 | goat 1",
+  "6s | van 0.7 0 4 | crate 4 0.3 1 size 0 | goat 1",
+  "7s | van 2.7 0 4 | crate 4 0.3 1 size 0 | goat 1",
+]
+`;
+
+exports[`figures > camel 1`] = `
+[
+  "animal-body | #ccaa76 | at 0 0.35 0 | size 0.632 0.494 0.805 | 231 points",
+  "animal-head | #ccaa76 | at 0 0.65 -0.3 | size 0.5 0.48 0.48 | 231 points",
+  "animal-muzzle | #fff0d8 | at 0 0.58 -0.46 | size 0.32 0.22 0.2 | 231 points",
+  "animal-cheek | #eeb4b0 | at -0.19 0.63 -0.48 | size 0.095 0.055 0.045 | 231 points",
+  "animal-cheek | #eeb4b0 | at 0.19 0.63 -0.48 | size 0.095 0.055 0.045 | 231 points",
+  "animal-eye | #34473e | at -0.14 0.71 -0.51 | size 0.085 0.1 0.055 | 231 points",
+  "eye-sparkle | #fff6df | at -0.152 0.73 -0.537 | size 0.025 0.025 0.015 | 231 points",
+  "animal-eye | #34473e | at 0.14 0.71 -0.51 | size 0.085 0.1 0.055 | 231 points",
+  "eye-sparkle | #fff6df | at 0.128 0.73 -0.537 | size 0.025 0.025 0.015 | 231 points",
+  "animal-leg | #ccaa76 | at -0.17 0.16 -0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #ccaa76 | at -0.17 0.16 0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #ccaa76 | at 0.17 0.16 -0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #ccaa76 | at 0.17 0.16 0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-nose | #826354 | at 0 0.61 -0.55 | size 0.12 0.08 0.06 | 231 points",
+  "animal-ear | #ccaa76 | at -0.17 0.953 -0.22 | size 0.14 0.17 0.12 | 231 points",
+  "animal-ear | #ccaa76 | at 0.17 0.953 -0.22 | size 0.14 0.17 0.12 | 231 points",
+  "camel-hump | #ccaa76 | at 0 0.58 0.12 | size 0.4 0.4 0.4 | 231 points",
+  "horn | #977757 | at -0.12 0.95 -0.25 | size 0.06 0.25 0.06 | 46 points",
+  "horn | #977757 | at 0.12 0.95 -0.25 | size 0.06 0.25 0.06 | 46 points",
+  "animal-heart | #df9d9c | at 0 1.3 0 | size 0.14 0.14 0.14 | 231 points",
+]
+`;
+
+exports[`figures > crocodile 1`] = `
+[
+  "animal-body | #619873 | at 0 0.35 0 | size 0.55 0.43 0.7 | 231 points",
+  "animal-head | #619873 | at 0 0.65 -0.3 | size 0.5 0.48 0.48 | 231 points",
+  "animal-muzzle | #fff0d8 | at 0 0.58 -0.46 | size 0.32 0.22 0.2 | 231 points",
+  "animal-cheek | #eeb4b0 | at -0.19 0.63 -0.48 | size 0.095 0.055 0.045 | 231 points",
+  "animal-cheek | #eeb4b0 | at 0.19 0.63 -0.48 | size 0.095 0.055 0.045 | 231 points",
+  "animal-eye | #34473e | at -0.14 0.71 -0.51 | size 0.085 0.1 0.055 | 231 points",
+  "eye-sparkle | #fff6df | at -0.152 0.73 -0.537 | size 0.025 0.025 0.015 | 231 points",
+  "animal-eye | #34473e | at 0.14 0.71 -0.51 | size 0.085 0.1 0.055 | 231 points",
+  "eye-sparkle | #fff6df | at 0.128 0.73 -0.537 | size 0.025 0.025 0.015 | 231 points",
+  "animal-leg | #619873 | at -0.17 0.16 -0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #619873 | at -0.17 0.16 0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #619873 | at 0.17 0.16 -0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #619873 | at 0.17 0.16 0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-nose | #826354 | at 0 0.61 -0.55 | size 0.12 0.08 0.06 | 231 points",
+  "animal-ear | #619873 | at -0.17 0.953 -0.22 | size 0.14 0.17 0.12 | 231 points",
+  "animal-ear | #619873 | at 0.17 0.953 -0.22 | size 0.14 0.17 0.12 | 231 points",
+  "reptile-crest | #b0ca6d | at 0 0.59 -0.1 | size 0.1 0.17 0.1 | 231 points",
+  "reptile-crest | #b0ca6d | at 0 0.59 0.02 | size 0.1 0.17 0.1 | 231 points",
+  "reptile-crest | #b0ca6d | at 0 0.59 0.14 | size 0.1 0.17 0.1 | 231 points",
+  "reptile-crest | #b0ca6d | at 0 0.59 0.26 | size 0.1 0.17 0.1 | 231 points",
+  "reptile-crest | #b0ca6d | at 0 0.59 0.38 | size 0.1 0.17 0.1 | 231 points",
+  "long-tail | #619873 | at 0 0.3 0.48 | size 0.2 0.2 0.65 | turn -0.35 0 0 | 231 points",
+  "animal-heart | #df9d9c | at 0 1.3 0 | size 0.14 0.14 0.14 | 231 points",
+]
+`;
+
+exports[`figures > elephant 1`] = `
+[
+  "animal-body | #97a9b3 | at 0 0.35 0 | size 0.632 0.494 0.805 | 231 points",
+  "animal-head | #97a9b3 | at 0 0.65 -0.3 | size 0.5 0.48 0.48 | 231 points",
+  "animal-muzzle | #fff0d8 | at 0 0.58 -0.46 | size 0.32 0.22 0.2 | 231 points",
+  "animal-cheek | #eeb4b0 | at -0.19 0.63 -0.48 | size 0.095 0.055 0.045 | 231 points",
+  "animal-cheek | #eeb4b0 | at 0.19 0.63 -0.48 | size 0.095 0.055 0.045 | 231 points",
+  "animal-eye | #34473e | at -0.14 0.71 -0.51 | size 0.085 0.1 0.055 | 231 points",
+  "eye-sparkle | #fff6df | at -0.152 0.73 -0.537 | size 0.025 0.025 0.015 | 231 points",
+  "animal-eye | #34473e | at 0.14 0.71 -0.51 | size 0.085 0.1 0.055 | 231 points",
+  "eye-sparkle | #fff6df | at 0.128 0.73 -0.537 | size 0.025 0.025 0.015 | 231 points",
+  "animal-leg | #97a9b3 | at -0.17 0.16 -0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #97a9b3 | at -0.17 0.16 0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #97a9b3 | at 0.17 0.16 -0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #97a9b3 | at 0.17 0.16 0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-nose | #826354 | at 0 0.61 -0.55 | size 0.12 0.08 0.06 | 231 points",
+  "animal-ear | #97a9b3 | at -0.17 0.953 -0.22 | size 0.14 0.17 0.12 | 231 points",
+  "animal-ear | #97a9b3 | at 0.17 0.953 -0.22 | size 0.14 0.17 0.12 | 231 points",
+  "elephant-ear | #97a9b3 | at -0.28 0.65 -0.23 | size 0.32 0.48 0.12 | 231 points",
+  "elephant-ear | #97a9b3 | at 0.28 0.65 -0.23 | size 0.32 0.48 0.12 | 231 points",
+  "elephant-trunk | #97a9b3 | at 0 0.38 -0.59 | size 0.14 0.5 0.14 | 46 points",
+  "animal-heart | #df9d9c | at 0 1.3 0 | size 0.14 0.14 0.14 | 231 points",
+]
+`;
+
+exports[`figures > flamingo 1`] = `
+[
+  "animal-body | #ef9ead | at 0 0.35 0 | size 0.55 0.43 0.7 | 231 points",
+  "animal-head | #ef9ead | at 0 1.05 -0.3 | size 0.5 0.48 0.48 | 231 points",
+  "long-neck | #ef9ead | at 0 0.65 -0.22 | size 0.18 0.75 0.18 | 46 points",
+  "animal-muzzle | #fff0d8 | at 0 0.98 -0.46 | size 0.32 0.22 0.2 | 231 points",
+  "animal-cheek | #eeb4b0 | at -0.19 1.03 -0.48 | size 0.095 0.055 0.045 | 231 points",
+  "animal-cheek | #eeb4b0 | at 0.19 1.03 -0.48 | size 0.095 0.055 0.045 | 231 points",
+  "animal-eye | #34473e | at -0.14 1.11 -0.51 | size 0.085 0.1 0.055 | 231 points",
+  "eye-sparkle | #fff6df | at -0.152 1.13 -0.537 | size 0.025 0.025 0.015 | 231 points",
+  "animal-eye | #34473e | at 0.14 1.11 -0.51 | size 0.085 0.1 0.055 | 231 points",
+  "eye-sparkle | #fff6df | at 0.128 1.13 -0.537 | size 0.025 0.025 0.015 | 231 points",
+  "animal-leg | #ef9ead | at -0.17 0.16 -0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #ef9ead | at -0.17 0.16 0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #ef9ead | at 0.17 0.16 -0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #ef9ead | at 0.17 0.16 0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-nose | #826354 | at 0 1.01 -0.55 | size 0.12 0.08 0.06 | 231 points",
+  "animal-ear | #ef9ead | at -0.17 1.353 -0.22 | size 0.14 0.17 0.12 | 231 points",
+  "animal-ear | #ef9ead | at 0.17 1.353 -0.22 | size 0.14 0.17 0.12 | 231 points",
+  "bird-beak | #e2aa62 | at 0 1.02 -0.59 | size 0.2 0.12 0.18 | 231 points",
+  "bird-wing | #ef9ead | at -0.28 0.4 0 | size 0.12 0.36 0.4 | 231 points",
+  "bird-wing | #ef9ead | at 0.28 0.4 0 | size 0.12 0.36 0.4 | 231 points",
+  "animal-heart | #df9d9c | at 0 1.7 0 | size 0.14 0.14 0.14 | 231 points",
+]
+`;
+
+exports[`figures > fox 1`] = `
+[
+  "animal-body | #e5954e | at 0 0.35 0 | size 0.55 0.43 0.7 | 231 points",
+  "animal-head | #e5954e | at 0 0.65 -0.3 | size 0.5 0.48 0.48 | 231 points",
+  "animal-muzzle | #fff0d8 | at 0 0.58 -0.46 | size 0.32 0.22 0.2 | 231 points",
+  "animal-cheek | #eeb4b0 | at -0.19 0.63 -0.48 | size 0.095 0.055 0.045 | 231 points",
+  "animal-cheek | #eeb4b0 | at 0.19 0.63 -0.48 | size 0.095 0.055 0.045 | 231 points",
+  "animal-eye | #34473e | at -0.14 0.71 -0.51 | size 0.085 0.1 0.055 | 231 points",
+  "eye-sparkle | #fff6df | at -0.152 0.73 -0.537 | size 0.025 0.025 0.015 | 231 points",
+  "animal-eye | #34473e | at 0.14 0.71 -0.51 | size 0.085 0.1 0.055 | 231 points",
+  "eye-sparkle | #fff6df | at 0.128 0.73 -0.537 | size 0.025 0.025 0.015 | 231 points",
+  "animal-leg | #e5954e | at -0.17 0.16 -0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #e5954e | at -0.17 0.16 0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #e5954e | at 0.17 0.16 -0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #e5954e | at 0.17 0.16 0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-nose | #826354 | at 0 0.61 -0.55 | size 0.12 0.08 0.06 | 231 points",
+  "animal-ear | #e5954e | at -0.17 0.953 -0.22 | size 0.14 0.17 0.12 | 231 points",
+  "animal-ear | #e5954e | at 0.17 0.953 -0.22 | size 0.14 0.17 0.12 | 231 points",
+  "long-tail | #e5954e | at 0 0.3 0.48 | size 0.2 0.2 0.65 | turn -0.35 0 0 | 231 points",
+  "animal-heart | #df9d9c | at 0 1.3 0 | size 0.14 0.14 0.14 | 231 points",
+]
+`;
+
+exports[`figures > giraffe 1`] = `
+[
+  "animal-body | #ebbd63 | at 0 0.35 0 | size 0.632 0.494 0.805 | 231 points",
+  "animal-head | #ebbd63 | at 0 1.05 -0.3 | size 0.5 0.48 0.48 | 231 points",
+  "long-neck | #ebbd63 | at 0 0.65 -0.22 | size 0.18 0.75 0.18 | 46 points",
+  "animal-muzzle | #fff0d8 | at 0 0.98 -0.46 | size 0.32 0.22 0.2 | 231 points",
+  "animal-cheek | #eeb4b0 | at -0.19 1.03 -0.48 | size 0.095 0.055 0.045 | 231 points",
+  "animal-cheek | #eeb4b0 | at 0.19 1.03 -0.48 | size 0.095 0.055 0.045 | 231 points",
+  "animal-eye | #34473e | at -0.14 1.11 -0.51 | size 0.085 0.1 0.055 | 231 points",
+  "eye-sparkle | #fff6df | at -0.152 1.13 -0.537 | size 0.025 0.025 0.015 | 231 points",
+  "animal-eye | #34473e | at 0.14 1.11 -0.51 | size 0.085 0.1 0.055 | 231 points",
+  "eye-sparkle | #fff6df | at 0.128 1.13 -0.537 | size 0.025 0.025 0.015 | 231 points",
+  "animal-leg | #ebbd63 | at -0.17 0.16 -0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #ebbd63 | at -0.17 0.16 0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #ebbd63 | at 0.17 0.16 -0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #ebbd63 | at 0.17 0.16 0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-nose | #826354 | at 0 1.01 -0.55 | size 0.12 0.08 0.06 | 231 points",
+  "animal-ear | #ebbd63 | at -0.17 1.353 -0.22 | size 0.14 0.17 0.12 | 231 points",
+  "animal-ear | #ebbd63 | at 0.17 1.353 -0.22 | size 0.14 0.17 0.12 | 231 points",
+  "horn | #977757 | at -0.12 1.35 -0.25 | size 0.06 0.25 0.06 | 46 points",
+  "horn | #977757 | at 0.12 1.35 -0.25 | size 0.06 0.25 0.06 | 46 points",
+  "animal-marking | #b58b52 | at -0.17 0.48 0 | size 0.07 0.2 0.58 | 24 points",
+  "animal-marking | #b58b52 | at 0 0.48 0 | size 0.07 0.2 0.58 | 24 points",
+  "animal-marking | #b58b52 | at 0.17 0.48 0 | size 0.07 0.2 0.58 | 24 points",
+  "animal-heart | #df9d9c | at 0 1.7 0 | size 0.14 0.14 0.14 | 231 points",
+]
+`;
+
+exports[`figures > goat 1`] = `
+[
+  "animal-body | #dfc2a0 | at 0 0.35 0 | size 0.55 0.43 0.7 | 231 points",
+  "animal-head | #dfc2a0 | at 0 0.65 -0.3 | size 0.5 0.48 0.48 | 231 points",
+  "animal-muzzle | #fff0d8 | at 0 0.58 -0.46 | size 0.32 0.22 0.2 | 231 points",
+  "animal-cheek | #eeb4b0 | at -0.19 0.63 -0.48 | size 0.095 0.055 0.045 | 231 points",
+  "animal-cheek | #eeb4b0 | at 0.19 0.63 -0.48 | size 0.095 0.055 0.045 | 231 points",
+  "animal-eye | #34473e | at -0.14 0.71 -0.51 | size 0.085 0.1 0.055 | 231 points",
+  "eye-sparkle | #fff6df | at -0.152 0.73 -0.537 | size 0.025 0.025 0.015 | 231 points",
+  "animal-eye | #34473e | at 0.14 0.71 -0.51 | size 0.085 0.1 0.055 | 231 points",
+  "eye-sparkle | #fff6df | at 0.128 0.73 -0.537 | size 0.025 0.025 0.015 | 231 points",
+  "animal-leg | #dfc2a0 | at -0.17 0.16 -0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #dfc2a0 | at -0.17 0.16 0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #dfc2a0 | at 0.17 0.16 -0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #dfc2a0 | at 0.17 0.16 0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-nose | #826354 | at 0 0.61 -0.55 | size 0.12 0.08 0.06 | 231 points",
+  "animal-ear | #dfc2a0 | at -0.17 0.953 -0.22 | size 0.14 0.17 0.12 | 231 points",
+  "animal-ear | #dfc2a0 | at 0.17 0.953 -0.22 | size 0.14 0.17 0.12 | 231 points",
+  "horn | #977757 | at -0.12 0.95 -0.25 | size 0.06 0.25 0.06 | 46 points",
+  "horn | #977757 | at 0.12 0.95 -0.25 | size 0.06 0.25 0.06 | 46 points",
+  "animal-heart | #df9d9c | at 0 1.3 0 | size 0.14 0.14 0.14 | 231 points",
+]
+`;
+
+exports[`figures > guinea 1`] = `
+[
+  "animal-body | #b98d61 | at 0 0.35 0 | size 0.55 0.43 0.7 | 231 points",
+  "animal-head | #b98d61 | at 0 0.65 -0.3 | size 0.5 0.48 0.48 | 231 points",
+  "animal-muzzle | #fff0d8 | at 0 0.58 -0.46 | size 0.32 0.22 0.2 | 231 points",
+  "animal-cheek | #eeb4b0 | at -0.19 0.63 -0.48 | size 0.095 0.055 0.045 | 231 points",
+  "animal-cheek | #eeb4b0 | at 0.19 0.63 -0.48 | size 0.095 0.055 0.045 | 231 points",
+  "animal-eye | #34473e | at -0.14 0.71 -0.51 | size 0.085 0.1 0.055 | 231 points",
+  "eye-sparkle | #fff6df | at -0.152 0.73 -0.537 | size 0.025 0.025 0.015 | 231 points",
+  "animal-eye | #34473e | at 0.14 0.71 -0.51 | size 0.085 0.1 0.055 | 231 points",
+  "eye-sparkle | #fff6df | at 0.128 0.73 -0.537 | size 0.025 0.025 0.015 | 231 points",
+  "animal-leg | #b98d61 | at -0.17 0.16 -0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #b98d61 | at -0.17 0.16 0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #b98d61 | at 0.17 0.16 -0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #b98d61 | at 0.17 0.16 0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-nose | #826354 | at 0 0.61 -0.55 | size 0.12 0.08 0.06 | 231 points",
+  "animal-ear | #b98d61 | at -0.17 0.953 -0.22 | size 0.14 0.17 0.12 | 231 points",
+  "animal-ear | #b98d61 | at 0.17 0.953 -0.22 | size 0.14 0.17 0.12 | 231 points",
+  "tiny-tail | #b98d61 | at 0 0.4 0.4 | size 0.18 0.18 0.18 | 231 points",
+  "animal-heart | #df9d9c | at 0 1.3 0 | size 0.14 0.14 0.14 | 231 points",
+]
+`;
+
+exports[`figures > hippo 1`] = `
+[
+  "animal-body | #ad93b4 | at 0 0.35 0 | size 0.632 0.494 0.805 | 231 points",
+  "animal-head | #ad93b4 | at 0 0.65 -0.3 | size 0.5 0.48 0.48 | 231 points",
+  "animal-muzzle | #fff0d8 | at 0 0.58 -0.46 | size 0.32 0.22 0.2 | 231 points",
+  "animal-cheek | #eeb4b0 | at -0.19 0.63 -0.48 | size 0.095 0.055 0.045 | 231 points",
+  "animal-cheek | #eeb4b0 | at 0.19 0.63 -0.48 | size 0.095 0.055 0.045 | 231 points",
+  "animal-eye | #34473e | at -0.14 0.71 -0.51 | size 0.085 0.1 0.055 | 231 points",
+  "eye-sparkle | #fff6df | at -0.152 0.73 -0.537 | size 0.025 0.025 0.015 | 231 points",
+  "animal-eye | #34473e | at 0.14 0.71 -0.51 | size 0.085 0.1 0.055 | 231 points",
+  "eye-sparkle | #fff6df | at 0.128 0.73 -0.537 | size 0.025 0.025 0.015 | 231 points",
+  "animal-leg | #ad93b4 | at -0.17 0.16 -0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #ad93b4 | at -0.17 0.16 0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #ad93b4 | at 0.17 0.16 -0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #ad93b4 | at 0.17 0.16 0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-nose | #826354 | at 0 0.61 -0.55 | size 0.12 0.08 0.06 | 231 points",
+  "animal-ear | #ad93b4 | at -0.17 0.953 -0.22 | size 0.14 0.17 0.12 | 231 points",
+  "animal-ear | #ad93b4 | at 0.17 0.953 -0.22 | size 0.14 0.17 0.12 | 231 points",
+  "animal-heart | #df9d9c | at 0 1.3 0 | size 0.14 0.14 0.14 | 231 points",
+]
+`;
+
+exports[`figures > iguana 1`] = `
+[
+  "animal-body | #82ba5c | at 0 0.35 0 | size 0.55 0.43 0.7 | 231 points",
+  "animal-head | #82ba5c | at 0 0.65 -0.3 | size 0.5 0.48 0.48 | 231 points",
+  "animal-muzzle | #fff0d8 | at 0 0.58 -0.46 | size 0.32 0.22 0.2 | 231 points",
+  "animal-cheek | #eeb4b0 | at -0.19 0.63 -0.48 | size 0.095 0.055 0.045 | 231 points",
+  "animal-cheek | #eeb4b0 | at 0.19 0.63 -0.48 | size 0.095 0.055 0.045 | 231 points",
+  "animal-eye | #34473e | at -0.14 0.71 -0.51 | size 0.085 0.1 0.055 | 231 points",
+  "eye-sparkle | #fff6df | at -0.152 0.73 -0.537 | size 0.025 0.025 0.015 | 231 points",
+  "animal-eye | #34473e | at 0.14 0.71 -0.51 | size 0.085 0.1 0.055 | 231 points",
+  "eye-sparkle | #fff6df | at 0.128 0.73 -0.537 | size 0.025 0.025 0.015 | 231 points",
+  "animal-leg | #82ba5c | at -0.17 0.16 -0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #82ba5c | at -0.17 0.16 0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #82ba5c | at 0.17 0.16 -0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #82ba5c | at 0.17 0.16 0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-nose | #826354 | at 0 0.61 -0.55 | size 0.12 0.08 0.06 | 231 points",
+  "animal-ear | #82ba5c | at -0.17 0.953 -0.22 | size 0.14 0.17 0.12 | 231 points",
+  "animal-ear | #82ba5c | at 0.17 0.953 -0.22 | size 0.14 0.17 0.12 | 231 points",
+  "reptile-crest | #b0ca6d | at 0 0.59 -0.1 | size 0.1 0.17 0.1 | 231 points",
+  "reptile-crest | #b0ca6d | at 0 0.59 0.02 | size 0.1 0.17 0.1 | 231 points",
+  "reptile-crest | #b0ca6d | at 0 0.59 0.14 | size 0.1 0.17 0.1 | 231 points",
+  "reptile-crest | #b0ca6d | at 0 0.59 0.26 | size 0.1 0.17 0.1 | 231 points",
+  "reptile-crest | #b0ca6d | at 0 0.59 0.38 | size 0.1 0.17 0.1 | 231 points",
+  "long-tail | #82ba5c | at 0 0.3 0.48 | size 0.2 0.2 0.65 | turn -0.35 0 0 | 231 points",
+  "animal-heart | #df9d9c | at 0 1.3 0 | size 0.14 0.14 0.14 | 231 points",
+]
+`;
+
+exports[`figures > kangaroo 1`] = `
+[
+  "animal-body | #b58c69 | at 0 0.35 0 | size 0.55 0.43 0.7 | 231 points",
+  "animal-head | #b58c69 | at 0 0.65 -0.3 | size 0.5 0.48 0.48 | 231 points",
+  "animal-muzzle | #fff0d8 | at 0 0.58 -0.46 | size 0.32 0.22 0.2 | 231 points",
+  "animal-cheek | #eeb4b0 | at -0.19 0.63 -0.48 | size 0.095 0.055 0.045 | 231 points",
+  "animal-cheek | #eeb4b0 | at 0.19 0.63 -0.48 | size 0.095 0.055 0.045 | 231 points",
+  "animal-eye | #34473e | at -0.14 0.71 -0.51 | size 0.085 0.1 0.055 | 231 points",
+  "eye-sparkle | #fff6df | at -0.152 0.73 -0.537 | size 0.025 0.025 0.015 | 231 points",
+  "animal-eye | #34473e | at 0.14 0.71 -0.51 | size 0.085 0.1 0.055 | 231 points",
+  "eye-sparkle | #fff6df | at 0.128 0.73 -0.537 | size 0.025 0.025 0.015 | 231 points",
+  "animal-leg | #b58c69 | at -0.17 0.16 -0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #b58c69 | at -0.17 0.16 0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #b58c69 | at 0.17 0.16 -0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #b58c69 | at 0.17 0.16 0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-nose | #826354 | at 0 0.61 -0.55 | size 0.12 0.08 0.06 | 231 points",
+  "animal-ear | #b58c69 | at -0.17 0.953 -0.22 | size 0.14 0.17 0.12 | 231 points",
+  "animal-ear | #b58c69 | at 0.17 0.953 -0.22 | size 0.14 0.17 0.12 | 231 points",
+  "long-tail | #b58c69 | at 0 0.3 0.48 | size 0.2 0.2 0.65 | turn -0.35 0 0 | 231 points",
+  "animal-heart | #df9d9c | at 0 1.3 0 | size 0.14 0.14 0.14 | 231 points",
+]
+`;
+
+exports[`figures > meerkat 1`] = `
+[
+  "animal-body | #c5a173 | at 0 0.35 0 | size 0.55 0.43 0.7 | 231 points",
+  "animal-head | #c5a173 | at 0 0.65 -0.3 | size 0.5 0.48 0.48 | 231 points",
+  "animal-muzzle | #fff0d8 | at 0 0.58 -0.46 | size 0.32 0.22 0.2 | 231 points",
+  "animal-cheek | #eeb4b0 | at -0.19 0.63 -0.48 | size 0.095 0.055 0.045 | 231 points",
+  "animal-cheek | #eeb4b0 | at 0.19 0.63 -0.48 | size 0.095 0.055 0.045 | 231 points",
+  "animal-eye | #34473e | at -0.14 0.71 -0.51 | size 0.085 0.1 0.055 | 231 points",
+  "eye-sparkle | #fff6df | at -0.152 0.73 -0.537 | size 0.025 0.025 0.015 | 231 points",
+  "animal-eye | #34473e | at 0.14 0.71 -0.51 | size 0.085 0.1 0.055 | 231 points",
+  "eye-sparkle | #fff6df | at 0.128 0.73 -0.537 | size 0.025 0.025 0.015 | 231 points",
+  "animal-leg | #c5a173 | at -0.17 0.16 -0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #c5a173 | at -0.17 0.16 0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #c5a173 | at 0.17 0.16 -0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #c5a173 | at 0.17 0.16 0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-nose | #826354 | at 0 0.61 -0.55 | size 0.12 0.08 0.06 | 231 points",
+  "animal-ear | #c5a173 | at -0.17 0.953 -0.22 | size 0.14 0.17 0.12 | 231 points",
+  "animal-ear | #c5a173 | at 0.17 0.953 -0.22 | size 0.14 0.17 0.12 | 231 points",
+  "animal-heart | #df9d9c | at 0 1.3 0 | size 0.14 0.14 0.14 | 231 points",
+]
+`;
+
+exports[`figures > otter 1`] = `
+[
+  "animal-body | #986c4c | at 0 0.35 0 | size 0.55 0.43 0.7 | 231 points",
+  "animal-head | #986c4c | at 0 0.65 -0.3 | size 0.5 0.48 0.48 | 231 points",
+  "animal-muzzle | #fff0d8 | at 0 0.58 -0.46 | size 0.32 0.22 0.2 | 231 points",
+  "animal-cheek | #eeb4b0 | at -0.19 0.63 -0.48 | size 0.095 0.055 0.045 | 231 points",
+  "animal-cheek | #eeb4b0 | at 0.19 0.63 -0.48 | size 0.095 0.055 0.045 | 231 points",
+  "animal-eye | #34473e | at -0.14 0.71 -0.51 | size 0.085 0.1 0.055 | 231 points",
+  "eye-sparkle | #fff6df | at -0.152 0.73 -0.537 | size 0.025 0.025 0.015 | 231 points",
+  "animal-eye | #34473e | at 0.14 0.71 -0.51 | size 0.085 0.1 0.055 | 231 points",
+  "eye-sparkle | #fff6df | at 0.128 0.73 -0.537 | size 0.025 0.025 0.015 | 231 points",
+  "animal-leg | #986c4c | at -0.17 0.16 -0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #986c4c | at -0.17 0.16 0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #986c4c | at 0.17 0.16 -0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #986c4c | at 0.17 0.16 0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-nose | #826354 | at 0 0.61 -0.55 | size 0.12 0.08 0.06 | 231 points",
+  "animal-ear | #986c4c | at -0.17 0.953 -0.22 | size 0.14 0.17 0.12 | 231 points",
+  "animal-ear | #986c4c | at 0.17 0.953 -0.22 | size 0.14 0.17 0.12 | 231 points",
+  "long-tail | #986c4c | at 0 0.3 0.48 | size 0.2 0.2 0.65 | turn -0.35 0 0 | 231 points",
+  "animal-heart | #df9d9c | at 0 1.3 0 | size 0.14 0.14 0.14 | 231 points",
+]
+`;
+
+exports[`figures > parrot 1`] = `
+[
+  "animal-body | #54b49f | at 0 0.35 0 | size 0.55 0.43 0.7 | 231 points",
+  "animal-head | #54b49f | at 0 0.65 -0.3 | size 0.5 0.48 0.48 | 231 points",
+  "animal-muzzle | #fff0d8 | at 0 0.58 -0.46 | size 0.32 0.22 0.2 | 231 points",
+  "animal-cheek | #eeb4b0 | at -0.19 0.63 -0.48 | size 0.095 0.055 0.045 | 231 points",
+  "animal-cheek | #eeb4b0 | at 0.19 0.63 -0.48 | size 0.095 0.055 0.045 | 231 points",
+  "animal-eye | #34473e | at -0.14 0.71 -0.51 | size 0.085 0.1 0.055 | 231 points",
+  "eye-sparkle | #fff6df | at -0.152 0.73 -0.537 | size 0.025 0.025 0.015 | 231 points",
+  "animal-eye | #34473e | at 0.14 0.71 -0.51 | size 0.085 0.1 0.055 | 231 points",
+  "eye-sparkle | #fff6df | at 0.128 0.73 -0.537 | size 0.025 0.025 0.015 | 231 points",
+  "animal-leg | #54b49f | at -0.17 0.16 -0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #54b49f | at -0.17 0.16 0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #54b49f | at 0.17 0.16 -0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #54b49f | at 0.17 0.16 0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-nose | #826354 | at 0 0.61 -0.55 | size 0.12 0.08 0.06 | 231 points",
+  "animal-ear | #54b49f | at -0.17 0.953 -0.22 | size 0.14 0.17 0.12 | 231 points",
+  "animal-ear | #54b49f | at 0.17 0.953 -0.22 | size 0.14 0.17 0.12 | 231 points",
+  "bird-beak | #e2aa62 | at 0 0.62 -0.59 | size 0.2 0.12 0.18 | 231 points",
+  "bird-wing | #54b49f | at -0.28 0.4 0 | size 0.12 0.36 0.4 | 231 points",
+  "bird-wing | #54b49f | at 0.28 0.4 0 | size 0.12 0.36 0.4 | 231 points",
+  "animal-heart | #df9d9c | at 0 1.3 0 | size 0.14 0.14 0.14 | 231 points",
+]
+`;
+
+exports[`figures > penguin 1`] = `
+[
+  "animal-body | #456575 | at 0 0.35 0 | size 0.55 0.43 0.7 | 231 points",
+  "animal-head | #456575 | at 0 0.65 -0.3 | size 0.5 0.48 0.48 | 231 points",
+  "animal-muzzle | #fff0d8 | at 0 0.58 -0.46 | size 0.32 0.22 0.2 | 231 points",
+  "animal-cheek | #eeb4b0 | at -0.19 0.63 -0.48 | size 0.095 0.055 0.045 | 231 points",
+  "animal-cheek | #eeb4b0 | at 0.19 0.63 -0.48 | size 0.095 0.055 0.045 | 231 points",
+  "animal-eye | #34473e | at -0.14 0.71 -0.51 | size 0.085 0.1 0.055 | 231 points",
+  "eye-sparkle | #fff6df | at -0.152 0.73 -0.537 | size 0.025 0.025 0.015 | 231 points",
+  "animal-eye | #34473e | at 0.14 0.71 -0.51 | size 0.085 0.1 0.055 | 231 points",
+  "eye-sparkle | #fff6df | at 0.128 0.73 -0.537 | size 0.025 0.025 0.015 | 231 points",
+  "animal-leg | #456575 | at -0.17 0.16 -0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #456575 | at -0.17 0.16 0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #456575 | at 0.17 0.16 -0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #456575 | at 0.17 0.16 0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-nose | #826354 | at 0 0.61 -0.55 | size 0.12 0.08 0.06 | 231 points",
+  "animal-ear | #456575 | at -0.17 0.953 -0.22 | size 0.14 0.17 0.12 | 231 points",
+  "animal-ear | #456575 | at 0.17 0.953 -0.22 | size 0.14 0.17 0.12 | 231 points",
+  "bird-beak | #e2aa62 | at 0 0.62 -0.59 | size 0.2 0.12 0.18 | 231 points",
+  "bird-wing | #456575 | at -0.28 0.4 0 | size 0.12 0.36 0.4 | 231 points",
+  "bird-wing | #456575 | at 0.28 0.4 0 | size 0.12 0.36 0.4 | 231 points",
+  "penguin-belly | #f4ecdb | at 0 0.36 -0.25 | size 0.4 0.43 0.13 | 231 points",
+  "animal-heart | #df9d9c | at 0 1.3 0 | size 0.14 0.14 0.14 | 231 points",
+]
+`;
+
+exports[`figures > pig 1`] = `
+[
+  "animal-body | #efa7b4 | at 0 0.35 0 | size 0.55 0.43 0.7 | 231 points",
+  "animal-head | #efa7b4 | at 0 0.65 -0.3 | size 0.5 0.48 0.48 | 231 points",
+  "animal-muzzle | #fff0d8 | at 0 0.58 -0.46 | size 0.32 0.22 0.2 | 231 points",
+  "animal-cheek | #eeb4b0 | at -0.19 0.63 -0.48 | size 0.095 0.055 0.045 | 231 points",
+  "animal-cheek | #eeb4b0 | at 0.19 0.63 -0.48 | size 0.095 0.055 0.045 | 231 points",
+  "animal-eye | #34473e | at -0.14 0.71 -0.51 | size 0.085 0.1 0.055 | 231 points",
+  "eye-sparkle | #fff6df | at -0.152 0.73 -0.537 | size 0.025 0.025 0.015 | 231 points",
+  "animal-eye | #34473e | at 0.14 0.71 -0.51 | size 0.085 0.1 0.055 | 231 points",
+  "eye-sparkle | #fff6df | at 0.128 0.73 -0.537 | size 0.025 0.025 0.015 | 231 points",
+  "animal-leg | #efa7b4 | at -0.17 0.16 -0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #efa7b4 | at -0.17 0.16 0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #efa7b4 | at 0.17 0.16 -0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #efa7b4 | at 0.17 0.16 0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-nose | #826354 | at 0 0.61 -0.55 | size 0.12 0.08 0.06 | 231 points",
+  "animal-ear | #efa7b4 | at -0.17 0.953 -0.22 | size 0.14 0.17 0.12 | 231 points",
+  "animal-ear | #efa7b4 | at 0.17 0.953 -0.22 | size 0.14 0.17 0.12 | 231 points",
+  "pig-snout | #dd8f9e | at 0 0.62 -0.59 | size 0.24 0.15 0.09 | 231 points",
+  "tiny-tail | #efa7b4 | at 0 0.4 0.4 | size 0.18 0.18 0.18 | 231 points",
+  "animal-heart | #df9d9c | at 0 1.3 0 | size 0.14 0.14 0.14 | 231 points",
+]
+`;
+
+exports[`figures > rabbit 1`] = `
+[
+  "animal-body | #eee7db | at 0 0.35 0 | size 0.55 0.43 0.7 | 231 points",
+  "animal-head | #eee7db | at 0 0.65 -0.3 | size 0.5 0.48 0.48 | 231 points",
+  "animal-muzzle | #fff0d8 | at 0 0.58 -0.46 | size 0.32 0.22 0.2 | 231 points",
+  "animal-cheek | #eeb4b0 | at -0.19 0.63 -0.48 | size 0.095 0.055 0.045 | 231 points",
+  "animal-cheek | #eeb4b0 | at 0.19 0.63 -0.48 | size 0.095 0.055 0.045 | 231 points",
+  "animal-eye | #34473e | at -0.14 0.71 -0.51 | size 0.085 0.1 0.055 | 231 points",
+  "eye-sparkle | #fff6df | at -0.152 0.73 -0.537 | size 0.025 0.025 0.015 | 231 points",
+  "animal-eye | #34473e | at 0.14 0.71 -0.51 | size 0.085 0.1 0.055 | 231 points",
+  "eye-sparkle | #fff6df | at 0.128 0.73 -0.537 | size 0.025 0.025 0.015 | 231 points",
+  "animal-leg | #eee7db | at -0.17 0.16 -0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #eee7db | at -0.17 0.16 0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #eee7db | at 0.17 0.16 -0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #eee7db | at 0.17 0.16 0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-nose | #826354 | at 0 0.61 -0.55 | size 0.12 0.08 0.06 | 231 points",
+  "animal-ear | #eee7db | at -0.17 1.03 -0.22 | size 0.14 0.48 0.12 | 231 points",
+  "animal-ear | #eee7db | at 0.17 1.03 -0.22 | size 0.14 0.48 0.12 | 231 points",
+  "rabbit-inner-ear | #efbfbc | at -0.17 1.05 -0.275 | size 0.065 0.32 0.045 | 231 points",
+  "rabbit-inner-ear | #efbfbc | at 0.17 1.05 -0.275 | size 0.065 0.32 0.045 | 231 points",
+  "tiny-tail | #eee7db | at 0 0.4 0.4 | size 0.18 0.18 0.18 | 231 points",
+  "animal-heart | #df9d9c | at 0 1.3 0 | size 0.14 0.14 0.14 | 231 points",
+]
+`;
+
+exports[`figures > raccoon 1`] = `
+[
+  "animal-body | #8b999a | at 0 0.35 0 | size 0.55 0.43 0.7 | 231 points",
+  "animal-head | #8b999a | at 0 0.65 -0.3 | size 0.5 0.48 0.48 | 231 points",
+  "animal-muzzle | #fff0d8 | at 0 0.58 -0.46 | size 0.32 0.22 0.2 | 231 points",
+  "animal-cheek | #eeb4b0 | at -0.19 0.63 -0.48 | size 0.095 0.055 0.045 | 231 points",
+  "animal-cheek | #eeb4b0 | at 0.19 0.63 -0.48 | size 0.095 0.055 0.045 | 231 points",
+  "animal-eye | #34473e | at -0.14 0.71 -0.51 | size 0.085 0.1 0.055 | 231 points",
+  "eye-sparkle | #fff6df | at -0.152 0.73 -0.537 | size 0.025 0.025 0.015 | 231 points",
+  "animal-eye | #34473e | at 0.14 0.71 -0.51 | size 0.085 0.1 0.055 | 231 points",
+  "eye-sparkle | #fff6df | at 0.128 0.73 -0.537 | size 0.025 0.025 0.015 | 231 points",
+  "animal-leg | #8b999a | at -0.17 0.16 -0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #8b999a | at -0.17 0.16 0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #8b999a | at 0.17 0.16 -0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #8b999a | at 0.17 0.16 0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-nose | #826354 | at 0 0.61 -0.55 | size 0.12 0.08 0.06 | 231 points",
+  "animal-ear | #8b999a | at -0.17 0.953 -0.22 | size 0.14 0.17 0.12 | 231 points",
+  "animal-ear | #8b999a | at 0.17 0.953 -0.22 | size 0.14 0.17 0.12 | 231 points",
+  "raccoon-mask | #48554d | at -0.14 0.7 -0.49 | size 0.2 0.17 0.035 | 231 points",
+  "raccoon-mask | #48554d | at 0.14 0.7 -0.49 | size 0.2 0.17 0.035 | 231 points",
+  "long-tail | #8b999a | at 0 0.3 0.48 | size 0.2 0.2 0.65 | turn -0.35 0 0 | 231 points",
+  "animal-marking | #48554d | at -0.17 0.48 0 | size 0.07 0.2 0.58 | 24 points",
+  "animal-marking | #48554d | at 0 0.48 0 | size 0.07 0.2 0.58 | 24 points",
+  "animal-marking | #48554d | at 0.17 0.48 0 | size 0.07 0.2 0.58 | 24 points",
+  "animal-heart | #df9d9c | at 0 1.3 0 | size 0.14 0.14 0.14 | 231 points",
+]
+`;
+
+exports[`figures > the player's keeper, helpers and guests 1`] = `
+[
+  "height 0.95 0.95 0.95",
+  "bubble 0.6 0.6 0.6",
+  "person-body | #4e9daf | at 0 0.35 0 | size 0.29 0.4 0.24 | 231 points",
+  "person-head | #e8bd96 | at 0 0.67 0 | size 0.35 0.37 0.32 | 231 points",
+  "person-eye | #3e5046 | at -0.065 0.7 -0.145 | size 0.035 0.045 0.025 | 231 points",
+  "person-eye | #3e5046 | at 0.065 0.7 -0.145 | size 0.035 0.045 0.025 | 231 points",
+  "person-hair | #78634b | at 0 0.8 0.025 | size 0.37 0.18 0.3 | 231 points",
+  "person-leg | #5b736f | at -0.08 0.12 0 | size 0.1 0.24 0.13 | 24 points",
+  "person-leg | #5b736f | at 0.08 0.12 0 | size 0.1 0.24 0.13 | 24 points",
+  "person-arm | #4e9daf | at -0.19 0.37 0 | size 0.1 0.27 0.12 | 231 points",
+  "person-arm | #4e9daf | at 0.19 0.37 0 | size 0.1 0.27 0.12 | 231 points",
+  "keeper-hat | #efb447 | at 0 0.86 0 | size 0.46 0.07 0.46 | 46 points",
+  "keeper-hat-top | #efb447 | at 0 0.91 0 | size 0.3 0.13 0.3 | 46 points",
+  "person-cheek | #df9b91 | at -0.12 0.65 -0.145 | size 0.07 0.035 0.025 | 231 points",
+  "person-cheek | #df9b91 | at 0.12 0.65 -0.145 | size 0.07 0.035 0.025 | 231 points",
+  "person-smile | #9b6659 | at 0 0.62 -0.155 | size 0.055 0.02 0.02 | 231 points",
+  "work-tool-handle | #a37a50 | at 0.25 0.34 -0.2 | size 0.045 0.5 0.045 | 24 points",
+  "work-tool-spade | #91b0ab | at 0.25 0.1 -0.2 | size 0.17 0.18 0.045 | 24 points",
+  "carried-food | #d9b378 | at 0 0.35 -0.3 | size 0.34 0.2 0.25 | 24 points",
+  "snack-popcorn | #fff2c9 | at -0.24 0.5 0 | size 0.35 0.4 0.4 | 231 points",
+  "snack-popcorn | #fff2c9 | at 0 0.5 0 | size 0.35 0.4 0.4 | 231 points",
+  "snack-popcorn | #fff2c9 | at 0.24 0.5 0 | size 0.35 0.4 0.4 | 231 points",
+  "player-scarf | #e9a162 | at 0 0.51 -0.1 | size 0.32 0.12 0.08 | 24 points",
+  "player-ring | #efbb4d | at 0 0.06 0 | size 1 1 1 | 625 points",
+  "player-marker | #efbb4d | at 0 1.23 0 | size 1 1.35 1 | 24 points",
+]
+`;
+
+exports[`figures > the player's keeper, helpers and guests 2`] = `
+[
+  "height 0.75 0.75 0.75",
+  "bubble 0.6 0.6 0.6",
+  "person-body | #6b9b84 | at 0 0.35 0 | size 0.29 0.4 0.24 | 231 points",
+  "person-head | #e8bd96 | at 0 0.67 0 | size 0.35 0.37 0.32 | 231 points",
+  "person-eye | #3e5046 | at -0.065 0.7 -0.145 | size 0.035 0.045 0.025 | 231 points",
+  "person-eye | #3e5046 | at 0.065 0.7 -0.145 | size 0.035 0.045 0.025 | 231 points",
+  "person-hair | #78634b | at 0 0.8 0.025 | size 0.37 0.18 0.3 | 231 points",
+  "person-leg | #5b736f | at -0.08 0.12 0 | size 0.1 0.24 0.13 | 24 points",
+  "person-leg | #5b736f | at 0.08 0.12 0 | size 0.1 0.24 0.13 | 24 points",
+  "person-arm | #6b9b84 | at -0.19 0.37 0 | size 0.1 0.27 0.12 | 231 points",
+  "person-arm | #6b9b84 | at 0.19 0.37 0 | size 0.1 0.27 0.12 | 231 points",
+  "keeper-hat | #d3ba83 | at 0 0.86 0 | size 0.46 0.07 0.46 | 46 points",
+  "keeper-hat-top | #d3ba83 | at 0 0.91 0 | size 0.3 0.13 0.3 | 46 points",
+  "person-cheek | #df9b91 | at -0.12 0.65 -0.145 | size 0.07 0.035 0.025 | 231 points",
+  "person-cheek | #df9b91 | at 0.12 0.65 -0.145 | size 0.07 0.035 0.025 | 231 points",
+  "person-smile | #9b6659 | at 0 0.62 -0.155 | size 0.055 0.02 0.02 | 231 points",
+  "work-tool-handle | #a37a50 | at 0.25 0.34 -0.2 | size 0.045 0.5 0.045 | 24 points",
+  "work-tool-spade | #91b0ab | at 0.25 0.1 -0.2 | size 0.17 0.18 0.045 | 24 points",
+  "carried-food | #d9b378 | at 0 0.35 -0.3 | size 0.34 0.2 0.25 | 24 points",
+  "snack-popcorn | #fff2c9 | at -0.24 0.5 0 | size 0.35 0.4 0.4 | 231 points",
+  "snack-popcorn | #fff2c9 | at 0 0.5 0 | size 0.35 0.4 0.4 | 231 points",
+  "snack-popcorn | #fff2c9 | at 0.24 0.5 0 | size 0.35 0.4 0.4 | 231 points",
+]
+`;
+
+exports[`figures > the player's keeper, helpers and guests 3`] = `
+[
+  "height 0.62 0.62 0.62",
+  "bubble 0.5 0.5 0.5",
+  "person-body | #eaaa83 | at 0 0.35 0 | size 0.29 0.4 0.24 | 231 points",
+  "person-head | #e8bd96 | at 0 0.67 0 | size 0.35 0.37 0.32 | 231 points",
+  "person-eye | #3e5046 | at -0.065 0.7 -0.145 | size 0.035 0.045 0.025 | 231 points",
+  "person-eye | #3e5046 | at 0.065 0.7 -0.145 | size 0.035 0.045 0.025 | 231 points",
+  "person-hair | #78634b | at 0 0.8 0.025 | size 0.37 0.18 0.3 | 231 points",
+  "person-leg | #5b736f | at -0.08 0.12 0 | size 0.1 0.24 0.13 | 24 points",
+  "person-leg | #5b736f | at 0.08 0.12 0 | size 0.1 0.24 0.13 | 24 points",
+  "person-arm | #eaaa83 | at -0.19 0.37 0 | size 0.1 0.27 0.12 | 231 points",
+  "person-arm | #eaaa83 | at 0.19 0.37 0 | size 0.1 0.27 0.12 | 231 points",
+  "person-cheek | #df9b91 | at -0.12 0.65 -0.145 | size 0.07 0.035 0.025 | 231 points",
+  "person-cheek | #df9b91 | at 0.12 0.65 -0.145 | size 0.07 0.035 0.025 | 231 points",
+  "person-smile | #9b6659 | at 0 0.62 -0.155 | size 0.055 0.02 0.02 | 231 points",
+  "work-tool-handle | #a37a50 | at 0.25 0.34 -0.2 | size 0.045 0.5 0.045 | 24 points",
+  "work-tool-spade | #91b0ab | at 0.25 0.1 -0.2 | size 0.17 0.18 0.045 | 24 points",
+  "carried-food | #d9b378 | at 0 0.35 -0.3 | size 0.34 0.2 0.25 | 24 points",
+  "snack-popcorn | #fff2c9 | at -0.24 0.5 0 | size 0.35 0.4 0.4 | 231 points",
+  "snack-popcorn | #fff2c9 | at 0 0.5 0 | size 0.35 0.4 0.4 | 231 points",
+  "snack-popcorn | #fff2c9 | at 0.24 0.5 0 | size 0.35 0.4 0.4 | 231 points",
+]
+`;
+
+exports[`figures > the player's keeper, helpers and guests 4`] = `
+[
+  "height 0.75 0.75 0.75",
+  "person-body | #7ca4af | at 0 0.35 0 | size 0.29 0.4 0.24 | 231 points",
+  "height 0.75 0.75 0.75",
+  "person-body | #97aa70 | at 0 0.35 0 | size 0.29 0.4 0.24 | 231 points",
+  "height 0.75 0.75 0.75",
+  "person-body | #dcab81 | at 0 0.35 0 | size 0.29 0.4 0.24 | 231 points",
+  "height 0.75 0.75 0.75",
+  "person-body | #d9a3b9 | at 0 0.35 0 | size 0.29 0.4 0.24 | 231 points",
+  "height 0.75 0.75 0.75",
+  "person-body | #e7c56d | at 0 0.35 0 | size 0.29 0.4 0.24 | 231 points",
+]
+`;
+
+exports[`figures > tortoise 1`] = `
+[
+  "animal-body | #639669 | at 0 0.35 0 | size 0.55 0.43 0.7 | 231 points",
+  "animal-head | #639669 | at 0 0.65 -0.3 | size 0.5 0.48 0.48 | 231 points",
+  "animal-muzzle | #fff0d8 | at 0 0.58 -0.46 | size 0.32 0.22 0.2 | 231 points",
+  "animal-cheek | #eeb4b0 | at -0.19 0.63 -0.48 | size 0.095 0.055 0.045 | 231 points",
+  "animal-cheek | #eeb4b0 | at 0.19 0.63 -0.48 | size 0.095 0.055 0.045 | 231 points",
+  "animal-eye | #34473e | at -0.14 0.71 -0.51 | size 0.085 0.1 0.055 | 231 points",
+  "eye-sparkle | #fff6df | at -0.152 0.73 -0.537 | size 0.025 0.025 0.015 | 231 points",
+  "animal-eye | #34473e | at 0.14 0.71 -0.51 | size 0.085 0.1 0.055 | 231 points",
+  "eye-sparkle | #fff6df | at 0.128 0.73 -0.537 | size 0.025 0.025 0.015 | 231 points",
+  "animal-leg | #639669 | at -0.17 0.16 -0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #639669 | at -0.17 0.16 0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #639669 | at 0.17 0.16 -0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #639669 | at 0.17 0.16 0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-nose | #826354 | at 0 0.61 -0.55 | size 0.12 0.08 0.06 | 231 points",
+  "animal-ear | #639669 | at -0.17 0.953 -0.22 | size 0.14 0.17 0.12 | 231 points",
+  "animal-ear | #639669 | at 0.17 0.953 -0.22 | size 0.14 0.17 0.12 | 231 points",
+  "tortoise-shell | #497a5a | at 0 0.48 0.05 | size 0.64 0.42 0.7 | 231 points",
+  "animal-heart | #df9d9c | at 0 1.3 0 | size 0.14 0.14 0.14 | 231 points",
+]
+`;
+
+exports[`figures > zebra 1`] = `
+[
+  "animal-body | #e0e1de | at 0 0.35 0 | size 0.55 0.43 0.7 | 231 points",
+  "animal-head | #e0e1de | at 0 0.65 -0.3 | size 0.5 0.48 0.48 | 231 points",
+  "animal-muzzle | #fff0d8 | at 0 0.58 -0.46 | size 0.32 0.22 0.2 | 231 points",
+  "animal-cheek | #eeb4b0 | at -0.19 0.63 -0.48 | size 0.095 0.055 0.045 | 231 points",
+  "animal-cheek | #eeb4b0 | at 0.19 0.63 -0.48 | size 0.095 0.055 0.045 | 231 points",
+  "animal-eye | #34473e | at -0.14 0.71 -0.51 | size 0.085 0.1 0.055 | 231 points",
+  "eye-sparkle | #fff6df | at -0.152 0.73 -0.537 | size 0.025 0.025 0.015 | 231 points",
+  "animal-eye | #34473e | at 0.14 0.71 -0.51 | size 0.085 0.1 0.055 | 231 points",
+  "eye-sparkle | #fff6df | at 0.128 0.73 -0.537 | size 0.025 0.025 0.015 | 231 points",
+  "animal-leg | #e0e1de | at -0.17 0.16 -0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #e0e1de | at -0.17 0.16 0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #e0e1de | at 0.17 0.16 -0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-leg | #e0e1de | at 0.17 0.16 0.18 | size 0.12 0.3 0.12 | 46 points",
+  "animal-nose | #826354 | at 0 0.61 -0.55 | size 0.12 0.08 0.06 | 231 points",
+  "animal-ear | #e0e1de | at -0.17 0.953 -0.22 | size 0.14 0.17 0.12 | 231 points",
+  "animal-ear | #e0e1de | at 0.17 0.953 -0.22 | size 0.14 0.17 0.12 | 231 points",
+  "animal-marking | #48554d | at -0.17 0.48 0 | size 0.07 0.2 0.58 | 24 points",
+  "animal-marking | #48554d | at 0 0.48 0 | size 0.07 0.2 0.58 | 24 points",
+  "animal-marking | #48554d | at 0.17 0.48 0 | size 0.07 0.2 0.58 | 24 points",
+  "animal-heart | #df9d9c | at 0 1.3 0 | size 0.14 0.14 0.14 | 231 points",
+]
+`;
+
+exports[`land > every kind of ground and path has its own colour 1`] = `
+[
+  [
+    "grass",
+    "tile | #a8c881 | at 0 0 9 | size 0.985 0.1 0.985 | 24 points",
+  ],
+  [
+    "earth",
+    "tile | #bda17c | at 1 0 9 | size 0.985 0.1 0.985 | 24 points",
+  ],
+  [
+    "sand",
+    "tile | #e8d39d | at 2 0 9 | size 0.985 0.1 0.985 | 24 points",
+  ],
+  [
+    "water",
+    "tile | #80c7d1 | at 3 0 9 | size 0.985 0.1 0.985 | 24 points",
+  ],
+  [
+    "rock",
+    "tile | #b2b8b3 | at 4 0 9 | size 0.985 0.1 0.985 | 24 points",
+  ],
+  [
+    "snow",
+    "tile | #e3f0ee | at 5 0 9 | size 0.985 0.1 0.985 | 24 points",
+  ],
+  [
+    "tropical",
+    "tile | #87bc87 | at 6 0 9 | size 0.985 0.1 0.985 | 24 points",
+  ],
+]
+`;
+
+exports[`land > every kind of ground and path has its own colour 2`] = `
+[
+  [
+    "path",
+    "tile | #dfcca4 | at 0 0 11 | size 0.985 0.1 0.985 | 24 points",
+    "path-paver | #e8d9b9 | at -0.22 0.058 11 | size 0.36 0.012 0.68 | 24 points",
+    "path-paver | #e8d9b9 | at 0.22 0.058 11 | size 0.36 0.012 0.68 | 24 points",
+  ],
+  [
+    "stonepath",
+    "tile | #c7c5b3 | at 1 0 11 | size 0.985 0.1 0.985 | 24 points",
+    "path-paver | #e8d9b9 | at 0.78 0.058 11 | size 0.36 0.012 0.68 | 24 points",
+    "path-paver | #e8d9b9 | at 1.22 0.058 11 | size 0.36 0.012 0.68 | 24 points",
+  ],
+  [
+    "woodpath",
+    "tile | #ba9b76 | at 2 0 11 | size 0.985 0.1 0.985 | 24 points",
+    "path-paver | #e8d9b9 | at 1.78 0.058 11 | size 0.36 0.012 0.68 | 24 points",
+    "path-paver | #e8d9b9 | at 2.22 0.058 11 | size 0.36 0.012 0.68 | 24 points",
+  ],
+  [
+    "familypath",
+    "tile | #d6c1a0 | at 3 0 11 | size 0.985 0.1 0.985 | 24 points",
+    "path-paver | #e8d9b9 | at 2.78 0.058 11 | size 0.36 0.012 0.68 | 24 points",
+    "path-paver | #e8d9b9 | at 3.22 0.058 11 | size 0.36 0.012 0.68 | 24 points",
+  ],
+  [
+    "entrance",
+    "tile | #dfcca4 | at 4 0 11 | size 0.985 0.1 0.985 | 24 points",
+    "path-paver | #e8d9b9 | at 3.78 0.058 11 | size 0.36 0.012 0.68 | 24 points",
+    "path-paver | #e8d9b9 | at 4.22 0.058 11 | size 0.36 0.012 0.68 | 24 points",
+  ],
+]
+`;
+
+exports[`land > every kind of ground and path has its own colour 3`] = `"diorama-earth | #c4ad88 | at 5.5 -0.34 5.5 | size 12.08 0.6 12.08 | 24 points"`;
+
+exports[`land > fences, gates and the broken starter rail in both directions 1`] = `
+{
+  "corner": [
+    "fence-post | #a17d57 | at 8.5 0.275 7.54 | size 0.08 0.55 0.08 | 24 points",
+    "fence-post | #a17d57 | at 8.5 0.275 8.46 | size 0.08 0.55 0.08 | 24 points",
+    "fence-rail | #c3a47a | at 8.5 0.193 8 | size 0.055 0.09 0.95 | 24 points",
+    "fence-rail | #c3a47a | at 8.5 0.44 8 | size 0.055 0.09 0.95 | 24 points",
+    "fence-post | #a17d57 | at 7.54 0.45 8.5 | size 0.08 0.9 0.08 | 24 points",
+    "fence-post | #a17d57 | at 8.46 0.45 8.5 | size 0.08 0.9 0.08 | 24 points",
+    "fence-rail | #c3a47a | at 8 0.315 8.5 | size 0.95 0.09 0.055 | 24 points",
+    "fence-rail | #c3a47a | at 8 0.72 8.5 | size 0.95 0.09 0.055 | 24 points",
+  ],
+  "gate": [
+    "fence-post | #a17d57 | at 1.54 0.275 8.5 | size 0.08 0.55 0.08 | 24 points",
+    "fence-post | #a17d57 | at 2.46 0.275 8.5 | size 0.08 0.55 0.08 | 24 points",
+    "gate | #6d8b70 | at 2 0.193 8.5 | size 0.95 0.09 0.055 | 24 points",
+    "gate | #6d8b70 | at 2 0.44 8.5 | size 0.95 0.09 0.055 | 24 points",
+    "fence-post | #a17d57 | at 2.5 0.45 7.54 | size 0.08 0.9 0.08 | 24 points",
+    "fence-post | #a17d57 | at 2.5 0.45 8.46 | size 0.08 0.9 0.08 | 24 points",
+    "fence-rail | #c3a47a | at 2.5 0.315 8 | size 0.055 0.09 0.95 | 24 points",
+    "fence-rail | #c3a47a | at 2.5 0.72 8 | size 0.055 0.09 0.95 | 24 points",
+  ],
+  "left": [
+    "fence-post | #a17d57 | at -0.5 0.275 5.54 | size 0.08 0.55 0.08 | 24 points",
+    "fence-post | #a17d57 | at -0.5 0.275 6.46 | size 0.08 0.55 0.08 | 24 points",
+    "fence-rail | #c3a47a | at -0.5 0.193 6 | size 0.055 0.09 0.95 | 24 points",
+    "fence-rail | #c3a47a | at -0.5 0.44 6 | size 0.055 0.09 0.95 | 24 points",
+  ],
+  "right": [
+    "fence-post | #a17d57 | at 11.5 0.275 6.54 | size 0.08 0.55 0.08 | 24 points",
+    "fence-post | #a17d57 | at 11.5 0.275 7.46 | size 0.08 0.55 0.08 | 24 points",
+    "fence-rail | #c3a47a | at 11.5 0.193 7 | size 0.055 0.09 0.95 | 24 points",
+    "fence-rail | #c3a47a | at 11.5 0.44 7 | size 0.055 0.09 0.95 | 24 points",
+  ],
+}
+`;
+
+exports[`land > fences, gates and the broken starter rail in both directions 2`] = `
+[
+  "fence-post | #a17d57 | at 2.54 0.275 3.5 | size 0.08 0.55 0.08 | 24 points",
+  "fence-post | #a17d57 | at 3.46 0.275 3.5 | size 0.08 0.55 0.08 | 24 points",
+  "damaged-fence | #c3a47a | at 3 0.113 3.5 | size 0.95 0.09 0.055 | turn 0 0 0.22 | 24 points",
+  "damaged-fence | #c3a47a | at 3 0.36 3.5 | size 0.95 0.09 0.055 | turn 0 0 0.22 | 24 points",
+]
+`;
+
+exports[`land > grass tufts grow only on some open meadow tiles 1`] = `
+[
+  "tile | #a8c881 | at 5 0 0 | size 0.985 0.1 0.985 | 24 points",
+  "wild-grass-tuft | #86a76d | at 5.27 0.13 -0.26 | size 0.035 0.17 0.16 | turn 0 -0.6 -0.35 | 24 points",
+  "wild-grass-tuft | #86a76d | at 5.27 0.13 -0.26 | size 0.035 0.17 0.16 | turn 0 0.6 0.35 | 24 points",
+]
+`;
+
+exports[`land > mess is paper on paths and in bins, droppings elsewhere, four pieces at most 1`] = `
+[
+  [
+    "meadow with 5",
+    "cartoon-dropping | #977655 | at 0.78 0.15 10.25 | size 0.16 0.15 0.18 | 231 points",
+    "cartoon-dropping | #977655 | at 0.93 0.15 10.25 | size 0.16 0.15 0.18 | 231 points",
+    "cartoon-dropping | #977655 | at 1.08 0.15 10.25 | size 0.16 0.15 0.18 | 231 points",
+    "cartoon-dropping | #977655 | at 1.23 0.15 10.25 | size 0.16 0.15 0.18 | 231 points",
+  ],
+  [
+    "path with 2",
+    "dropped-paper | #f4e6c7 | at 1.89 0.09 10.06 | size 0.13 0.035 0.16 | turn 0.2 0 0.15 | 24 points",
+    "dropped-paper | #e7ba9a | at 1.96 0.09 10.06 | size 0.13 0.035 0.16 | turn 0.2 0.9 0.15 | 24 points",
+  ],
+  [
+    "bin with 3",
+    "bin-paper | #f4e6c7 | at 2.89 0.5 10.06 | size 0.13 0.035 0.16 | turn 0.2 0 0.15 | 24 points",
+    "bin-paper | #e7ba9a | at 2.96 0.54 10.06 | size 0.13 0.035 0.16 | turn 0.2 0.9 0.15 | 24 points",
+    "bin-paper | #f4e6c7 | at 3.03 0.58 10.06 | size 0.13 0.035 0.16 | turn 0.2 1.8 0.15 | 24 points",
+  ],
+  [
+    "litter with 1",
+    "dropped-paper | #f4e6c7 | at 3.89 0.09 10.06 | size 0.13 0.035 0.16 | turn 0.2 0 0.15 | 24 points",
+  ],
+]
+`;
+
+exports[`the balloon event decorates the entrance 1`] = `
+[
+  "lost-balloon | #e7a0b4 | at 2 1.8 4 | size 0.4 0.52 0.4 | 231 points",
+  "balloon-string | #fff4de | at 2 1.1 4 | size 0.015 0.9 0.015 | 24 points",
+  "celebration-confetti | #eaaa83 | at 1 1.55 4.8 | size 0.055 0.13 0.035 | turn 1 2 0 | 24 points",
+  "celebration-confetti | #d9a3b9 | at 1.628 1.225 3.314 | size 0.055 0.13 0.035 | turn 2 2 1 | 24 points",
+  "celebration-confetti | #e7c56d | at -0.056 0.9 4.093 | size 0.055 0.13 0.035 | turn 3 2 2 | 24 points",
+  "celebration-confetti | #89b8bc | at 1.944 0.575 4.724 | size 0.055 0.13 0.035 | turn 4 2 3 | 24 points",
+  "celebration-confetti | #d4b2cb | at 0.944 2.75 3.685 | size 0.055 0.13 0.035 | turn 5 2 4 | 24 points",
+  "celebration-confetti | #eaaa83 | at 0.759 2.425 4.38 | size 0.055 0.13 0.035 | turn 6 2 5 | 24 points",
+  "celebration-confetti | #d9a3b9 | at 1.56 2.1 3.849 | size 0.055 0.13 0.035 | turn 7 2 6 | 24 points",
+  "celebration-confetti | #e7c56d | at 0.37 1.775 3.673 | size 0.055 0.13 0.035 | turn 8 2 7 | 24 points",
+  "celebration-confetti | #89b8bc | at 1.288 1.45 4.789 | size 0.055 0.13 0.035 | turn 9 2 8 | 24 points",
+  "celebration-confetti | #d4b2cb | at 1.37 1.125 3.103 | size 0.055 0.13 0.035 | turn 10 2 9 | 24 points",
+  "celebration-confetti | #eaaa83 | at 0.004 0.8 4.467 | size 0.055 0.13 0.035 | turn 11 2 10 | 24 points",
+  "celebration-confetti | #d9a3b9 | at 2.174 0.475 4.368 | size 0.055 0.13 0.035 | turn 12 2 11 | 24 points",
+  "celebration-confetti | #e7c56d | at 0.819 2.65 3.689 | size 0.055 0.13 0.035 | turn 13 2 12 | 24 points",
+  "celebration-confetti | #89b8bc | at 0.895 2.325 4.479 | size 0.055 0.13 0.035 | turn 14 2 13 | 24 points",
+  "celebration-confetti | #d4b2cb | at 1.507 2 3.643 | size 0.055 0.13 0.035 | turn 15 2 14 | 24 points",
+  "celebration-confetti | #eaaa83 | at 0.256 1.675 3.904 | size 0.055 0.13 0.035 | turn 16 2 15 | 24 points",
+  "celebration-confetti | #d9a3b9 | at 1.568 1.35 4.673 | size 0.055 0.13 0.035 | turn 17 2 16 | 24 points",
+  "celebration-confetti | #e7c56d | at 1.041 1.025 2.991 | size 0.055 0.13 0.035 | turn 18 2 17 | 24 points",
+  "celebration-confetti | #89b8bc | at 0.196 0.7 4.809 | size 0.055 0.13 0.035 | turn 19 2 18 | 24 points",
+  "celebration-confetti | #d4b2cb | at 2.269 0.375 3.94 | size 0.055 0.13 0.035 | turn 20 2 19 | 24 points",
+  "celebration-confetti | #eaaa83 | at 0.693 2.55 3.744 | size 0.055 0.13 0.035 | turn 21 2 20 | 24 points",
+  "celebration-confetti | #d9a3b9 | at 1.071 2.225 4.525 | size 0.055 0.13 0.035 | turn 22 2 21 | 24 points",
+  "celebration-confetti | #e7c56d | at 1.377 1.9 3.458 | size 0.055 0.13 0.035 | turn 23 2 22 | 24 points",
+  "celebration-confetti | #89b8bc | at 0.229 1.575 4.174 | size 0.055 0.13 0.035 | turn 24 2 23 | 24 points",
+]
+`;
+
+exports[`the balloon event decorates the entrance 2`] = `"0 0 0.018"`;
+
+exports[`the photo event decorates the entrance 1`] = `
+[
+  "photo-camera | #607e79 | at 1.8 0.8 4 | size 0.45 0.3 0.22 | 24 points",
+  "photo-lens | #e4f5ee | at 1.8 0.8 3.85 | size 0.2 0.2 0.1 | 231 points",
+  "celebration-confetti | #eaaa83 | at 1 1.55 4.8 | size 0.055 0.13 0.035 | turn 1 2 0 | 24 points",
+  "celebration-confetti | #d9a3b9 | at 1.628 1.225 3.314 | size 0.055 0.13 0.035 | turn 2 2 1 | 24 points",
+  "celebration-confetti | #e7c56d | at -0.056 0.9 4.093 | size 0.055 0.13 0.035 | turn 3 2 2 | 24 points",
+  "celebration-confetti | #89b8bc | at 1.944 0.575 4.724 | size 0.055 0.13 0.035 | turn 4 2 3 | 24 points",
+  "celebration-confetti | #d4b2cb | at 0.944 2.75 3.685 | size 0.055 0.13 0.035 | turn 5 2 4 | 24 points",
+  "celebration-confetti | #eaaa83 | at 0.759 2.425 4.38 | size 0.055 0.13 0.035 | turn 6 2 5 | 24 points",
+  "celebration-confetti | #d9a3b9 | at 1.56 2.1 3.849 | size 0.055 0.13 0.035 | turn 7 2 6 | 24 points",
+  "celebration-confetti | #e7c56d | at 0.37 1.775 3.673 | size 0.055 0.13 0.035 | turn 8 2 7 | 24 points",
+  "celebration-confetti | #89b8bc | at 1.288 1.45 4.789 | size 0.055 0.13 0.035 | turn 9 2 8 | 24 points",
+  "celebration-confetti | #d4b2cb | at 1.37 1.125 3.103 | size 0.055 0.13 0.035 | turn 10 2 9 | 24 points",
+  "celebration-confetti | #eaaa83 | at 0.004 0.8 4.467 | size 0.055 0.13 0.035 | turn 11 2 10 | 24 points",
+  "celebration-confetti | #d9a3b9 | at 2.174 0.475 4.368 | size 0.055 0.13 0.035 | turn 12 2 11 | 24 points",
+  "celebration-confetti | #e7c56d | at 0.819 2.65 3.689 | size 0.055 0.13 0.035 | turn 13 2 12 | 24 points",
+  "celebration-confetti | #89b8bc | at 0.895 2.325 4.479 | size 0.055 0.13 0.035 | turn 14 2 13 | 24 points",
+  "celebration-confetti | #d4b2cb | at 1.507 2 3.643 | size 0.055 0.13 0.035 | turn 15 2 14 | 24 points",
+  "celebration-confetti | #eaaa83 | at 0.256 1.675 3.904 | size 0.055 0.13 0.035 | turn 16 2 15 | 24 points",
+  "celebration-confetti | #d9a3b9 | at 1.568 1.35 4.673 | size 0.055 0.13 0.035 | turn 17 2 16 | 24 points",
+  "celebration-confetti | #e7c56d | at 1.041 1.025 2.991 | size 0.055 0.13 0.035 | turn 18 2 17 | 24 points",
+  "celebration-confetti | #89b8bc | at 0.196 0.7 4.809 | size 0.055 0.13 0.035 | turn 19 2 18 | 24 points",
+  "celebration-confetti | #d4b2cb | at 2.269 0.375 3.94 | size 0.055 0.13 0.035 | turn 20 2 19 | 24 points",
+  "celebration-confetti | #eaaa83 | at 0.693 2.55 3.744 | size 0.055 0.13 0.035 | turn 21 2 20 | 24 points",
+  "celebration-confetti | #d9a3b9 | at 1.071 2.225 4.525 | size 0.055 0.13 0.035 | turn 22 2 21 | 24 points",
+  "celebration-confetti | #e7c56d | at 1.377 1.9 3.458 | size 0.055 0.13 0.035 | turn 23 2 22 | 24 points",
+  "celebration-confetti | #89b8bc | at 0.229 1.575 4.174 | size 0.055 0.13 0.035 | turn 24 2 23 | 24 points",
+]
+`;
+
+exports[`the photo event decorates the entrance 2`] = `"0 0 0"`;
+
+exports[`the school event decorates the entrance 1`] = `
+[
+  "party-balloon | #eaaa83 | at 1 1.5 4 | size 0.24 0.32 0.24 | 231 points",
+  "party-balloon | #d9a3b9 | at 1.4 1.8 4 | size 0.24 0.32 0.24 | 231 points",
+  "party-balloon | #e7c56d | at 1.8 1.5 4 | size 0.24 0.32 0.24 | 231 points",
+  "party-balloon | #89b8bc | at 2.2 1.8 4 | size 0.24 0.32 0.24 | 231 points",
+  "party-balloon | #d4b2cb | at 2.6 1.5 4 | size 0.24 0.32 0.24 | 231 points",
+  "celebration-confetti | #eaaa83 | at 1 1.55 4.8 | size 0.055 0.13 0.035 | turn 1 2 0 | 24 points",
+  "celebration-confetti | #d9a3b9 | at 1.628 1.225 3.314 | size 0.055 0.13 0.035 | turn 2 2 1 | 24 points",
+  "celebration-confetti | #e7c56d | at -0.056 0.9 4.093 | size 0.055 0.13 0.035 | turn 3 2 2 | 24 points",
+  "celebration-confetti | #89b8bc | at 1.944 0.575 4.724 | size 0.055 0.13 0.035 | turn 4 2 3 | 24 points",
+  "celebration-confetti | #d4b2cb | at 0.944 2.75 3.685 | size 0.055 0.13 0.035 | turn 5 2 4 | 24 points",
+  "celebration-confetti | #eaaa83 | at 0.759 2.425 4.38 | size 0.055 0.13 0.035 | turn 6 2 5 | 24 points",
+  "celebration-confetti | #d9a3b9 | at 1.56 2.1 3.849 | size 0.055 0.13 0.035 | turn 7 2 6 | 24 points",
+  "celebration-confetti | #e7c56d | at 0.37 1.775 3.673 | size 0.055 0.13 0.035 | turn 8 2 7 | 24 points",
+  "celebration-confetti | #89b8bc | at 1.288 1.45 4.789 | size 0.055 0.13 0.035 | turn 9 2 8 | 24 points",
+  "celebration-confetti | #d4b2cb | at 1.37 1.125 3.103 | size 0.055 0.13 0.035 | turn 10 2 9 | 24 points",
+  "celebration-confetti | #eaaa83 | at 0.004 0.8 4.467 | size 0.055 0.13 0.035 | turn 11 2 10 | 24 points",
+  "celebration-confetti | #d9a3b9 | at 2.174 0.475 4.368 | size 0.055 0.13 0.035 | turn 12 2 11 | 24 points",
+  "celebration-confetti | #e7c56d | at 0.819 2.65 3.689 | size 0.055 0.13 0.035 | turn 13 2 12 | 24 points",
+  "celebration-confetti | #89b8bc | at 0.895 2.325 4.479 | size 0.055 0.13 0.035 | turn 14 2 13 | 24 points",
+  "celebration-confetti | #d4b2cb | at 1.507 2 3.643 | size 0.055 0.13 0.035 | turn 15 2 14 | 24 points",
+  "celebration-confetti | #eaaa83 | at 0.256 1.675 3.904 | size 0.055 0.13 0.035 | turn 16 2 15 | 24 points",
+  "celebration-confetti | #d9a3b9 | at 1.568 1.35 4.673 | size 0.055 0.13 0.035 | turn 17 2 16 | 24 points",
+  "celebration-confetti | #e7c56d | at 1.041 1.025 2.991 | size 0.055 0.13 0.035 | turn 18 2 17 | 24 points",
+  "celebration-confetti | #89b8bc | at 0.196 0.7 4.809 | size 0.055 0.13 0.035 | turn 19 2 18 | 24 points",
+  "celebration-confetti | #d4b2cb | at 2.269 0.375 3.94 | size 0.055 0.13 0.035 | turn 20 2 19 | 24 points",
+  "celebration-confetti | #eaaa83 | at 0.693 2.55 3.744 | size 0.055 0.13 0.035 | turn 21 2 20 | 24 points",
+  "celebration-confetti | #d9a3b9 | at 1.071 2.225 4.525 | size 0.055 0.13 0.035 | turn 22 2 21 | 24 points",
+  "celebration-confetti | #e7c56d | at 1.377 1.9 3.458 | size 0.055 0.13 0.035 | turn 23 2 22 | 24 points",
+  "celebration-confetti | #89b8bc | at 0.229 1.575 4.174 | size 0.055 0.13 0.035 | turn 24 2 23 | 24 points",
+]
+`;
+
+exports[`the school event decorates the entrance 2`] = `"0 0 0"`;
+
+exports[`the sunny event decorates the entrance 1`] = `
+[
+  "sunshine | #f5d37c | at 3 3 3 | size 0.6 0.6 0.2 | 231 points",
+  "celebration-confetti | #eaaa83 | at 1 1.55 4.8 | size 0.055 0.13 0.035 | turn 1 2 0 | 24 points",
+  "celebration-confetti | #d9a3b9 | at 1.628 1.225 3.314 | size 0.055 0.13 0.035 | turn 2 2 1 | 24 points",
+  "celebration-confetti | #e7c56d | at -0.056 0.9 4.093 | size 0.055 0.13 0.035 | turn 3 2 2 | 24 points",
+  "celebration-confetti | #89b8bc | at 1.944 0.575 4.724 | size 0.055 0.13 0.035 | turn 4 2 3 | 24 points",
+  "celebration-confetti | #d4b2cb | at 0.944 2.75 3.685 | size 0.055 0.13 0.035 | turn 5 2 4 | 24 points",
+  "celebration-confetti | #eaaa83 | at 0.759 2.425 4.38 | size 0.055 0.13 0.035 | turn 6 2 5 | 24 points",
+  "celebration-confetti | #d9a3b9 | at 1.56 2.1 3.849 | size 0.055 0.13 0.035 | turn 7 2 6 | 24 points",
+  "celebration-confetti | #e7c56d | at 0.37 1.775 3.673 | size 0.055 0.13 0.035 | turn 8 2 7 | 24 points",
+  "celebration-confetti | #89b8bc | at 1.288 1.45 4.789 | size 0.055 0.13 0.035 | turn 9 2 8 | 24 points",
+  "celebration-confetti | #d4b2cb | at 1.37 1.125 3.103 | size 0.055 0.13 0.035 | turn 10 2 9 | 24 points",
+  "celebration-confetti | #eaaa83 | at 0.004 0.8 4.467 | size 0.055 0.13 0.035 | turn 11 2 10 | 24 points",
+  "celebration-confetti | #d9a3b9 | at 2.174 0.475 4.368 | size 0.055 0.13 0.035 | turn 12 2 11 | 24 points",
+  "celebration-confetti | #e7c56d | at 0.819 2.65 3.689 | size 0.055 0.13 0.035 | turn 13 2 12 | 24 points",
+  "celebration-confetti | #89b8bc | at 0.895 2.325 4.479 | size 0.055 0.13 0.035 | turn 14 2 13 | 24 points",
+  "celebration-confetti | #d4b2cb | at 1.507 2 3.643 | size 0.055 0.13 0.035 | turn 15 2 14 | 24 points",
+  "celebration-confetti | #eaaa83 | at 0.256 1.675 3.904 | size 0.055 0.13 0.035 | turn 16 2 15 | 24 points",
+  "celebration-confetti | #d9a3b9 | at 1.568 1.35 4.673 | size 0.055 0.13 0.035 | turn 17 2 16 | 24 points",
+  "celebration-confetti | #e7c56d | at 1.041 1.025 2.991 | size 0.055 0.13 0.035 | turn 18 2 17 | 24 points",
+  "celebration-confetti | #89b8bc | at 0.196 0.7 4.809 | size 0.055 0.13 0.035 | turn 19 2 18 | 24 points",
+  "celebration-confetti | #d4b2cb | at 2.269 0.375 3.94 | size 0.055 0.13 0.035 | turn 20 2 19 | 24 points",
+  "celebration-confetti | #eaaa83 | at 0.693 2.55 3.744 | size 0.055 0.13 0.035 | turn 21 2 20 | 24 points",
+  "celebration-confetti | #d9a3b9 | at 1.071 2.225 4.525 | size 0.055 0.13 0.035 | turn 22 2 21 | 24 points",
+  "celebration-confetti | #e7c56d | at 1.377 1.9 3.458 | size 0.055 0.13 0.035 | turn 23 2 22 | 24 points",
+  "celebration-confetti | #89b8bc | at 0.229 1.575 4.174 | size 0.055 0.13 0.035 | turn 24 2 23 | 24 points",
+]
+`;
+
+exports[`the sunny event decorates the entrance 2`] = `"0 0 0"`;
+
+exports[`things on the land > bench 1`] = `
+[
+  "tile | #a8c881 | at 7 0 8 | size 0.985 0.1 0.985 | 24 points",
+  "bench-seat | #ad815b | at 7 0.27 8 | size 0.85 0.1 0.35 | 24 points",
+  "bench-back | #537965 | at 7 0.49 8.18 | size 0.85 0.33 0.08 | 24 points",
+  "bench-leg | #537965 | at 6.7 0.13 8 | size 0.08 0.25 0.28 | 24 points",
+  "bench-leg | #537965 | at 7.3 0.13 8 | size 0.08 0.25 0.28 | 24 points",
+]
+`;
+
+exports[`things on the land > bin 1`] = `
+[
+  "tile | #a8c881 | at 7 0 8 | size 0.985 0.1 0.985 | 24 points",
+  "bin | #537965 | at 7 0.25 8 | size 0.35 0.5 0.35 | 24 points",
+  "box-slot | #485d52 | at 7 0.52 8 | size 0.23 0.035 0.06 | 24 points",
+]
+`;
+
+exports[`things on the land > candy 1`] = `
+[
+  "tile | #a8c881 | at 7 0 8 | size 0.985 0.1 0.985 | 24 points",
+  "shop-counter | #d4b2cb | at 7 0.35 8 | size 0.8 0.7 0.65 | 24 points",
+  "shop-front | #f4e6ce | at 7 0.45 7.66 | size 0.55 0.2 0.025 | 24 points",
+  "awning-pole | #ad815b | at 6.64 0.86 8 | size 0.05 0.85 0.05 | 46 points",
+  "awning-pole | #ad815b | at 7.36 0.86 8 | size 0.05 0.85 0.05 | 46 points",
+  "striped-awning | #d4b2cb | at 6.62 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "striped-awning | #f4e6ce | at 6.81 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "striped-awning | #d4b2cb | at 7 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "striped-awning | #f4e6ce | at 7.19 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "striped-awning | #d4b2cb | at 7.38 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "shop-sign | #d4b2cb | at 7 1.52 8 | size 0.35 0.35 0.22 | 231 points",
+]
+`;
+
+exports[`things on the land > candyfloss 1`] = `
+[
+  "tile | #a8c881 | at 7 0 8 | size 0.985 0.1 0.985 | 24 points",
+  "shop-counter | #89b8bc | at 7 0.35 8 | size 0.8 0.7 0.65 | 24 points",
+  "shop-front | #f4e6ce | at 7 0.45 7.66 | size 0.55 0.2 0.025 | 24 points",
+  "awning-pole | #ad815b | at 6.64 0.86 8 | size 0.05 0.85 0.05 | 46 points",
+  "awning-pole | #ad815b | at 7.36 0.86 8 | size 0.05 0.85 0.05 | 46 points",
+  "striped-awning | #89b8bc | at 6.62 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "striped-awning | #f4e6ce | at 6.81 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "striped-awning | #89b8bc | at 7 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "striped-awning | #f4e6ce | at 7.19 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "striped-awning | #89b8bc | at 7.38 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "shop-sign | #89b8bc | at 7 1.52 8 | size 0.35 0.35 0.22 | 231 points",
+]
+`;
+
+exports[`things on the land > carousel 1`] = `
+[
+  "tile | #a8c881 | at 7 0 8 | size 0.985 0.1 0.985 | 24 points",
+  "play-base | #d3b483 | at 7 0.08 8 | size 0.85 0.16 0.85 | 24 points",
+  "play-post | #537965 | at 6.7 0.58 8 | size 0.09 1.1 0.09 | 24 points",
+  "play-post | #537965 | at 7.3 0.58 8 | size 0.09 1.1 0.09 | 24 points",
+  "play-beam | #dfad76 | at 7 1.1 8 | size 0.85 0.14 0.14 | 24 points",
+  "play-slide | #dc9e95 | at 7 0.5 7.85 | size 0.45 0.08 0.8 | 24 points",
+]
+`;
+
+exports[`things on the land > climbing 1`] = `
+[
+  "tile | #a8c881 | at 7 0 8 | size 0.985 0.1 0.985 | 24 points",
+  "play-base | #d3b483 | at 7 0.08 8 | size 0.85 0.16 0.85 | 24 points",
+  "play-post | #537965 | at 6.7 0.58 8 | size 0.09 1.1 0.09 | 24 points",
+  "play-post | #537965 | at 7.3 0.58 8 | size 0.09 1.1 0.09 | 24 points",
+  "play-beam | #dfad76 | at 7 1.1 8 | size 0.85 0.14 0.14 | 24 points",
+  "play-slide | #dc9e95 | at 7 0.5 7.85 | size 0.45 0.08 0.8 | 24 points",
+]
+`;
+
+exports[`things on the land > donation 1`] = `
+[
+  "tile | #a8c881 | at 7 0 8 | size 0.985 0.1 0.985 | 24 points",
+  "donation | #d99d9b | at 7 0.25 8 | size 0.35 0.5 0.35 | 24 points",
+  "box-slot | #485d52 | at 7 0.52 8 | size 0.23 0.035 0.06 | 24 points",
+  "donation-heart | #f1d7c5 | at 7 0.31 7.8 | size 0.15 0.15 0.05 | 231 points",
+]
+`;
+
+exports[`things on the land > drinks 1`] = `
+[
+  "tile | #a8c881 | at 7 0 8 | size 0.985 0.1 0.985 | 24 points",
+  "shop-counter | #eaaa83 | at 7 0.35 8 | size 0.8 0.7 0.65 | 24 points",
+  "shop-front | #f4e6ce | at 7 0.45 7.66 | size 0.55 0.2 0.025 | 24 points",
+  "awning-pole | #ad815b | at 6.64 0.86 8 | size 0.05 0.85 0.05 | 46 points",
+  "awning-pole | #ad815b | at 7.36 0.86 8 | size 0.05 0.85 0.05 | 46 points",
+  "striped-awning | #eaaa83 | at 6.62 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "striped-awning | #f4e6ce | at 6.81 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "striped-awning | #eaaa83 | at 7 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "striped-awning | #f4e6ce | at 7.19 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "striped-awning | #eaaa83 | at 7.38 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "shop-sign | #eaaa83 | at 7 1.52 8 | size 0.35 0.35 0.22 | 231 points",
+]
+`;
+
+exports[`things on the land > entrance 1`] = `
+[
+  "tile | #dfcca4 | at 7 0 8 | size 0.985 0.1 0.985 | 24 points",
+  "path-paver | #e8d9b9 | at 6.78 0.058 8 | size 0.36 0.012 0.68 | 24 points",
+  "path-paver | #e8d9b9 | at 7.22 0.058 8 | size 0.36 0.012 0.68 | 24 points",
+  "entrance-post | #537965 | at 6.52 0.65 8 | size 0.16 1.3 0.17 | 24 points",
+  "entrance-post | #537965 | at 7.48 0.65 8 | size 0.16 1.3 0.17 | 24 points",
+  "entrance-sign | #537965 | at 7 1.3 8 | size 1.2 0.4 0.2 | 24 points",
+  "entrance-flower | #edc777 | at 6.72 1.32 7.87 | size 0.12 0.12 0.05 | 231 points",
+  "entrance-flower | #edc777 | at 7 1.32 7.87 | size 0.12 0.12 0.05 | 231 points",
+  "entrance-flower | #edc777 | at 7.28 1.32 7.87 | size 0.12 0.12 0.05 | 231 points",
+  "ticket-booth | #ad815b | at 6.35 0.34 8.35 | size 0.38 0.68 0.5 | 24 points",
+  "ticket-roof | #e3ae79 | at 6.35 0.73 8.35 | size 0.55 0.12 0.65 | 24 points",
+]
+`;
+
+exports[`things on the land > feeder 1`] = `
+[
+  "tile | #a8c881 | at 7 0 8 | size 0.985 0.1 0.985 | 24 points",
+  "feeding-box | #ad815b | at 7 0.12 8 | size 0.6 0.24 0.42 | 24 points",
+  "feeding-content | #e5d0a0 | at 7 0.25 8 | size 0.48 0.045 0.31 | 24 points",
+]
+`;
+
+exports[`things on the land > flowers 1`] = `
+[
+  "tile | #a8c881 | at 7 0 8 | size 0.985 0.1 0.985 | 24 points",
+  "flower-stem | #537965 | at 6.77 0.14 7.84 | size 0.035 0.28 0.035 | 46 points",
+  "flower | #e7acb7 | at 6.77 0.3 7.84 | size 0.19 0.12 0.19 | 231 points",
+  "flower-stem | #537965 | at 7 0.14 7.84 | size 0.035 0.28 0.035 | 46 points",
+  "flower | #e9b875 | at 7 0.3 7.84 | size 0.19 0.12 0.19 | 231 points",
+  "flower-stem | #537965 | at 7.23 0.14 7.84 | size 0.035 0.28 0.035 | 46 points",
+  "flower | #e7acb7 | at 7.23 0.3 7.84 | size 0.19 0.12 0.19 | 231 points",
+  "flower-stem | #537965 | at 6.77 0.14 8.16 | size 0.035 0.28 0.035 | 46 points",
+  "flower | #e9b875 | at 6.77 0.3 8.16 | size 0.19 0.12 0.19 | 231 points",
+  "flower-stem | #537965 | at 7 0.14 8.16 | size 0.035 0.28 0.035 | 46 points",
+  "flower | #e7acb7 | at 7 0.3 8.16 | size 0.19 0.12 0.19 | 231 points",
+]
+`;
+
+exports[`things on the land > icecream 1`] = `
+[
+  "tile | #a8c881 | at 7 0 8 | size 0.985 0.1 0.985 | 24 points",
+  "shop-counter | #d9a3b9 | at 7 0.35 8 | size 0.8 0.7 0.65 | 24 points",
+  "shop-front | #f4e6ce | at 7 0.45 7.66 | size 0.55 0.2 0.025 | 24 points",
+  "awning-pole | #ad815b | at 6.64 0.86 8 | size 0.05 0.85 0.05 | 46 points",
+  "awning-pole | #ad815b | at 7.36 0.86 8 | size 0.05 0.85 0.05 | 46 points",
+  "striped-awning | #d9a3b9 | at 6.62 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "striped-awning | #f4e6ce | at 6.81 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "striped-awning | #d9a3b9 | at 7 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "striped-awning | #f4e6ce | at 7.19 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "striped-awning | #d9a3b9 | at 7.38 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "shop-sign | #d9a3b9 | at 7 1.52 8 | size 0.35 0.35 0.22 | 231 points",
+]
+`;
+
+exports[`things on the land > litter 1`] = `
+[
+  "tile | #a8c881 | at 7 0 8 | size 0.985 0.1 0.985 | 24 points",
+  "litter | #f0e0bd | at 7 0.07 8 | size 0.2 0.05 0.15 | 24 points",
+]
+`;
+
+exports[`things on the land > picnic 1`] = `
+[
+  "tile | #a8c881 | at 7 0 8 | size 0.985 0.1 0.985 | 24 points",
+  "bench-seat | #ad815b | at 7 0.27 8 | size 0.85 0.1 0.35 | 24 points",
+  "bench-back | #537965 | at 7 0.49 8.18 | size 0.85 0.33 0.08 | 24 points",
+  "bench-leg | #537965 | at 6.7 0.13 8 | size 0.08 0.25 0.28 | 24 points",
+  "bench-leg | #537965 | at 7.3 0.13 8 | size 0.08 0.25 0.28 | 24 points",
+  "picnic-table | #e1c494 | at 7 0.47 7.7 | size 0.9 0.12 0.4 | 24 points",
+]
+`;
+
+exports[`things on the land > plush 1`] = `
+[
+  "tile | #a8c881 | at 7 0 8 | size 0.985 0.1 0.985 | 24 points",
+  "shop-counter | #eaaa83 | at 7 0.35 8 | size 0.8 0.7 0.65 | 24 points",
+  "shop-front | #f4e6ce | at 7 0.45 7.66 | size 0.55 0.2 0.025 | 24 points",
+  "awning-pole | #ad815b | at 6.64 0.86 8 | size 0.05 0.85 0.05 | 46 points",
+  "awning-pole | #ad815b | at 7.36 0.86 8 | size 0.05 0.85 0.05 | 46 points",
+  "striped-awning | #eaaa83 | at 6.62 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "striped-awning | #f4e6ce | at 6.81 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "striped-awning | #eaaa83 | at 7 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "striped-awning | #f4e6ce | at 7.19 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "striped-awning | #eaaa83 | at 7.38 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "shop-sign | #eaaa83 | at 7 1.52 8 | size 0.35 0.35 0.22 | 231 points",
+]
+`;
+
+exports[`things on the land > popcorn 1`] = `
+[
+  "tile | #a8c881 | at 7 0 8 | size 0.985 0.1 0.985 | 24 points",
+  "shop-counter | #e7c56d | at 7 0.35 8 | size 0.8 0.7 0.65 | 24 points",
+  "shop-front | #f4e6ce | at 7 0.45 7.66 | size 0.55 0.2 0.025 | 24 points",
+  "awning-pole | #ad815b | at 6.64 0.86 8 | size 0.05 0.85 0.05 | 46 points",
+  "awning-pole | #ad815b | at 7.36 0.86 8 | size 0.05 0.85 0.05 | 46 points",
+  "striped-awning | #e7c56d | at 6.62 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "striped-awning | #f4e6ce | at 6.81 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "striped-awning | #e7c56d | at 7 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "striped-awning | #f4e6ce | at 7.19 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "striped-awning | #e7c56d | at 7.38 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "shop-sign | #e7c56d | at 7 1.52 8 | size 0.35 0.35 0.22 | 231 points",
+]
+`;
+
+exports[`things on the land > pretzel 1`] = `
+[
+  "tile | #a8c881 | at 7 0 8 | size 0.985 0.1 0.985 | 24 points",
+  "shop-counter | #e7c56d | at 7 0.35 8 | size 0.8 0.7 0.65 | 24 points",
+  "shop-front | #f4e6ce | at 7 0.45 7.66 | size 0.55 0.2 0.025 | 24 points",
+  "awning-pole | #ad815b | at 6.64 0.86 8 | size 0.05 0.85 0.05 | 46 points",
+  "awning-pole | #ad815b | at 7.36 0.86 8 | size 0.05 0.85 0.05 | 46 points",
+  "striped-awning | #e7c56d | at 6.62 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "striped-awning | #f4e6ce | at 6.81 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "striped-awning | #e7c56d | at 7 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "striped-awning | #f4e6ce | at 7.19 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "striped-awning | #e7c56d | at 7.38 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "shop-sign | #e7c56d | at 7 1.52 8 | size 0.35 0.35 0.22 | 231 points",
+]
+`;
+
+exports[`things on the land > rock 1`] = `
+[
+  "tile | #a8c881 | at 7 0 8 | size 0.985 0.1 0.985 | 24 points",
+  "rock | #9fa79c | at 7 0.2 8 | size 0.58 0.47 0.46 | turn 0.12 3.76 0.25 | 60 points",
+  "rock-chip | #b8bba9 | at 7.24 0.11 7.87 | size 0.2 0.19 0.21 | turn 0.12 3.76 0 | 60 points",
+]
+`;
+
+exports[`things on the land > sandbox 1`] = `
+[
+  "tile | #a8c881 | at 7 0 8 | size 0.985 0.1 0.985 | 24 points",
+  "play-base | #d3b483 | at 7 0.08 8 | size 0.85 0.16 0.85 | 24 points",
+  "sandpit | #ead8a8 | at 7 0.18 8 | size 0.75 0.06 0.75 | 24 points",
+  "sand-bucket | #e7a183 | at 7.15 0.29 8 | size 0.22 0.2 0.22 | 231 points",
+]
+`;
+
+exports[`things on the land > shelter 1`] = `
+[
+  "tile | #a8c881 | at 7 0 8 | size 0.985 0.1 0.985 | 24 points",
+  "animal-shelter | #ad815b | at 7 0.35 8 | size 0.8 0.7 0.7 | 24 points",
+  "shelter-door | #6e6850 | at 7 0.23 7.64 | size 0.3 0.44 0.02 | 24 points",
+  "shelter-roof | #537965 | at 7 0.76 8 | size 0.95 0.15 0.85 | 24 points",
+]
+`;
+
+exports[`things on the land > slide 1`] = `
+[
+  "tile | #a8c881 | at 7 0 8 | size 0.985 0.1 0.985 | 24 points",
+  "play-base | #d3b483 | at 7 0.08 8 | size 0.85 0.16 0.85 | 24 points",
+  "play-post | #537965 | at 6.7 0.58 8 | size 0.09 1.1 0.09 | 24 points",
+  "play-post | #537965 | at 7.3 0.58 8 | size 0.09 1.1 0.09 | 24 points",
+  "play-beam | #dfad76 | at 7 1.1 8 | size 0.85 0.14 0.14 | 24 points",
+  "play-slide | #dc9e95 | at 7 0.5 7.85 | size 0.45 0.08 0.8 | turn 0.6 0 0 | 24 points",
+]
+`;
+
+exports[`things on the land > snacks 1`] = `
+[
+  "tile | #a8c881 | at 7 0 8 | size 0.985 0.1 0.985 | 24 points",
+  "shop-counter | #89b8bc | at 7 0.35 8 | size 0.8 0.7 0.65 | 24 points",
+  "shop-front | #f4e6ce | at 7 0.45 7.66 | size 0.55 0.2 0.025 | 24 points",
+  "awning-pole | #ad815b | at 6.64 0.86 8 | size 0.05 0.85 0.05 | 46 points",
+  "awning-pole | #ad815b | at 7.36 0.86 8 | size 0.05 0.85 0.05 | 46 points",
+  "striped-awning | #89b8bc | at 6.62 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "striped-awning | #f4e6ce | at 6.81 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "striped-awning | #89b8bc | at 7 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "striped-awning | #f4e6ce | at 7.19 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "striped-awning | #89b8bc | at 7.38 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "shop-sign | #89b8bc | at 7 1.52 8 | size 0.35 0.35 0.22 | 231 points",
+]
+`;
+
+exports[`things on the land > souvenir 1`] = `
+[
+  "tile | #a8c881 | at 7 0 8 | size 0.985 0.1 0.985 | 24 points",
+  "shop-counter | #d4b2cb | at 7 0.35 8 | size 0.8 0.7 0.65 | 24 points",
+  "shop-front | #f4e6ce | at 7 0.45 7.66 | size 0.55 0.2 0.025 | 24 points",
+  "awning-pole | #ad815b | at 6.64 0.86 8 | size 0.05 0.85 0.05 | 46 points",
+  "awning-pole | #ad815b | at 7.36 0.86 8 | size 0.05 0.85 0.05 | 46 points",
+  "striped-awning | #d4b2cb | at 6.62 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "striped-awning | #f4e6ce | at 6.81 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "striped-awning | #d4b2cb | at 7 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "striped-awning | #f4e6ce | at 7.19 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "striped-awning | #d4b2cb | at 7.38 1.22 8 | size 0.19 0.12 0.9 | 24 points",
+  "shop-sign | #d4b2cb | at 7 1.52 8 | size 0.35 0.35 0.22 | 231 points",
+]
+`;
+
+exports[`things on the land > stump 1`] = `
+[
+  "tile | #a8c881 | at 7 0 8 | size 0.985 0.1 0.985 | 24 points",
+  "stump | #997454 | at 7 0.19 8 | size 0.38 0.38 0.38 | 46 points",
+  "stump-rings | #d0b58d | at 7 0.39 8 | size 0.32 0.025 0.32 | 46 points",
+  "stump-splinter | #c5a174 | at 6.87 0.47 8.05 | size 0.08 0.151 0.11 | turn 0 0 -0.208 | 24 points",
+  "stump-splinter | #c5a174 | at 7.12 0.47 8.05 | size 0.08 0.226 0.11 | turn 0 0 0.192 | 24 points",
+]
+`;
+
+exports[`things on the land > swing 1`] = `
+[
+  "tile | #a8c881 | at 7 0 8 | size 0.985 0.1 0.985 | 24 points",
+  "play-base | #d3b483 | at 7 0.08 8 | size 0.85 0.16 0.85 | 24 points",
+  "play-post | #537965 | at 6.7 0.58 8 | size 0.09 1.1 0.09 | 24 points",
+  "play-post | #537965 | at 7.3 0.58 8 | size 0.09 1.1 0.09 | 24 points",
+  "play-beam | #dfad76 | at 7 1.1 8 | size 0.85 0.14 0.14 | 24 points",
+  "play-slide | #dc9e95 | at 7 0.5 7.85 | size 0.45 0.08 0.8 | 24 points",
+]
+`;
+
+exports[`things on the land > tower 1`] = `
+[
+  "tile | #a8c881 | at 7 0 8 | size 0.985 0.1 0.985 | 24 points",
+  "tower-post | #ad815b | at 6.7 0.8 7.7 | size 0.09 1.6 0.09 | 46 points",
+  "tower-post | #ad815b | at 6.7 0.8 8.3 | size 0.09 1.6 0.09 | 46 points",
+  "tower-post | #ad815b | at 7.3 0.8 7.7 | size 0.09 1.6 0.09 | 46 points",
+  "tower-post | #ad815b | at 7.3 0.8 8.3 | size 0.09 1.6 0.09 | 46 points",
+  "tower-platform | #537965 | at 7 1.5 8 | size 0.85 0.15 0.85 | 24 points",
+]
+`;
+
+exports[`things on the land > trampoline 1`] = `
+[
+  "tile | #a8c881 | at 7 0 8 | size 0.985 0.1 0.985 | 24 points",
+  "play-base | #d3b483 | at 7 0.08 8 | size 0.85 0.16 0.85 | 24 points",
+  "trampoline-rim | #d8ac8b | at 7 0.3 8 | size 0.8 0.12 0.8 | 46 points",
+  "trampoline-mat | #5d8991 | at 7 0.37 8 | size 0.66 0.03 0.66 | 46 points",
+]
+`;
+
+exports[`things on the land > tree 1`] = `
+[
+  "tile | #a8c881 | at 7 0 8 | size 0.985 0.1 0.985 | 24 points",
+  "tree-trunk | #997454 | at 7 0.45 8 | size 0.16 0.9 0.16 | 46 points",
+  "tree-crown | #76a878 | at 7 1.1 8 | size 0.85 1.05 0.85 | turn 0.12 3.76 0 | 60 points",
+  "tree-crown-light | #a8c583 | at 6.8 1.4 7.95 | size 0.65 0.65 0.65 | turn 0.12 3.76 0 | 60 points",
+]
+`;
+
+exports[`things on the land > trough 1`] = `
+[
+  "tile | #a8c881 | at 7 0 8 | size 0.985 0.1 0.985 | 24 points",
+  "feeding-box | #ad815b | at 7 0.12 8 | size 0.6 0.24 0.42 | 24 points",
+  "feeding-content | #88cbd2 | at 7 0.25 8 | size 0.48 0.045 0.31 | 24 points",
+]
+`;
+
+exports[`things on the land > weed 1`] = `
+[
+  "tile | #a8c881 | at 7 0 8 | size 0.985 0.1 0.985 | 24 points",
+  "weed-leaf | #8daa68 | at 6.86 0.2 7.88 | size 0.065 0.42 0.1 | turn 0 0 -0.4 | 24 points",
+  "weed-leaf | #74945e | at 7 0.28 7.88 | size 0.065 0.55 0.1 | turn 0 0.8 -0.2 | 24 points",
+  "weed-leaf | #8daa68 | at 7.14 0.2 7.88 | size 0.065 0.42 0.1 | turn 0 1.6 0 | 24 points",
+  "weed-leaf | #74945e | at 6.86 0.28 8.12 | size 0.065 0.55 0.1 | turn 0 2.4 0.2 | 24 points",
+  "weed-leaf | #8daa68 | at 7 0.2 8.12 | size 0.065 0.42 0.1 | turn 0 3.2 0.4 | 24 points",
+  "wild-bush | #7d9c69 | at 7.12 0.17 8 | size 0.6 0.38 0.5 | turn 0.12 3.76 0 | 60 points",
+]
+`;
+
+exports[`things on the land > weeds sprout an extra bush on every third diagonal 1`] = `
+[
+  "wild-bush | #7d9c69 | at 6.12 0.17 9 | size 0.6 0.38 0.5 | turn 0 4.23 0.13 | 60 points",
+  "",
+  "",
+]
+`;
+
+exports[`thought bubbles > a hungry fox thinks of meat 1`] = `
+[
+  "need-meat | #ce8d88 | at 0 0 -0.12 | size 0.36 0.28 0.08 | 231 points",
+  "meat-bone | #fff0d6 | at 0.065 0 -0.17 | size 0.1 0.1 0.025 | 231 points",
+]
+`;
+
+exports[`thought bubbles > a hungry otter thinks of fish 1`] = `
+[
+  "need-fish | #7eb9c8 | at 0.04 0 -0.12 | size 0.31 0.2 0.08 | 231 points",
+  "fish-tail | #7eb9c8 | at -0.15 0 -0.12 | size 0.14 0.14 0.06 | turn 0 0 0.785 | 24 points",
+  "fish-eye | #405e61 | at 0.12 0.035 -0.17 | size 0.035 0.035 0.02 | 231 points",
+]
+`;
+
+exports[`thought bubbles > a hungry pig thinks of grain 1`] = `
+[
+  "need-grain | #b49654 | at 0 0 -0.12 | size 0.035 0.4 0.04 | 24 points",
+  "grain-seed | #e3bf70 | at -0.065 -0.1 -0.12 | size 0.12 0.08 0.05 | turn 0 0 -0.5 | 231 points",
+  "grain-seed | #e3bf70 | at 0.065 -0.1 -0.12 | size 0.12 0.08 0.05 | turn 0 0 0.5 | 231 points",
+  "grain-seed | #e3bf70 | at -0.065 0 -0.12 | size 0.12 0.08 0.05 | turn 0 0 -0.5 | 231 points",
+  "grain-seed | #e3bf70 | at 0.065 0 -0.12 | size 0.12 0.08 0.05 | turn 0 0 0.5 | 231 points",
+  "grain-seed | #e3bf70 | at -0.065 0.1 -0.12 | size 0.12 0.08 0.05 | turn 0 0 -0.5 | 231 points",
+  "grain-seed | #e3bf70 | at 0.065 0.1 -0.12 | size 0.12 0.08 0.05 | turn 0 0 0.5 | 231 points",
+]
+`;
+
+exports[`thought bubbles > a hungry rabbit thinks of greens 1`] = `
+[
+  "need-food | #e29448 | at 0 -0.03 -0.12 | size 0.18 0.37 0.08 | turn 0 0 -0.4 | 231 points",
+  "carrot-leaf | #70a36a | at -0.06 0.19 -0.12 | size 0.07 0.17 0.04 | turn 0 0 -0.42 | 24 points",
+  "carrot-leaf | #70a36a | at 0.06 0.19 -0.12 | size 0.07 0.17 0.04 | turn 0 0 0.42 | 24 points",
+]
+`;
+
+exports[`thought bubbles > a hungry raccoon thinks of fruit 1`] = `
+[
+  "need-fruit | #e3937f | at 0 -0.03 -0.12 | size 0.32 0.3 0.08 | 231 points",
+  "fruit-leaf | #78a56b | at 0.08 0.17 -0.12 | size 0.16 0.08 0.05 | turn 0 0 0.4 | 231 points",
+]
+`;
+
+exports[`thought bubbles > a keeper who will clean  shows it 1`] = `
+[
+  "need-clean | #aa825b | at 0.04 0.04 -0.12 | size 0.06 0.34 0.05 | turn 0 0 -0.4 | 24 points",
+  "cleaning-brush | #6fa493 | at -0.04 -0.15 -0.12 | size 0.28 0.14 0.06 | 24 points",
+]
+`;
+
+exports[`thought bubbles > a keeper who will clear  shows it 1`] = `
+[
+  "need-clean | #aa825b | at 0.04 0.04 -0.12 | size 0.06 0.34 0.05 | turn 0 0 -0.4 | 24 points",
+  "cleaning-brush | #6fa493 | at -0.04 -0.15 -0.12 | size 0.28 0.14 0.06 | 24 points",
+]
+`;
+
+exports[`thought bubbles > a keeper who will feed fish shows it 1`] = `
+[
+  "need-fish | #7eb9c8 | at 0.04 0 -0.12 | size 0.31 0.2 0.08 | 231 points",
+  "fish-tail | #7eb9c8 | at -0.15 0 -0.12 | size 0.14 0.14 0.06 | turn 0 0 0.785 | 24 points",
+  "fish-eye | #405e61 | at 0.12 0.035 -0.17 | size 0.035 0.035 0.02 | 231 points",
+]
+`;
+
+exports[`thought bubbles > a keeper who will feed greens shows it 1`] = `
+[
+  "need-food | #e29448 | at 0 -0.03 -0.12 | size 0.18 0.37 0.08 | turn 0 0 -0.4 | 231 points",
+  "carrot-leaf | #70a36a | at -0.06 0.19 -0.12 | size 0.07 0.17 0.04 | turn 0 0 -0.42 | 24 points",
+  "carrot-leaf | #70a36a | at 0.06 0.19 -0.12 | size 0.07 0.17 0.04 | turn 0 0 0.42 | 24 points",
+]
+`;
+
+exports[`thought bubbles > a keeper who will pet  shows it 1`] = `
+[
+  "need-heart | #e76c91 | at 0 0 -0.12 | size 1 1 1 | 65 points",
+]
+`;
+
+exports[`thought bubbles > a keeper who will plant  shows it 1`] = `
+[
+  "need-plant | #709968 | at 0 -0.04 -0.12 | size 0.04 0.32 0.04 | 24 points",
+  "plant-leaf | #8db76d | at -0.1 0.07 -0.12 | size 0.22 0.1 0.05 | turn 0 0 -0.45 | 231 points",
+  "plant-leaf | #8db76d | at 0.1 0.07 -0.12 | size 0.22 0.1 0.05 | turn 0 0 0.45 | 231 points",
+  "plant-soil | #ad855f | at 0 -0.2 -0.12 | size 0.3 0.1 0.07 | 231 points",
+]
+`;
+
+exports[`thought bubbles > a keeper who will repair  shows it 1`] = `
+[
+  "need-work | #aa825b | at 0 -0.05 -0.12 | size 0.07 0.35 0.05 | turn 0 0 -0.3 | 24 points",
+  "repair-hammer | #829b98 | at 0.04 0.13 -0.12 | size 0.3 0.13 0.06 | 24 points",
+]
+`;
+
+exports[`thought bubbles > animals show thirst, affection and boredom only past their limits 1`] = `
+[
+  "need-water | #66b8d6 | at 0 -0.06 -0.12 | size 0.29 0.28 0.08 | 231 points",
+  "water-drop-tip | #66b8d6 | at 0 0.08 -0.12 | size 0.16 0.29 0.08 | 231 points",
+  "water-sparkle | #e9f5f0 | at -0.06 -0.05 -0.17 | size 0.045 0.1 0.02 | 231 points",
+]
+`;
+
+exports[`thought bubbles > animals show thirst, affection and boredom only past their limits 2`] = `
+[
+  "need-heart | #e76c91 | at 0 0 -0.12 | size 1 1 1 | 65 points",
+]
+`;
+
+exports[`thought bubbles > guests show one need at a time, the most urgent first 1`] = `
+[
+  "need-play | #e6b863 | at 0 0 -0.12 | size 0.35 0.35 0.07 | 231 points",
+  "play-eye | #617a65 | at -0.07 0.045 -0.17 | size 0.035 0.05 0.02 | 231 points",
+  "play-eye | #617a65 | at 0.07 0.045 -0.17 | size 0.035 0.05 0.02 | 231 points",
+  "play-smile | #617a65 | at 0 -0.07 -0.17 | size 0.14 0.05 0.02 | 231 points",
+]
+`;
+
+exports[`thought bubbles > guests show one need at a time, the most urgent first 2`] = `
+[
+  "need-rest | #7294aa | at 0 -0.14 -0.12 | size 0.3 0.055 0.05 | 24 points",
+  "need-rest | #7294aa | at 0 0.14 -0.12 | size 0.3 0.055 0.05 | 24 points",
+  "sleepy-z | #7294aa | at 0 0 -0.12 | size 0.06 0.34 0.05 | turn 0 0 -0.65 | 24 points",
+]
+`;
+
+exports[`thought bubbles > guests show one need at a time, the most urgent first 3`] = `
+[
+  "need-snack | #eaa3a0 | at 0 -0.07 -0.12 | size 0.3 0.3 0.08 | 24 points",
+  "popcorn-stripe | #fff1d9 | at -0.1 -0.08 -0.17 | size 0.035 0.25 0.025 | 24 points",
+  "popcorn-kernel | #fff0ba | at -0.1 0.14 -0.12 | size 0.16 0.15 0.09 | 231 points",
+  "popcorn-stripe | #fff1d9 | at 0 -0.08 -0.17 | size 0.035 0.25 0.025 | 24 points",
+  "popcorn-kernel | #fff0ba | at 0 0.11 -0.12 | size 0.16 0.15 0.09 | 231 points",
+  "popcorn-stripe | #fff1d9 | at 0.1 -0.08 -0.17 | size 0.035 0.25 0.025 | 24 points",
+  "popcorn-kernel | #fff0ba | at 0.1 0.14 -0.12 | size 0.16 0.15 0.09 | 231 points",
+]
+`;

@@ -14,7 +14,7 @@ npx playwright install --with-deps chromium firefox
 ```
 
 Coverage reports include every application TypeScript file. The configured minimum
-is 95% for each of statements, branches, functions, and lines. Tests should exercise
+is 99% for each of statements, branches, functions, and lines. Tests should exercise
 behavior and invariants; exclusions and weakened thresholds do not replace tests.
 
 Use `npm run format` before verification to apply Prettier. `npm run lint` checks
