@@ -373,7 +373,8 @@ function probe({ step }) {
 
   let request = window.requestAnimationFrame.bind(window);
   // Frames one after the other without waiting for the picture to be painted, for long play in software.
-  perf.hurry = () => {
+  perf.hurry = async () => {
+    const before = request;
     const { port1, port2 } = new window.MessageChannel();
     let queue = [];
     let turn = 0;
@@ -387,6 +388,8 @@ function probe({ step }) {
       if (queue.push(callback) === 1) port2.postMessage(null);
       return 0;
     };
+    // The game's next frame still waits for the browser. Only when it has come does the game run in the new loop.
+    await new Promise((done) => before(done));
   };
   // While the page is hidden, waiting frames are kept back and handed on afterwards, as a browser does.
   let kept = null;
@@ -724,7 +727,7 @@ async function soak(browser, url, save, seconds) {
   if (FIXED) {
     await page.evaluate((ms) => {
       window.__perf.setStep(ms);
-      window.__perf.hurry();
+      return window.__perf.hurry();
     }, SOAK_STEP * 1000);
   }
   for (let at = 0; at <= seconds; at += 30) {
@@ -735,6 +738,8 @@ async function soak(browser, url, save, seconds) {
       );
     if (at + 30 <= seconds)
       await play(page, FIXED ? (30 * STEP) / SOAK_STEP : 30);
+    // The probe's own list would otherwise grow with every slow frame and look like a small leak.
+    await page.evaluate(() => void (window.__perf.longTasks.length = 0));
   }
   const renderer = await page.evaluate(() => window.__perf.renderer());
   await context.close();
