@@ -9,11 +9,10 @@ export default defineConfig({
   build: { chunkSizeWarningLimit: 2000 },
   test: {
     include: ["tests/**/*.test.ts"],
-    // Vitest's 5 s are too short on a busy machine. The few tests that calculate for
-    // seconds even on a quiet one have a longer limit of their own; the code prepared
-    // for mutation tests makes them many times slower still.
-    testTimeout: 30_000,
-    hookTimeout: 30_000,
+    // Many tests run a whole zoo. They take seconds on a quiet machine, but with
+    // coverage on a very busy one more than half a minute.
+    testTimeout: 120_000,
+    hookTimeout: 120_000,
     coverage: {
       provider: "v8",
       include: ["src/**/*.ts"],
