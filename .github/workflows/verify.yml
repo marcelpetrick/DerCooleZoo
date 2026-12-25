@@ -1,0 +1,113 @@
+# SPDX-FileCopyrightText: 2026 Marcel Petrick
+# SPDX-License-Identifier: GPL-3.0-or-later
+# All quality gates for one commit. Used by the pipeline and by releases.
+# Leaves the tested website in the artifact "site" and the measured badge values
+# in "badges-coverage" and "badges-mutation".
+name: Verify
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  pipeline:
+    name: Local pipeline
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Install browser test dependencies
+        run: npx playwright install --with-deps chromium firefox
+      - name: Verify formatting, lint, types, documents, tests, coverage, build, browsers and Docker
+        run: ./localPipeline.sh
+      - name: Write coverage badges
+        run: node scripts/write-badge.mjs coverage coverage/coverage-summary.json badges
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: verification
+          path: |
+            coverage
+            playwright-report
+            test-results
+          retention-days: 14
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: dist
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: badges-coverage
+          path: badges
+          if-no-files-found: error
+          retention-days: 14
+  mutation:
+    name: Mutation tests ${{ matrix.shard }}/12
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Test one part of all mutants
+        env:
+          MUTATION_SHARD: ${{ matrix.shard }}/12
+        run: ./scripts/mutation.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mutation-${{ matrix.shard }}
+          path: reports/mutation
+          if-no-files-found: error
+          retention-days: 14
+  mutation-score:
+    name: Mutation score
+    needs: mutation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: mutation-*
+          path: reports/mutation
+      - name: Join all parts and enforce the minimum score
+        run: node scripts/mutation-score.mjs reports/mutation 12
+      - name: Write mutation badge
+        run: node scripts/write-badge.mjs mutation reports/mutation/mutation-summary.json badges
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: score
+          path: reports/mutation/mutation-summary.json
+          retention-days: 14
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: badges-mutation
+          path: badges
+          if-no-files-found: error
+          retention-days: 14
