@@ -2,10 +2,13 @@
 
 ## Local verification
 
-`./localPipeline.sh` is the release gate. Run it from any working directory; it
-changes to the repository root, stops on the first failure, and runs the checks in
-order. Node.js 24 and npm are required. Browser tests require the Playwright
-Chromium and Firefox downloads and operating-system libraries:
+`./localPipeline.sh` runs every gate except the mutation score, which
+`npm run mutation` checks ([details](#mutation-tests)). Nothing is published unless
+both pass in GitHub Actions. Run the script from any working directory; it changes to
+the repository root, stops on the first failure, and runs the checks in order.
+
+Node.js 24 and npm are required. Browser tests require the Playwright Chromium and
+Firefox downloads and operating-system libraries:
 
 ```sh
 npm ci

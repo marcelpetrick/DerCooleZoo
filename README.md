@@ -157,7 +157,7 @@ Useful commands:
 | `npm run coverage`          | Run tests and enforce the coverage gate         |
 | `npm run e2e`               | Run Playwright browser tests                    |
 | `npm run mutation`          | Run all mutation tests and enforce the score    |
-| `./localPipeline.sh`        | Run every release gate                          |
+| `./localPipeline.sh`        | Run every gate except the mutation score        |
 | `./scripts/check-docker.sh` | Build and smoke-test the container              |
 | `npm run version:patch`     | Increment package and lockfile patch version    |
 | `npm run version:minor`     | Increment the minor version for a major feature |
