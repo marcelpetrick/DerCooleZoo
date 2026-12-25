@@ -5,5 +5,7 @@ dist
 coverage
 test-results
 playwright-report
+reports
+.stryker-tmp
 docs
 *.log
