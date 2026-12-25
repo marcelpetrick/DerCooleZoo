@@ -6,12 +6,14 @@
  *
  *   node scripts/mutation-score.mjs <directory with JSON reports> [shards]
  *
- * score = killed / (killed + survived + not covered + timed out)
+ * score = killed / all mutants
  *
- * Raw counts are added before dividing. Timeouts count against the score, which
- * is stricter than Stryker's own formula. Mutants that cannot run at all are
- * reported separately and are in neither number. The result is written to
- * mutation-summary.json in the given directory.
+ * Raw counts are added before dividing. Only a failed test detects a mutant.
+ * Timeouts and mutants without a test result (runtime error, compile error,
+ * ignored) count against the score, which is stricter than Stryker's own formula:
+ * neither a crashing test runner nor an ignored mutant can raise it. The result is
+ * written to mutation-summary.json in the given directory, with a list of all
+ * undetected mutants.
  */
 import { appendFile, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -19,8 +21,16 @@ import { pathToFileURL } from "node:url";
 import { OTHER_SHARD } from "./mutation-shard.mjs";
 
 export const MINIMUM = 80;
-const COUNTED = ["Killed", "Survived", "NoCoverage", "Timeout"];
-const INVALID = ["RuntimeError", "CompileError", "Ignored"];
+/** Every final status of a mutant and the column that counts it. */
+const COLUMNS = /** @type {const} */ ({
+  Killed: "killed",
+  Survived: "survived",
+  NoCoverage: "notCovered",
+  Timeout: "timedOut",
+  RuntimeError: "noResult",
+  CompileError: "noResult",
+  Ignored: "noResult",
+});
 
 /**
  * @typedef {{ mutatorName: string, replacement?: string, status: string,
@@ -62,7 +72,7 @@ export function summarize(reports, shards = reports.length) {
     survived: 0,
     notCovered: 0,
     timedOut: 0,
-    invalid: 0,
+    noResult: 0,
   });
   const total = empty();
   /** @type {Record<string, ReturnType<typeof empty>>} */
@@ -71,21 +81,19 @@ export function summarize(reports, shards = reports.length) {
   for (const [id, { file, seen, results }] of all) {
     if (seen !== shards)
       throw new Error(`Not every report knows this mutant: ${id}`);
-    if (results.length !== 1)
+    // Stryker ignores mutants before it asks for the shard: every report has them.
+    const ignored =
+      results.length === shards &&
+      results.every(({ status }) => status === "Ignored");
+    if (results.length !== 1 && !ignored)
       throw new Error(`Tested ${results.length} times instead of once: ${id}`);
     const [mutant] = results;
-    if (![...COUNTED, ...INVALID].includes(mutant.status))
-      throw new Error(`Unfinished mutant (${mutant.status}): ${id}`);
-    const kind = /** @type {const} */ ({
-      Killed: "killed",
-      Survived: "survived",
-      NoCoverage: "notCovered",
-      Timeout: "timedOut",
-    })[mutant.status];
+    const column = COLUMNS[mutant.status];
+    if (!column) throw new Error(`Unfinished mutant (${mutant.status}): ${id}`);
     files[file] ??= empty();
-    total[kind ?? "invalid"]++;
-    files[file][kind ?? "invalid"]++;
-    if (kind && kind !== "killed")
+    total[column]++;
+    files[file][column]++;
+    if (column !== "killed")
       undetected.push({
         file,
         line: mutant.location.start.line,
@@ -97,11 +105,10 @@ export function summarize(reports, shards = reports.length) {
   return { ...rate(total), files: mapValues(files, rate), undetected };
 }
 
-/** @param {{ killed: number, survived: number, notCovered: number, timedOut: number, invalid: number }} counts */
+/** @param {{ killed: number, survived: number, notCovered: number, timedOut: number, noResult: number }} counts */
 function rate(counts) {
-  const valid =
-    counts.killed + counts.survived + counts.notCovered + counts.timedOut;
-  return { ...counts, valid, score: valid ? (counts.killed / valid) * 100 : 0 };
+  const total = Object.values(counts).reduce((sum, count) => sum + count, 0);
+  return { ...counts, total, score: (counts.killed / total) * 100 };
 }
 /**
  * @template T, R
@@ -118,11 +125,11 @@ const mapValues = (record, change) =>
 /** @param {ReturnType<typeof summarize>} summary */
 export function toMarkdown(summary) {
   const row = (name, counts) =>
-    `| ${name} | ${counts.score.toFixed(2)}% | ${counts.killed} | ${counts.survived} | ${counts.notCovered} | ${counts.timedOut} | ${counts.invalid} |`;
+    `| ${name} | ${counts.score.toFixed(2)}% | ${counts.killed} | ${counts.survived} | ${counts.notCovered} | ${counts.timedOut} | ${counts.noResult} |`;
   return [
     `## Mutation score: ${summary.score.toFixed(2)}% (minimum ${MINIMUM}%)`,
     "",
-    "| File | Score | Killed | Survived | Not covered | Timed out | Cannot run |",
+    "| File | Score | Killed | Survived | Not covered | Timed out | No result |",
     "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
     ...Object.entries(summary.files).map(([file, counts]) => row(file, counts)),
     row("**All**", summary),

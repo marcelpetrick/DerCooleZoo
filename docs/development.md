@@ -51,10 +51,12 @@ process namespace and cannot signal other programs. If the system does not allow
 that, the script stops without testing anything. GitHub's runners are disposable
 and run Stryker directly.
 
-The score is `killed / (killed + survived + not covered + timed out)`. Timeouts are
-listed separately and count against the score, which is stricter than Stryker's own
-formula. Mutants that cannot run at all are listed too, but count on neither side.
-No source file and no mutation type is excluded.
+The score is `killed / all mutants`: only a failed test detects a mutant. Survivors,
+mutants that no test covers, timeouts and mutants without a result count against it.
+"Without a result" means a runtime error, a compile error or an ignored mutant, so
+neither a crashing test runner nor a `Stryker disable` comment can raise the score.
+This is stricter than Stryker's own formula. `mutation-summary.json` lists every
+undetected mutant with its status. No source file and no mutation type is excluded.
 
 GitHub Actions divides the work into twelve parts. `MUTATION_SHARD=2/12` selects
 one; a part only tests and does not judge. `scripts/mutation-score.mjs` then adds

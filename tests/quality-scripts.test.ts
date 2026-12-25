@@ -70,7 +70,7 @@ describe("mutation shards", () => {
 describe("mutation score", () => {
   const other = (line: number) => mutant(line, "CompileError", OTHER_SHARD);
 
-  test("adds raw counts of all shards and counts timeouts against the score", () => {
+  test("adds raw counts of all shards and counts everything but killed against the score", () => {
     const summary = summarize([
       report(mutant(1), mutant(2, "Survived"), other(3), other(4), other(5)),
       report(
@@ -86,18 +86,50 @@ describe("mutation score", () => {
       survived: 1,
       notCovered: 1,
       timedOut: 1,
-      invalid: 1,
-      valid: 4,
-      score: 25,
+      noResult: 1,
+      total: 5,
+      score: 20,
     });
-    expect(summary.files["src/a.ts"].score).toBe(25);
+    expect(summary.files["src/a.ts"].score).toBe(20);
     expect(summary.undetected.map((m) => [m.line, m.status])).toEqual([
       [2, "Survived"],
       [3, "Timeout"],
       [4, "NoCoverage"],
+      [5, "RuntimeError"],
     ]);
     expect(toMarkdown(summary)).toContain(
-      "| **All** | 25.00% | 1 | 1 | 1 | 1 | 1 |",
+      "| **All** | 20.00% | 1 | 1 | 1 | 1 | 1 |",
+    );
+  });
+
+  test("cannot be raised by crashes, compile errors or ignored mutants", () => {
+    const score = (status: string) =>
+      summarize([
+        report(
+          ...Array.from({ length: 700 }, (_, i) =>
+            mutant(i + 1, i < 80 ? "Killed" : i < 100 ? "Survived" : status),
+          ),
+        ),
+      ]);
+    for (const status of ["RuntimeError", "CompileError", "Ignored"]) {
+      const summary = score(status);
+      expect(summary.score, status).toBe(score("Survived").score);
+      expect(summary.score, status).toBeCloseTo(11.43);
+      expect(summary.noResult, status).toBe(600);
+      expect(
+        summary.undetected.filter((m) => m.status === status),
+        status,
+      ).toHaveLength(600);
+    }
+  });
+
+  test("counts an ignored mutant once although every shard reports it", () => {
+    const ignored = mutant(1, "Ignored", "Ignored in the source");
+    expect(
+      summarize([report(ignored, mutant(2)), report(ignored, other(2))]),
+    ).toMatchObject({ killed: 1, noResult: 1, total: 2, score: 50 });
+    expect(() => summarize([report(ignored), report(mutant(1))])).toThrow(
+      "Tested 2 times",
     );
   });
 
