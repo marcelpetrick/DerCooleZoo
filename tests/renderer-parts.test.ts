@@ -6,6 +6,7 @@
  * keep a frozen place until the zoo is built again. Nobody may notice either.
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import type { ArcRotateCamera } from "@babylonjs/core/Cameras/arcRotateCamera.js";
 import { NullEngine } from "@babylonjs/core/Engines/nullEngine.js";
 import {
   Matrix,
@@ -155,31 +156,39 @@ function misplaced(nodes: TransformNode[]): string[] {
 }
 
 describe("shared shapes", () => {
-  test("a full zoo has thousands of parts but hardly more shapes than half a zoo", () => {
-    const half = setup(bigZoo(false));
-    const full = setup(bigZoo(true));
-    half.frame();
-    full.frame();
-    const [few, many] = [census(half.renderer), census(full.renderer)];
-    expect(many.meshes).toBeGreaterThan(4000);
-    expect(many.meshes).toBeGreaterThan(few.meshes * 1.5);
-    // Some rare pairs of shape and colour appear only in the full zoo.
-    expect(many.templates).toBeLessThan(few.templates + 5);
-    expect(many.templates).toBeLessThan(160);
-    // Only the player's ring and marker have a shape of their own.
-    expect(many.geometries).toBe(many.templates + 2);
-  });
+  test(
+    "a full zoo has thousands of parts but hardly more shapes than half a zoo",
+    { timeout: 90_000 },
+    () => {
+      const half = setup(bigZoo(false));
+      const full = setup(bigZoo(true));
+      half.frame();
+      full.frame();
+      const [few, many] = [census(half.renderer), census(full.renderer)];
+      expect(many.meshes).toBeGreaterThan(4000);
+      expect(many.meshes).toBeGreaterThan(few.meshes * 1.5);
+      // Some rare pairs of shape and colour appear only in the full zoo.
+      expect(many.templates).toBeLessThan(few.templates + 5);
+      expect(many.templates).toBeLessThan(160);
+      // Only the player's ring and marker have a shape of their own.
+      expect(many.geometries).toBe(many.templates + 2);
+    },
+  );
 
-  test("building the zoo again and again leaves nothing behind", () => {
-    const { game, renderer, frame } = setup(bigZoo(true));
-    frame();
-    const before = census(renderer);
-    for (let round = 0; round < 5; round++) {
-      game.revision++;
+  test(
+    "building the zoo again and again leaves nothing behind",
+    { timeout: 90_000 },
+    () => {
+      const { game, renderer, frame } = setup(bigZoo(true));
       frame();
-    }
-    expect(census(renderer)).toEqual(before);
-  });
+      const before = census(renderer);
+      for (let round = 0; round < 5; round++) {
+        game.revision++;
+        frame();
+      }
+      expect(census(renderer)).toEqual(before);
+    },
+  );
 
   test("animals, guests, helpers and celebrations that leave are forgotten", () => {
     const { game, renderer, frame } = setup();
@@ -472,4 +481,33 @@ test("the engine hears where each picture begins and ends", () => {
   frame();
   frame();
   expect(order).toEqual(["begin", "picture", "end", "begin", "picture", "end"]);
+});
+
+test("after a drag the camera glides equally long on slow and fast screens", () => {
+  /** Milliseconds until nine tenths of the glide are done, and its whole length. */
+  const glide = (frameMs: number) => {
+    const { scene, frame } = setup();
+    const camera = scene.activeCamera as ArcRotateCamera;
+    for (let i = 0; i < 5; i++) frame(frameMs);
+    const from = camera.alpha;
+    const path: number[] = [];
+    // What Babylon's pointer input adds during a drag.
+    camera.movement.rotationAccumulatedPixels.x = 100;
+    for (let ms = 0; ms < 5000; ms += frameMs) {
+      frame(frameMs);
+      path.push(camera.alpha - from);
+    }
+    const length = path.at(-1)!;
+    const done = path.findIndex((way) => way >= length * 0.9) + 1;
+    return { length, ms: done * frameMs };
+  };
+  const slow = glide(1000 / 15),
+    usual = glide(1000 / 60),
+    fast = glide(1000 / 144);
+  expect(usual.length).toBeGreaterThan(0.1);
+  for (const other of [slow, fast]) {
+    expect(other.length / usual.length).toBeCloseTo(1, 1);
+    // One picture of the slow screen is already 67 ms.
+    expect(Math.abs(other.ms - usual.ms)).toBeLessThan(80);
+  }
 });

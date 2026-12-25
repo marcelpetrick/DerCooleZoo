@@ -609,81 +609,86 @@ test("thoughts face the player from every side of the zoo", () => {
   }
 });
 
-test("gestures stay small: nobody spins, hops without a reason or turns away for good", () => {
-  let now = 0;
-  const clock = vi.spyOn(performance, "now").mockImplementation(() => now);
-  try {
-    const { game, renderer } = setup();
-    const a = game.animals[0];
-    game.visitors = [visitorAt(100, 6, 4), visitorAt(101, 7, 5)];
-    game.visitors[0].activity = "snack";
-    game.keeper.task = {
-      kind: "clean",
-      target: { x: 1, z: 6 },
-      animal: 0,
-      route: [],
-      progress: 0,
-      carrying: "",
-    };
-    renderer.render();
-    const node = (name: string) => renderer.scene.getTransformNodeByName(name)!;
-    const part = (name: string, id: string) =>
-      node(name)
-        .getChildMeshes()
-        .find((mesh) => mesh.name === id)!;
-    const animal = node(`animal-${a.id}`);
-    /** The smallest and the largest value within three seconds. */
-    const range = (value: () => number) => {
-      const seen: number[] = [];
-      for (let i = 0; i < 60; i++) {
-        now += 50;
-        game.time += 0.05;
-        renderer.render();
-        seen.push(value());
-      }
-      return [Math.min(...seen), Math.max(...seen)];
-    };
-    const expectBetween = (
-      value: () => number,
-      [low, high]: [number, number],
-    ) => {
-      const [min, max] = range(value);
-      expect(min).toBeGreaterThanOrEqual(low - 1e-9);
-      expect(max).toBeLessThanOrEqual(high + 1e-9);
-      // It does move, through most of the room it has.
-      expect(max - min).toBeGreaterThan((high - low) * 0.7);
-    };
-    a.activity = "idle";
-    expectBetween(() => animal.position.y, [0, 0.035]);
-    expect(animal.rotation.z).toBe(0);
-    a.activity = "swim";
-    expectBetween(() => animal.rotation.z, [-0.12, 0.12]);
-    a.activity = "play";
-    expectBetween(() => animal.rotation.z, [-0.08, 0.08]);
-    expectBetween(
-      () => part("keeper", "person-head").rotation.z,
-      [-0.15, 0.15],
-    );
-    expectBetween(
-      () => part("visitor-100", "person-arm").rotation.x,
-      [-1.15, -0.45],
-    );
-    expect(part("visitor-101", "person-arm").rotation.x).toBeCloseTo(0, 6);
-    // An animal that looks elsewhere comes back to its calm view.
-    a.activity = "idle";
-    animal.rotation.y = 1;
-    for (let i = 0; i < 100; i++) {
-      now += 50;
+test(
+  "gestures stay small: nobody spins, hops without a reason or turns away for good",
+  { timeout: 90_000 },
+  () => {
+    let now = 0;
+    const clock = vi.spyOn(performance, "now").mockImplementation(() => now);
+    try {
+      const { game, renderer } = setup();
+      const a = game.animals[0];
+      game.visitors = [visitorAt(100, 6, 4), visitorAt(101, 7, 5)];
+      game.visitors[0].activity = "snack";
+      game.keeper.task = {
+        kind: "clean",
+        target: { x: 1, z: 6 },
+        animal: 0,
+        route: [],
+        progress: 0,
+        carrying: "",
+      };
       renderer.render();
+      const node = (name: string) =>
+        renderer.scene.getTransformNodeByName(name)!;
+      const part = (name: string, id: string) =>
+        node(name)
+          .getChildMeshes()
+          .find((mesh) => mesh.name === id)!;
+      const animal = node(`animal-${a.id}`);
+      /** The smallest and the largest value within three seconds. */
+      const range = (value: () => number) => {
+        const seen: number[] = [];
+        for (let i = 0; i < 60; i++) {
+          now += 50;
+          game.time += 0.05;
+          renderer.render();
+          seen.push(value());
+        }
+        return [Math.min(...seen), Math.max(...seen)];
+      };
+      const expectBetween = (
+        value: () => number,
+        [low, high]: [number, number],
+      ) => {
+        const [min, max] = range(value);
+        expect(min).toBeGreaterThanOrEqual(low - 1e-9);
+        expect(max).toBeLessThanOrEqual(high + 1e-9);
+        // It does move, through most of the room it has.
+        expect(max - min).toBeGreaterThan((high - low) * 0.7);
+      };
+      a.activity = "idle";
+      expectBetween(() => animal.position.y, [0, 0.035]);
+      expect(animal.rotation.z).toBe(0);
+      a.activity = "swim";
+      expectBetween(() => animal.rotation.z, [-0.12, 0.12]);
+      a.activity = "play";
+      expectBetween(() => animal.rotation.z, [-0.08, 0.08]);
+      expectBetween(
+        () => part("keeper", "person-head").rotation.z,
+        [-0.15, 0.15],
+      );
+      expectBetween(
+        () => part("visitor-100", "person-arm").rotation.x,
+        [-1.15, -0.45],
+      );
+      expect(part("visitor-101", "person-arm").rotation.x).toBeCloseTo(0, 6);
+      // An animal that looks elsewhere comes back to its calm view.
+      a.activity = "idle";
+      animal.rotation.y = 1;
+      for (let i = 0; i < 100; i++) {
+        now += 50;
+        renderer.render();
+      }
+      expect(animal.rotation.y).toBeCloseTo(
+        Math.sin(game.time * 0.5 + a.id) * 0.2,
+        4,
+      );
+    } finally {
+      clock.mockRestore();
     }
-    expect(animal.rotation.y).toBeCloseTo(
-      Math.sin(game.time * 0.5 + a.id) * 0.2,
-      4,
-    );
-  } finally {
-    clock.mockRestore();
-  }
-});
+  },
+);
 
 test("the player is clearly marked and roughland uses angular, varied geometry", () => {
   const { game, renderer } = setup();

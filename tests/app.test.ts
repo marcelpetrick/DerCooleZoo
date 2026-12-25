@@ -54,52 +54,56 @@ function setup(start = true, storage?: Storage, schedule = false) {
   return { root, app, click };
 }
 describe("playable interface wired to real simulation and renderer", () => {
-  test("chooses a starter, guides first actions, delivers food and cleans droppings", () => {
-    const { root, app, click } = setup(false);
-    app.select({ x: 1, z: 1 });
-    app.step(1);
-    expect(root.querySelector("[role=dialog]")).toBeTruthy();
-    click("starter:goat");
-    click("start");
-    expect(app.game.animals[0].species).toBe("goat");
-    expect(root.querySelector("[role=dialog]")).toBeNull();
-    expect(root.querySelector(".todo")!.textContent).toContain("weeds");
-    app.select({ x: 2, z: 6 });
-    expect(app.game.keeper.task?.kind).toBe("clear");
-    advance(app.game, 12);
-    app.step(0);
-    expect(app.game.counters.clear).toBe(1);
-    app.action("tab:inspect");
-    app.select({ x: 0, z: 5 });
-    click("job:repair:3,3");
-    advance(app.game, 10);
-    app.step(0);
-    expect(app.game.counters.repaired).toBe(1);
-    app.select({ ...app.game.animals[0] });
-    expect(root.querySelector(".animal-profile")!.textContent).toContain(
-      "goat",
-    );
-    click("care:feed");
-    expect(app.game.keeper.task?.carrying).toBe("greens");
-    app.step(0.2);
-    advance(app.game, 14);
-    app.step(0);
-    expect(app.game.tiles.reduce((sum, cell) => sum + cell.dirt, 0)).toBe(1);
-    app.select({ ...app.game.animals[0] });
-    click("care:clean");
-    advance(app.game, 8);
-    app.select({ ...app.game.animals[0] });
-    click("care:pet");
-    advance(app.game, 2);
-    app.step(0);
-    expect(app.game.tiles.every((cell) => cell.dirt === 0)).toBe(true);
-    click("gate");
-    advance(app.game, 20);
-    app.step(0);
-    expect(app.game.visitors.length).toBeGreaterThan(0);
-    click("gate");
-    expect(app.game.open).toBe(false);
-  });
+  test(
+    "chooses a starter, guides first actions, delivers food and cleans droppings",
+    { timeout: 90_000 },
+    () => {
+      const { root, app, click } = setup(false);
+      app.select({ x: 1, z: 1 });
+      app.step(1);
+      expect(root.querySelector("[role=dialog]")).toBeTruthy();
+      click("starter:goat");
+      click("start");
+      expect(app.game.animals[0].species).toBe("goat");
+      expect(root.querySelector("[role=dialog]")).toBeNull();
+      expect(root.querySelector(".todo")!.textContent).toContain("weeds");
+      app.select({ x: 2, z: 6 });
+      expect(app.game.keeper.task?.kind).toBe("clear");
+      advance(app.game, 12);
+      app.step(0);
+      expect(app.game.counters.clear).toBe(1);
+      app.action("tab:inspect");
+      app.select({ x: 0, z: 5 });
+      click("job:repair:3,3");
+      advance(app.game, 10);
+      app.step(0);
+      expect(app.game.counters.repaired).toBe(1);
+      app.select({ ...app.game.animals[0] });
+      expect(root.querySelector(".animal-profile")!.textContent).toContain(
+        "goat",
+      );
+      click("care:feed");
+      expect(app.game.keeper.task?.carrying).toBe("greens");
+      app.step(0.2);
+      advance(app.game, 14);
+      app.step(0);
+      expect(app.game.tiles.reduce((sum, cell) => sum + cell.dirt, 0)).toBe(1);
+      app.select({ ...app.game.animals[0] });
+      click("care:clean");
+      advance(app.game, 8);
+      app.select({ ...app.game.animals[0] });
+      click("care:pet");
+      advance(app.game, 2);
+      app.step(0);
+      expect(app.game.tiles.every((cell) => cell.dirt === 0)).toBe(true);
+      click("gate");
+      advance(app.game, 20);
+      app.step(0);
+      expect(app.game.visitors.length).toBeGreaterThan(0);
+      click("gate");
+      expect(app.game.open).toBe(false);
+    },
+  );
   test("constructs all categories, terrain, edges in both orientations and adopts animals", () => {
     const { root, app, click } = setup();
     app.game.coins = 10000;

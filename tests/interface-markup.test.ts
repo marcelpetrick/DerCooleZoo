@@ -16,6 +16,7 @@ import {
   startEvent,
   tile,
 } from "../src/game";
+import { t } from "../src/i18n";
 import { save } from "../src/storage";
 
 let app: ReturnType<typeof mount>;
@@ -237,7 +238,9 @@ test("a picture in which nothing happens leaves the page alone", () => {
   app.game.coins = 0;
   app.step(0);
   expect(coins()).toBe("0");
-  expect(root.querySelector(".stat")!.getAttribute("title")).not.toBe("");
+  expect(root.querySelector(".stat")!.getAttribute("title")).toBe(
+    t("en", "tip.stats"),
+  );
 });
 
 test("starting over needs a confirmation", () => {

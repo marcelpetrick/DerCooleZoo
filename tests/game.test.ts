@@ -533,19 +533,23 @@ test("a hired carer feeds and waters a hungry pen by itself", () => {
   expect(g.animals[0].hunger).toBeGreaterThan(65);
 });
 
-test("hiring stops at 16 teammates and every resulting save stays loadable", () => {
-  const g = rich();
-  for (let i = 0; i < 16; i++) {
-    expect(hire(g, "vendor")).toBe(true);
+test(
+  "hiring stops at 16 teammates and every resulting save stays loadable",
+  { timeout: 90_000 },
+  () => {
+    const g = rich();
+    for (let i = 0; i < 16; i++) {
+      expect(hire(g, "vendor")).toBe(true);
+      expect(importGame(exportGame(g))).toEqual(g);
+    }
+    const coins = g.coins;
+    expect(hire(g, "keeper")).toBe(false);
+    expect(g.workers).toHaveLength(16);
+    expect(g.message).toBe("staffFull");
+    expect(g.coins).toBe(coins);
     expect(importGame(exportGame(g))).toEqual(g);
-  }
-  const coins = g.coins;
-  expect(hire(g, "keeper")).toBe(false);
-  expect(g.workers).toHaveLength(16);
-  expect(g.message).toBe("staffFull");
-  expect(g.coins).toBe(coins);
-  expect(importGame(exportGame(g))).toEqual(g);
-});
+  },
+);
 
 test("free fence removal releases trapped visitors even when coins are zero", () => {
   const g = createGame();

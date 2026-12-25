@@ -9,9 +9,10 @@ export default defineConfig({
   build: { chunkSizeWarningLimit: 2000 },
   test: {
     include: ["tests/**/*.test.ts"],
-    // The long zoo diaries calculate for seconds, and for a minute on a busy machine.
-    testTimeout: 90_000,
-    hookTimeout: 90_000,
+    // Vitest's 5 s are too short on a busy machine. The few tests that calculate for
+    // seconds even on a quiet one have a longer limit of their own.
+    testTimeout: 30_000,
+    hookTimeout: 30_000,
     coverage: {
       provider: "v8",
       include: ["src/**/*.ts"],

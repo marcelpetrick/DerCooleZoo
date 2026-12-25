@@ -1989,7 +1989,8 @@ export function createRenderer(
     animateCelebration();
     updateCamera();
     // The game has its own frame loop, so the engine has to be told where a
-    // picture begins and ends: it clears up after removed shapes only then.
+    // picture begins and ends. Only then does it clear up after removed shapes, and
+    // only then does the camera glide by time instead of by picture after a drag.
     engine.beginFrame();
     scene.render();
     engine.endFrame();
