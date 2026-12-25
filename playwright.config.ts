@@ -1,6 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Marcel Petrick
 // SPDX-License-Identifier: GPL-3.0-or-later
 import { defineConfig, devices } from "@playwright/test";
+import { previewPort } from "./vite.config";
+const origin = `http://127.0.0.1:${previewPort}`;
 export default defineConfig({
   testDir: "./e2e",
   fullyParallel: true,
@@ -10,7 +12,7 @@ export default defineConfig({
   expect: { timeout: 10000 },
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
-    baseURL: "http://127.0.0.1:4173",
+    baseURL: origin,
     // The game follows the browser language; scenarios pin English unless
     // they test German explicitly.
     locale: "en-US",
@@ -51,7 +53,7 @@ export default defineConfig({
   ],
   webServer: {
     command: "npm run preview",
-    url: "http://127.0.0.1:4173",
+    url: origin,
     reuseExistingServer: !process.env.CI,
   },
 });

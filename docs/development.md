@@ -23,6 +23,10 @@ without generating output. `npm test` provides a faster unit/integration feedbac
 loop; the full gate additionally collects coverage, builds, runs browser tests,
 and validates the container.
 
+`npm run preview` and the browser tests use port 4173. If another program already
+uses it, choose a free one: `ZOO_PORT=4273 npm run e2e`. Outside CI the browser
+tests reuse a server that already answers on the port, so make sure it is this game.
+
 Linux CI runs Firefox with a real X display because its native headless backend
 cannot create WebGL on the GitHub-hosted runner. The same local pipeline enables
 Mesa software rendering and starts Xvfb when `CI` is set and `DISPLAY` is absent.

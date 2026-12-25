@@ -134,7 +134,7 @@ Useful commands:
 | --------------------------- | ----------------------------------------------- |
 | `npm run dev`               | Start the Vite development server               |
 | `npm run build`             | Build the static production application         |
-| `npm run preview`           | Serve `dist/` on port 4173                      |
+| `npm run preview`           | Serve `dist/` on port 4173 (or `ZOO_PORT`)      |
 | `npm run lint`              | Check ESLint and Prettier                       |
 | `npm run format`            | Apply formatting                                |
 | `npm run typecheck`         | Run strict TypeScript checks                    |

@@ -1,8 +1,11 @@
 // SPDX-FileCopyrightText: 2026 Marcel Petrick
 // SPDX-License-Identifier: GPL-3.0-or-later
 import { defineConfig } from "vitest/config";
+/** Port of `npm run preview` and the browser tests; ZOO_PORT overrides it. */
+export const previewPort = Number(process.env.ZOO_PORT || 4173);
 export default defineConfig({
   base: "./",
+  preview: { host: "0.0.0.0", port: previewPort, strictPort: true },
   build: { chunkSizeWarningLimit: 2000 },
   test: {
     include: ["tests/**/*.test.ts"],
