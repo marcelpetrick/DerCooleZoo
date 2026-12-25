@@ -507,6 +507,13 @@ export function mount(root: HTMLElement, options: AppOptions = {}) {
       coinTimer = null;
     }, 700);
   }
+  // This runs for every picture. Text is written only if it changed, because the
+  // browser works out the layout of the page again after each write.
+  function write(selector: string, text: string) {
+    const element = root.querySelector(selector)!;
+    if (element.textContent !== text) element.textContent = text;
+  }
+  let shownStats = "";
   function update() {
     if (game.goals.length > lastGoals) cue("goal");
     if ((game.counters.adopted ?? 0) > lastAdopted) cue("arrival");
@@ -532,10 +539,9 @@ export function mount(root: HTMLElement, options: AppOptions = {}) {
       cue("laugh");
       lastLaugh = game.time;
     }
-    const ticketPrice = root.querySelector("#ticket-price");
-    if (ticketPrice) {
-      ticketPrice.textContent = `${game.ticket} 🪙`;
-      root.querySelector("#ticket-feedback")!.textContent = ticketAdvice();
+    if (root.querySelector("#ticket-price")) {
+      write("#ticket-price", `${game.ticket} 🪙`);
+      write("#ticket-feedback", ticketAdvice());
     }
     renderer.setPlacementMode(tool !== null);
     canvas.style.cursor = tool ? "crosshair" : "pointer";
@@ -581,36 +587,45 @@ export function mount(root: HTMLElement, options: AppOptions = {}) {
       game.animals.reduce((sum, a) => sum + welfare(game, a), 0) /
         game.animals.length,
     );
-    root.querySelector("#stats")!.innerHTML =
-      `<div class="stat coins"><span>🪙</span><strong data-testid="coins">${Math.floor(game.coins)}</strong><small>${tr("ui.coins")}</small></div><div class="stat"><span>★</span><strong>${"★".repeat(game.stars)}${"☆".repeat(5 - game.stars)}</strong><small>${tr("ui.stars")}</small></div><div class="stat"><span>👋</span><strong data-testid="visitors">${game.visitors.length}</strong><small>${tr("ui.visitors")}</small></div><div class="stat"><span>💚</span><strong>${avg}%</strong><small>${tr("ui.welfare")}</small></div>`;
-    root.querySelector("#world-hint")!.textContent = tool
-      ? `${tr("ui.chooseTile")} · ${tr((tool.kind === "enclosure" ? "home." : tool.kind === "terrain" ? "terrain." : tool.kind === "fence" ? "tool." : "building.") + tool.id.split("-")[0])}`
-      : tr(game.open ? "ui.gateOpen" : "ui.gateClosed");
-    root.querySelector("#keeper-status")!.textContent =
-      `🧑‍🌾 ${tr("ui.keeper")} · ${game.keeper.task ? tr("message." + game.keeper.task.kind) : tr("ui.ready")}${game.keeper.task?.carrying ? " 🥕" : ""}`;
-    root.querySelector("#toast")!.textContent = tr("message." + game.message);
-    const task = root.querySelector<HTMLButtonElement>("#next-task")!;
+    const stats = `<div class="stat coins"><span>🪙</span><strong data-testid="coins">${Math.floor(game.coins)}</strong><small>${tr("ui.coins")}</small></div><div class="stat"><span>★</span><strong>${"★".repeat(game.stars)}${"☆".repeat(5 - game.stars)}</strong><small>${tr("ui.stars")}</small></div><div class="stat"><span>👋</span><strong data-testid="visitors">${game.visitors.length}</strong><small>${tr("ui.visitors")}</small></div><div class="stat"><span>💚</span><strong>${avg}%</strong><small>${tr("ui.welfare")}</small></div>`;
+    if (stats !== shownStats) {
+      root.querySelector("#stats")!.innerHTML = stats;
+      shownStats = stats;
+    }
+    write(
+      "#world-hint",
+      tool
+        ? `${tr("ui.chooseTile")} · ${tr((tool.kind === "enclosure" ? "home." : tool.kind === "terrain" ? "terrain." : tool.kind === "fence" ? "tool." : "building.") + tool.id.split("-")[0])}`
+        : tr(game.open ? "ui.gateOpen" : "ui.gateClosed"),
+    );
+    write(
+      "#keeper-status",
+      `🧑‍🌾 ${tr("ui.keeper")} · ${game.keeper.task ? tr("message." + game.keeper.task.kind) : tr("ui.ready")}${game.keeper.task?.carrying ? " 🥕" : ""}`,
+    );
+    write("#toast", tr("message." + game.message));
     const nextGoal = goalIds.find((goal) => !game.goals.includes(goal));
-    task.hidden = !started;
-    task.textContent = `✨ ${game.goals.length}/${goalIds.length} · ${nextGoal ? tr("ui.nextTask") + ": " + tr("goal." + nextGoal) : tr("ui.tasksDone")}`;
-    const event = root.querySelector("#zoo-event")!;
+    root.querySelector<HTMLButtonElement>("#next-task")!.hidden = !started;
+    write(
+      "#next-task",
+      `✨ ${game.goals.length}/${goalIds.length} · ${nextGoal ? tr("ui.nextTask") + ": " + tr("goal." + nextGoal) : tr("ui.tasksDone")}`,
+    );
     const visibleEvent =
       activeEvent(game) ||
       (friendlyEvents.some((event) => event === game.event)
         ? "welcome"
         : game.event);
-    event.textContent = tr("event." + visibleEvent);
-    event.classList.toggle(
-      "celebrating",
-      ["arrival", "goal", "expansion", "birthday"].includes(visibleEvent),
-    );
-    root.querySelector('[data-action="pause"]')!.textContent = game.paused
-      ? "▶"
-      : "Ⅱ";
+    write("#zoo-event", tr("event." + visibleEvent));
+    root
+      .querySelector("#zoo-event")!
+      .classList.toggle(
+        "celebrating",
+        ["arrival", "goal", "expansion", "birthday"].includes(visibleEvent),
+      );
+    write('[data-action="pause"]', game.paused ? "▶" : "Ⅱ");
     root
       .querySelector('[data-action="pause"]')!
       .setAttribute("aria-label", tr(game.paused ? "ui.play" : "ui.pause"));
-    root.querySelector('[data-action="speed"]')!.textContent = `${speed}×`;
+    write('[data-action="speed"]', `${speed}×`);
     decorateHelp();
   }
   function showStarter() {

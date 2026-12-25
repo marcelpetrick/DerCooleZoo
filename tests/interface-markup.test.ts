@@ -208,6 +208,38 @@ test("status line, statistics, hints and announcements follow the zoo", () => {
   expect(markup(".top-actions")).toMatchSnapshot();
 });
 
+test("a picture in which nothing happens leaves the page alone", () => {
+  open((game) => {
+    game.paused = true;
+  });
+  app.step(0);
+  // Every text and element, in order: a rewritten text is a new node.
+  const nodes = () => {
+    const walker = document.createTreeWalker(root);
+    const found: Node[] = [];
+    while (walker.nextNode()) found.push(walker.currentNode);
+    return found;
+  };
+  const before = nodes();
+  for (let i = 0; i < 3; i++) app.step(1 / 60);
+  const after = nodes();
+  expect(after).toHaveLength(before.length);
+  expect(
+    after
+      .filter((node, i) => node !== before[i])
+      .map((node) => node.parentElement!.outerHTML),
+  ).toEqual([]);
+  // A change is still shown at once, and also when it is taken back.
+  const coins = () => root.querySelector('[data-testid="coins"]')!.textContent;
+  app.game.coins = 12;
+  app.step(0);
+  expect(coins()).toBe("12");
+  app.game.coins = 0;
+  app.step(0);
+  expect(coins()).toBe("0");
+  expect(root.querySelector(".stat")!.getAttribute("title")).not.toBe("");
+});
+
 test("starting over needs a confirmation", () => {
   open((game) => {
     game.coins = 33;
