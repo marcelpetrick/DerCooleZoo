@@ -539,8 +539,147 @@ test("walking uses elapsed time, swings limbs gently and eases to a standstill",
     // the same two seconds as 60 fps with a third of the full-scene renders.
     for (now = 150; now <= 2000; now += 50) fast.renderer.render();
     expect(a.position.x).toBeCloseTo(2, 6);
+    // Only guests keep to one side of the path.
+    expect(a.position.z).toBeCloseTo(5, 6);
     expect(Math.abs(leg.rotation.x)).toBeLessThan(swing / 10);
     expect(a.position.y).toBeLessThan(0.002);
+  } finally {
+    clock.mockRestore();
+  }
+});
+
+const visitorAt = (id: number, x: number, z: number): Visitor => ({
+  id,
+  x,
+  z,
+  type: "parent",
+  family: id,
+  happiness: 60,
+  hunger: 70,
+  energy: 70,
+  fun: 70,
+  age: 1,
+  duration: 60,
+  route: [],
+  activity: "watch",
+});
+
+test("guests who meet on one spot step apart by the same distance", () => {
+  // The clock stands still, so nobody walks and only the distance is corrected.
+  const clock = vi.spyOn(performance, "now").mockReturnValue(1000);
+  try {
+    const { game, renderer } = setup();
+    game.visitors = [visitorAt(100, 6, 4), visitorAt(101, 6, 4)];
+    renderer.render();
+    const [a, b] = [100, 101].map(
+      (id) => renderer.scene.getTransformNodeByName(`visitor-${id}`)!.position,
+    );
+    expect(a.asArray().concat(b.asArray()).every(Number.isFinite)).toBe(true);
+    expect(Vector3.Distance(a, b)).toBeCloseTo(0.42, 6);
+    // One behind the other, they move only along the path.
+    a.set(6, 0, 4);
+    b.set(6, 0, 4.2);
+    renderer.render();
+    expect([a.x, a.z, b.x, b.z].map((n) => Number(n.toFixed(6)))).toEqual([
+      6, 3.89, 6, 4.31,
+    ]);
+  } finally {
+    clock.mockRestore();
+  }
+});
+
+test("thoughts face the player from every side of the zoo", () => {
+  const { game, renderer } = setup();
+  game.animals[0].hunger = 10;
+  const camera = renderer.scene.activeCamera as ArcRotateCamera;
+  for (let turn = 0; turn < 4; turn++) {
+    renderer.render();
+    const bubble = renderer.scene.getTransformNodeByName(
+      `bubble-animal-${game.animals[0].id}`,
+    )!;
+    expect(bubble.isEnabled()).toBe(true);
+    // The picture is drawn on the front, which looks along the negative z axis.
+    const front = Vector3.TransformNormal(
+      new Vector3(0, 0, -1),
+      bubble.computeWorldMatrix(true),
+    ).normalize();
+    const toPlayer = camera.position.subtract(camera.target).normalize();
+    expect(Vector3.Dot(front, toPlayer), `turn ${turn}`).toBeCloseTo(1, 4);
+    renderer.rotate(Math.PI / 2);
+  }
+});
+
+test("gestures stay small: nobody spins, hops without a reason or turns away for good", () => {
+  let now = 0;
+  const clock = vi.spyOn(performance, "now").mockImplementation(() => now);
+  try {
+    const { game, renderer } = setup();
+    const a = game.animals[0];
+    game.visitors = [visitorAt(100, 6, 4), visitorAt(101, 7, 5)];
+    game.visitors[0].activity = "snack";
+    game.keeper.task = {
+      kind: "clean",
+      target: { x: 1, z: 6 },
+      animal: 0,
+      route: [],
+      progress: 0,
+      carrying: "",
+    };
+    renderer.render();
+    const node = (name: string) => renderer.scene.getTransformNodeByName(name)!;
+    const part = (name: string, id: string) =>
+      node(name)
+        .getChildMeshes()
+        .find((mesh) => mesh.name === id)!;
+    const animal = node(`animal-${a.id}`);
+    /** The smallest and the largest value within three seconds. */
+    const range = (value: () => number) => {
+      const seen: number[] = [];
+      for (let i = 0; i < 60; i++) {
+        now += 50;
+        game.time += 0.05;
+        renderer.render();
+        seen.push(value());
+      }
+      return [Math.min(...seen), Math.max(...seen)];
+    };
+    const expectBetween = (
+      value: () => number,
+      [low, high]: [number, number],
+    ) => {
+      const [min, max] = range(value);
+      expect(min).toBeGreaterThanOrEqual(low - 1e-9);
+      expect(max).toBeLessThanOrEqual(high + 1e-9);
+      // It does move, through most of the room it has.
+      expect(max - min).toBeGreaterThan((high - low) * 0.7);
+    };
+    a.activity = "idle";
+    expectBetween(() => animal.position.y, [0, 0.035]);
+    expect(animal.rotation.z).toBe(0);
+    a.activity = "swim";
+    expectBetween(() => animal.rotation.z, [-0.12, 0.12]);
+    a.activity = "play";
+    expectBetween(() => animal.rotation.z, [-0.08, 0.08]);
+    expectBetween(
+      () => part("keeper", "person-head").rotation.z,
+      [-0.15, 0.15],
+    );
+    expectBetween(
+      () => part("visitor-100", "person-arm").rotation.x,
+      [-1.15, -0.45],
+    );
+    expect(part("visitor-101", "person-arm").rotation.x).toBeCloseTo(0, 6);
+    // An animal that looks elsewhere comes back to its calm view.
+    a.activity = "idle";
+    animal.rotation.y = 1;
+    for (let i = 0; i < 100; i++) {
+      now += 50;
+      renderer.render();
+    }
+    expect(animal.rotation.y).toBeCloseTo(
+      Math.sin(game.time * 0.5 + a.id) * 0.2,
+      4,
+    );
   } finally {
     clock.mockRestore();
   }

@@ -234,6 +234,17 @@ describe("shared shapes", () => {
 });
 
 describe("parts stay individual", () => {
+  test("every part of a full zoo has a real size and a real place", () => {
+    const { scene, frame } = setup(bigZoo(true));
+    frame();
+    const broken = scene.meshes.filter(
+      (mesh) =>
+        !mesh.scaling.asArray().every((n) => Number.isFinite(n) && n > 0) ||
+        !mesh.position.asArray().every(Number.isFinite),
+    );
+    expect(broken.map((mesh) => mesh.name)).toEqual([]);
+  });
+
   test("one tile gets a new colour, its neighbours keep theirs", () => {
     const { game, named, frame } = setup();
     for (const p of points(game))

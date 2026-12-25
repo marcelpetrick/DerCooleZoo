@@ -13,6 +13,7 @@ import {
   createGame,
   expand,
   fence,
+  habitat,
   homeFor,
   paint,
   points,
@@ -21,6 +22,7 @@ import {
   tick,
   tile,
   visit,
+  welfare,
   type Game,
   type Visitor,
   type Worker,
@@ -210,6 +212,119 @@ describe("guests", () => {
     visit(g, v, 0.5);
     expect(v.route).toEqual([{ x: 2, z: 4 }]);
   });
+});
+
+describe("homes", () => {
+  test("all animals of a pen share its space", () => {
+    const g = createGame();
+    const [rabbit] = g.animals;
+    // Nine tiles: three for the rabbit, four for a goat and two too few for more.
+    addAnimal(g, "goat", { x: 3, z: 1 });
+    expect(habitat(g, rabbit).space).toBe(true);
+    const spacious = welfare(g, rabbit);
+    addAnimal(g, "rabbit", { x: 5, z: 1 });
+    expect(g.animals.map((a) => habitat(g, a).space)).toEqual([
+      false,
+      false,
+      false,
+    ]);
+    expect(welfare(g, rabbit)).toBeLessThan(spacious);
+  });
+
+  test("a new animal moves to a tile without things and without neighbours", () => {
+    const g = createGame();
+    const first = homeFor(g, "rabbit")!;
+    Object.assign(g.animals[0], first);
+    const second = homeFor(g, "rabbit")!;
+    expect(second).not.toEqual(first);
+    tile(g, second).object = "flowers";
+    const third = homeFor(g, "rabbit")!;
+    expect([first, second]).not.toContainEqual(third);
+    expect(tile(g, third).object).toBe("");
+    g.coins = 100;
+    expect(adopt(g, "rabbit")).toBe(true);
+    expect(g.animals[1]).toMatchObject(third);
+  });
+
+  test("the gate of a new home opens to a path, even if other ground is nearer to the entrance", () => {
+    const g = createGame();
+    g.coins = 100;
+    for (const p of points(g)) if (p.z >= 6) tile(g, p).object = "";
+    tile(g, { x: 8, z: 10 }).object = "path";
+    expect(buildEnclosure(g, "grass", 3, { x: 8, z: 8 })).toBe(true);
+    const gates = Object.entries(g.fences).filter(
+      ([edge, kind]) => kind === "gate" && edge !== "4,3|4,4",
+    );
+    expect(gates).toEqual([["8,10|8,9", "gate"]]);
+  });
+});
+
+test("walking over weeds does not clear them", () => {
+  const g = createGame();
+  const weed = { x: 1, z: 6 };
+  tile(g, weed).object = "weed";
+  expect(command(g, "walk", weed)).toBe(true);
+  advance(g, 3);
+  expect(g.keeper).toMatchObject({ ...weed, task: null });
+  expect(tile(g, weed).object).toBe("weed");
+  expect(g.counters.clear).toBeUndefined();
+});
+
+test("a guest who swaps places with the keeper goes on with the rest of the way", () => {
+  const g = createGame();
+  g.open = true;
+  Object.assign(g.keeper, { x: 3, z: 4 });
+  const v = guest(g, 2, 4);
+  v.route = [
+    { x: 3, z: 4 },
+    { x: 4, z: 4 },
+  ];
+  g.keeper.task = {
+    kind: "walk",
+    target: { x: 1, z: 4 },
+    animal: 0,
+    route: [
+      { x: 2, z: 4 },
+      { x: 1, z: 4 },
+    ],
+    progress: 0.4,
+    carrying: "",
+  };
+  tick(g, 0.25);
+  expect(g.keeper).toMatchObject({ x: 2, z: 4 });
+  expect(v).toMatchObject({ x: 3, z: 4, route: [{ x: 4, z: 4 }] });
+});
+
+test("only a vendor beside the stand itself makes a sale more rewarding", () => {
+  const sale = (vendor: { x: number; z: number }) => {
+    const g = createGame();
+    g.open = true;
+    tile(g, { x: 2, z: 6 }).object = "popcorn";
+    tile(g, { x: 1, z: 6 }).object = "bench";
+    helper(g, vendor.x, vendor.z, "vendor");
+    const v = guest(g, 2, 5, { hunger: 20 });
+    visit(g, v, 0.25);
+    return g.income.sales;
+  };
+  expect(sale({ x: 3, z: 6 })).toBe(3);
+  // Beside the bench, two steps away from the popcorn.
+  expect(sale({ x: 1, z: 5 })).toBe(2);
+});
+
+test("a tidy zoo counts for the stars only while it is tidy", () => {
+  const stars = (dirt: number) => {
+    const g = createGame();
+    for (const t of g.tiles) if (!t.object.includes("path")) t.object = "";
+    // Two goals and five buildings lack just the bonus for a tidy zoo.
+    for (let x = 0; x < 5; x++) tile(g, { x, z: 9 }).object = "bench";
+    g.goals = ["clear", "repair"];
+    g.counters.clean = 1;
+    tile(g, { x: 8, z: 8 }).dirt = dirt;
+    tick(g, 0.25);
+    return g.stars;
+  };
+  expect(stars(0)).toBe(2);
+  expect(stars(1)).toBe(1);
 });
 
 test("an event number from a newer version counts as no event", () => {

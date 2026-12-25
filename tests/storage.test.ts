@@ -7,12 +7,13 @@ import {
   createGame,
   figures,
   hire,
+  naturalTile,
   points,
   tile,
   type Game,
 } from "../src/game";
 import { exportGame, importGame, load, save, saveKey } from "../src/storage";
-import { distance, edgeKey, key } from "../src/world";
+import { distance, edgeKey, equal, key } from "../src/world";
 function storage(): Storage {
   const data = new Map<string, string>();
   return {
@@ -240,6 +241,89 @@ test("queued jobs require valid targets, contiguous routes and carried food", ()
   g.keeper.task = null;
   command(g, "pet", g.animals[0], g.animals[0].id);
   expect(importGame(exportGame(g))).toEqual(g);
+});
+test("a zoo saved in the middle of any job goes on with this job", () => {
+  const at = { x: 1, z: 6 };
+  const jobs = [
+    ["clear", at, (g: Game) => (tile(g, at).object = "weed")],
+    ["clean", at, (g: Game) => (tile(g, at).object = "litter")],
+    ["plant", at, (g: Game) => (tile(g, at).object = "")],
+    ["walk", { x: 6, z: 5 }, () => {}],
+    ["repair", { x: 3, z: 3 }, () => {}],
+  ] as const;
+  for (const [kind, target, prepare] of jobs) {
+    const g = createGame();
+    g.coins = 10;
+    prepare(g);
+    expect(command(g, kind, target), kind).toBe(true);
+    advance(g, 0.25);
+    expect(g.keeper.task?.kind).toBe(kind);
+    expect(importGame(exportGame(g)), kind).toEqual(g);
+  }
+});
+test("places between two tiles and halves of a dropping are rejected", () => {
+  const g = createGame();
+  tile(g, { x: 1, z: 6 }).object = "weed";
+  expect(command(g, "clear", { x: 1, z: 6 })).toBe(true);
+  expect(g.keeper.task!.route).toEqual([]);
+  expect(importGame(exportGame(g))).toEqual(g);
+  const changes: ((g: Game) => void)[] = [
+    (g) => {
+      g.keeper.task!.target = { x: 1.5, z: 5 };
+    },
+    (g) => {
+      g.keeper.task!.target = { x: 1, z: 5.5 };
+    },
+    (g) => {
+      tile(g, { x: 1, z: 6 }).dirt = 0.5;
+    },
+  ];
+  for (const change of changes) {
+    const copy = structuredClone(g);
+    change(copy);
+    expect(importGame(exportGame(copy)), change.toString()).toBeNull();
+  }
+});
+test("land that never existed in the game is rejected even if every tile is there", () => {
+  const sized = (size: number) =>
+    mutated((g) => {
+      g.size = size;
+      g.tiles = Array.from({ length: size * size }, (_, i) =>
+        naturalTile(i % size, Math.floor(i / size)),
+      );
+      tile(g, g.keeper).object = "";
+      tile(g, g.animals[0]).object = "";
+    });
+  expect([12, 14, 16].map((size) => sized(size)?.size)).toEqual([12, 14, 16]);
+  for (const size of [9, 11, 13, 15, 18]) expect(sized(size)).toBeNull();
+});
+test("a save holds forty guests at most", () => {
+  const crowd = (count: number) =>
+    mutated((g) => {
+      const free = points(g).filter(
+        (p) => !figures(g).some((f) => equal(f, p)),
+      );
+      for (const p of free.slice(0, count)) {
+        tile(g, p).object = "path";
+        const id = g.nextId++;
+        g.visitors.push({
+          ...p,
+          id,
+          type: "fan",
+          family: id,
+          happiness: 55,
+          hunger: 75,
+          energy: 80,
+          fun: 65,
+          age: 0,
+          duration: 60,
+          route: [],
+          activity: "watch",
+        });
+      }
+    });
+  expect(crowd(40)?.visitors).toHaveLength(40);
+  expect(crowd(41)).toBeNull();
 });
 test("visitor paths and family references are validated", () => {
   const g = createGame();

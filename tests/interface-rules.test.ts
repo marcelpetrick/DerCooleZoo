@@ -13,11 +13,12 @@ import {
   buildEnclosure,
   createGame,
   points,
+  startEvent,
   tile,
   type Visitor,
 } from "../src/game";
 import { t } from "../src/i18n";
-import { exportGame } from "../src/storage";
+import { exportGame, load, save } from "../src/storage";
 const resources: ReturnType<typeof mount>[] = [];
 const engines: NullEngine[] = [];
 beforeEach(() => {
@@ -230,6 +231,113 @@ test("playing children laugh at most every ten seconds, also after loading an ol
   g.time = 12;
   app.step(0);
   expect(laughs()).toBe(3);
+});
+
+describe("sounds of the zoo", () => {
+  function listen() {
+    const update = vi.fn();
+    vi.spyOn(zooAudio, "createAudio").mockReturnValue({
+      unlock: vi.fn(),
+      update,
+      dispose: vi.fn(),
+    });
+    /** The current sound with its number, which grows with every new sound. */
+    return () => String(update.mock.calls.at(-1)?.[2]);
+  }
+  test("more land, a new star and a special day are heard once", () => {
+    const current = listen();
+    const { app } = setup();
+    const g = app.game;
+    g.coins = 1000;
+    const changes: [string, () => void][] = [
+      ["expansion", () => app.action("expand")],
+      ["unlock", () => (g.stars = 2)],
+      ["balloon", () => startEvent(g, "balloon")],
+    ];
+    for (const [sound, change] of changes) {
+      change();
+      app.step(0);
+      const heard = current();
+      expect(heard.split(":")[0]).toBe(sound);
+      app.step(0);
+      expect(current()).toBe(heard);
+    }
+  });
+  test("a loaded zoo does not greet animals that moved in long ago", () => {
+    const current = listen();
+    const g = createGame();
+    g.counters.adopted = 3;
+    g.time = 1;
+    save(g, localStorage);
+    const { app } = setup(false);
+    app.step(0);
+    expect(app.game.counters.adopted).toBe(3);
+    expect(current()).not.toContain("arrival");
+  });
+});
+
+test("whatever a click builds is saved at once", () => {
+  const { app, click } = setup();
+  const at = { x: 2, z: 7 };
+  tile(app.game, at).object = "";
+  app.game.coins = 20;
+  click("tab:build");
+  click("category:objects");
+  click("tool:build:bench");
+  app.select(at);
+  expect(tile(load(localStorage)!, at).object).toBe("bench");
+});
+
+test("a fence begins anew after another tool was chosen", () => {
+  const { app, click } = setup();
+  const g = app.game;
+  g.coins = 100;
+  click("tab:build");
+  click("category:fences");
+  click("tool:fence:fence");
+  app.select({ x: 1, z: 8 });
+  expect(g.message).toBe("chooseNeighbor");
+  const before = { ...g.fences };
+  click("tool:fence:gate");
+  app.select({ x: 2, z: 8 });
+  expect(g.fences).toEqual(before);
+  app.select({ x: 3, z: 8 });
+  expect(g.fences).toEqual({ ...before, "2,8|3,8": "gate" });
+});
+
+test("the buttons beside the zoo zoom in and out by the same step", () => {
+  const { app, click } = setup();
+  const height = () => app.renderer.scene.activeCamera!.orthoTop!;
+  const start = height();
+  click("zoomIn");
+  expect(height()).toBeCloseTo(start - 1);
+  click("zoomOut");
+  click("zoomOut");
+  expect(height()).toBeCloseTo(start + 1);
+});
+
+test("the help on each care button describes this button, also after the repair", () => {
+  const { root, app } = setup();
+  const g = app.game;
+  g.counters.repaired = 1;
+  tile(g, { x: 3, z: 1 }).dirt = 1;
+  app.select({ ...g.animals[0] });
+  for (const care of ["feed", "pet", "clean"])
+    expect(
+      root
+        .querySelector(`[data-action="care:${care}"]`)!
+        .getAttribute("aria-description"),
+    ).toContain(t("en", `tip.${care}`));
+});
+
+test("a closed zoo no longer listens to clicks", () => {
+  const { app, click } = setup();
+  click("gate");
+  expect(app.game.open).toBe(true);
+  app.dispose();
+  resources.pop();
+  click("gate");
+  expect(app.game.open).toBe(true);
 });
 
 describe("advice on the ticket price", () => {

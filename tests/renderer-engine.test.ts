@@ -40,6 +40,10 @@ test("without a supplied engine the zoo creates, controls and disposes its own",
   ]);
   const camera = renderer.scene.activeCamera!;
   expect(camera.inputs.attachedToElement).toBe(true);
+  // The zoo zooms by itself. Babylon's own wheel would also move the camera away
+  // until parts of the zoo are cut off.
+  expect(camera.inputs.attached).toHaveProperty("pointers");
+  expect(camera.inputs.attached).not.toHaveProperty("mousewheel");
   expect(listen.mock.calls.map(([type]) => type)).toContain("wheel");
   const engine = renderer.scene.getEngine();
   expect(engine.isDisposed).toBe(false);

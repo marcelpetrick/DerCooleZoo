@@ -101,6 +101,10 @@ test("initializes once, synthesizes varied short cues and disconnects finished n
     o.onended!();
     expect(o.disconnect).toHaveBeenCalledOnce();
   }
+  // Each note has a loudness of its own, which must not pile up either.
+  const notes = gains.slice(2);
+  expect(notes).toHaveLength(oscillators.length);
+  for (const g of notes) expect(g.disconnect).toHaveBeenCalledOnce();
   audio.update(0.5, 0, "expansion");
   audio.update(0.5, 0, "unknown");
   expect(oscillators).toHaveLength(11);
