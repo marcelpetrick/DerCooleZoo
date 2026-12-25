@@ -7,5 +7,5 @@ import base from "./vite.config";
 // is lost in a hook. It must reach Stryker's own time limit instead, which is
 // reported separately and counts against the score.
 export default mergeConfig(base, {
-  test: { testTimeout: 120_000, hookTimeout: 120_000 },
+  test: { testTimeout: 600_000, hookTimeout: 600_000 },
 });

@@ -56,7 +56,7 @@ function setup(start = true, storage?: Storage, schedule = false) {
 describe("playable interface wired to real simulation and renderer", () => {
   test(
     "chooses a starter, guides first actions, delivers food and cleans droppings",
-    { timeout: 90_000 },
+    { timeout: 600_000 },
     () => {
       const { root, app, click } = setup(false);
       app.select({ x: 1, z: 1 });

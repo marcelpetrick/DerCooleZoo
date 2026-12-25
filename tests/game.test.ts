@@ -535,7 +535,7 @@ test("a hired carer feeds and waters a hungry pen by itself", () => {
 
 test(
   "hiring stops at 16 teammates and every resulting save stays loadable",
-  { timeout: 90_000 },
+  { timeout: 600_000 },
   () => {
     const g = rich();
     for (let i = 0; i < 16; i++) {

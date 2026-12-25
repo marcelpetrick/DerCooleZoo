@@ -158,7 +158,7 @@ function misplaced(nodes: TransformNode[]): string[] {
 describe("shared shapes", () => {
   test(
     "a full zoo has thousands of parts but hardly more shapes than half a zoo",
-    { timeout: 90_000 },
+    { timeout: 600_000 },
     () => {
       const half = setup(bigZoo(false));
       const full = setup(bigZoo(true));
@@ -177,7 +177,7 @@ describe("shared shapes", () => {
 
   test(
     "building the zoo again and again leaves nothing behind",
-    { timeout: 90_000 },
+    { timeout: 600_000 },
     () => {
       const { game, renderer, frame } = setup(bigZoo(true));
       frame();

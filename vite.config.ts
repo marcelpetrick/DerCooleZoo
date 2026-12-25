@@ -10,7 +10,8 @@ export default defineConfig({
   test: {
     include: ["tests/**/*.test.ts"],
     // Vitest's 5 s are too short on a busy machine. The few tests that calculate for
-    // seconds even on a quiet one have a longer limit of their own.
+    // seconds even on a quiet one have a longer limit of their own; the code prepared
+    // for mutation tests makes them many times slower still.
     testTimeout: 30_000,
     hookTimeout: 30_000,
     coverage: {

@@ -611,7 +611,7 @@ test("thoughts face the player from every side of the zoo", () => {
 
 test(
   "gestures stay small: nobody spins, hops without a reason or turns away for good",
-  { timeout: 90_000 },
+  { timeout: 600_000 },
   () => {
     let now = 0;
     const clock = vi.spyOn(performance, "now").mockImplementation(() => now);
