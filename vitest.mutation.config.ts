@@ -7,5 +7,10 @@ import base from "./vite.config";
 // is lost in a hook. It must reach Stryker's own time limit instead, which is
 // reported separately and counts against the score.
 export default mergeConfig(base, {
-  test: { testTimeout: 600_000, hookTimeout: 600_000 },
+  test: {
+    testTimeout: 600_000,
+    hookTimeout: 600_000,
+    // On GitHub, Vitest would also report every detected mutant as an error of the run.
+    reporters: ["default"],
+  },
 });
