@@ -75,6 +75,45 @@ node scripts/mutation-score.mjs <directory with all parts> 12
 `reports/mutation/index.html` shows every mutant in its source line. The run summary
 in GitHub Actions has the counts per file.
 
+## Performance
+
+`scripts/perf.mjs` builds the game, plays it in Chromium and prints how much work a
+picture takes and whether memory grows. It is a tool, not a gate: the pipeline does
+not run it.
+
+```sh
+node scripts/perf.mjs --help
+node scripts/perf.mjs --scenario late --runs 1           # a first look
+node scripts/perf.mjs --scenario start,play,late         # five runs each
+node scripts/perf.mjs --scenario late --headed --gpu     # visible, on the real graphics card
+node scripts/perf.mjs --scenario late --url http://localhost:5001/ --url http://localhost:5002/
+```
+
+The last line compares two builds that are already served; the runs alternate, so other
+work on the machine hits both alike. Without `--gpu` the picture is drawn in software:
+trust the counts, the CPU time and the memory then, not the frame time.
+
+`late` is the largest zoo the rules allow: 24 animals, 16 helpers, 40 guests and hardly a
+free tile. Medians of five alternating runs, before (0.5.18) and after equal parts were
+drawn together and the rules looked up less:
+
+| Per picture unless noted       | Full zoo before | after    | Small zoo before | after        |
+| ------------------------------ | --------------- | -------- | ---------------- | ------------ |
+| Draw calls                     | 2059            | 120      | 818              | 88           |
+| Script CPU time                | 54.4 ms         | 21.4 ms  | 15.3 ms          | 6.5 ms       |
+| Memory thrown away             | 11,967 KB       | 4,037 KB | 3,118 KB         | 834 KB       |
+| Memory in use (total)          | 84 MB           | 36 MB    | 29 MB            | 19 MB        |
+| Memory after 5 minutes (total) | 112 MB          | 36 MB    | not measured     | not measured |
+
+Measured with Chromium 161 and software rendering on a busy Intel i9-12900H, so only the
+comparison counts, not the single number. A later change that writes texts of the page
+only when they differ removed the one layout the browser had to work out per picture.
+
+Two things keep these numbers low. Every box, ball and pole is an instance of one hidden
+template per shape and colour (`part` in `src/renderer.ts`): a part that has to fade or
+change its colour alone needs a mesh of its own. And everything below the `world` node is
+frozen after each rebuild: something that moves belongs next to it, like the figures.
+
 ## Badges
 
 `scripts/write-badge.mjs` turns the measured coverage and mutation results into
