@@ -19,7 +19,9 @@ behavior and invariants; exclusions and weakened thresholds do not replace tests
 
 Use `npm run format` before verification to apply Prettier. `npm run lint` checks
 formatting without changing files. `npm run typecheck` performs static analysis
-without generating output. `npm test` provides a faster unit/integration feedback
+without generating output. `npm run docs` checks that every link and image in the
+Markdown files leads to an existing file and heading; it does not request addresses
+on other servers. `npm test` provides a faster unit/integration feedback
 loop; the full gate additionally collects coverage, builds, runs browser tests,
 and validates the container.
 
@@ -39,6 +41,40 @@ env -u DISPLAY CI=1 ./localPipeline.sh
 
 Firefox tests still render the real WebGL scene and exercise the complete player
 workflow; the virtual display does not skip or replace them.
+
+## Mutation tests
+
+`npm run mutation` runs [Stryker](https://stryker-mutator.io/) over all of `src/`
+and then enforces the score. It needs Linux with `unshare`: mutated code can do
+anything the original never does, so on a developer machine it runs in its own
+process namespace and cannot signal other programs. If the system does not allow
+that, the script stops without testing anything. GitHub's runners are disposable
+and run Stryker directly.
+
+The score is `killed / (killed + survived + not covered + timed out)`. Timeouts are
+listed separately and count against the score, which is stricter than Stryker's own
+formula. Mutants that cannot run at all are listed too, but count on neither side.
+No source file and no mutation type is excluded.
+
+GitHub Actions divides the work into twelve parts. `MUTATION_SHARD=2/12` selects
+one; a part only tests and does not judge. `scripts/mutation-score.mjs` then adds
+the raw counts of all parts and fails if a report is missing, if any mutant was
+tested by no part or by several, or if the score is below 80%. To do the same by
+hand, collect the `reports/mutation/` directories of the parts and run:
+
+```sh
+node scripts/mutation-score.mjs <directory with all parts> 12
+```
+
+`reports/mutation/index.html` shows every mutant in its source line. The run summary
+in GitHub Actions has the counts per file.
+
+## Badges
+
+`scripts/write-badge.mjs` turns the measured coverage and mutation results into
+data for [shields.io](https://shields.io/badges/endpoint-badge). The pipeline puts
+these files into `badges/` of the published website. They only change when a
+complete run on `main` succeeds, are rounded down, and need no extra commit.
 
 ## Container smoke test
 
@@ -75,14 +111,20 @@ checks. Do not claim remote success until the actual Actions run is complete.
 [Pipeline](../.github/workflows/pipeline.yml) pins its jobs to Ubuntu 24.04,
 the supported runner used to verify Firefox/Mesa software WebGL. This avoids the
 rolling `ubuntu-latest` migration changing the graphics environment between
-releases. It has three jobs:
+releases. The gates are in the reusable workflow
+[Verify](../.github/workflows/verify.yml), which releases use as well:
 
 1. **Local pipeline:** installs locked dependencies and both browser engines,
    runs `./localPipeline.sh`, uploads verification reports even on failure, and
-   uploads the tested `dist/` as the Pages artifact on `main`.
-2. **Deploy GitHub Pages:** requires successful verification and publishes the
-   uploaded artifact using GitHub's Pages deployment action and OIDC permission.
-3. **Publish GHCR image:** requires successful verification, authenticates using
+   uploads the tested `dist/` and the coverage badges.
+2. **Mutation tests:** twelve parallel parts, not for pull requests.
+3. **Mutation score:** joins the parts, enforces 80% and writes the badge.
+
+When all of them succeed on `main`, the pipeline publishes:
+
+1. **Deploy GitHub Pages:** publishes the tested `dist/` together with the badge data
+   using GitHub's Pages deployment action and OIDC permission.
+2. **Publish GHCR image:** authenticates using
    the short-lived workflow token, and publishes `latest`, the package version,
    and `sha-<full-commit>` tags. The image includes source, license, version, and
    revision OCI labels, provenance, and an SBOM. It then pulls the immutable commit

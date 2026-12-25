@@ -1,6 +1,6 @@
 {
   "name": "dercoolezoo",
-  "version": "0.5.8",
+  "version": "0.5.9",
   "description": "A kind, isometric zoo-building game for children aged eight and up.",
   "directories": {
     "doc": "docs",
@@ -12,6 +12,7 @@
     "preview": "vite preview",
     "lint": "eslint . && prettier --check .",
     "typecheck": "tsc --noEmit",
+    "docs": "node scripts/check-docs.mjs",
     "test": "vitest run",
     "coverage": "vitest run --coverage",
     "e2e": "playwright test",

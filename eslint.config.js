@@ -23,6 +23,7 @@ export default ts.config(
         console: "readonly",
         fetch: "readonly",
         setTimeout: "readonly",
+        URL: "readonly",
       },
     },
   },

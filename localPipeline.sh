@@ -5,6 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 npm run lint
 npm run typecheck
+npm run docs
 npm run coverage
 npm run build
 if test -f playwright.config.ts; then

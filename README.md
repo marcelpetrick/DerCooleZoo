@@ -4,7 +4,9 @@
 [![Play on GitHub Pages](https://img.shields.io/badge/play-GitHub%20Pages-508565)](https://marcelpetrick.github.io/DerCooleZoo/)
 [![License: GPL v3 or later](https://img.shields.io/badge/license-GPLv3%20or%20later-blue.svg)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6.svg)](tsconfig.json)
-[![Coverage gate](https://img.shields.io/badge/coverage%20gate-%E2%89%A599%25-brightgreen.svg)](vite.config.ts)
+[![Line coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fmarcelpetrick.github.io%2FDerCooleZoo%2Fbadges%2Flines.json)](https://github.com/marcelpetrick/DerCooleZoo/actions/workflows/pipeline.yml?query=branch%3Amain)
+[![Branch coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fmarcelpetrick.github.io%2FDerCooleZoo%2Fbadges%2Fbranches.json)](https://github.com/marcelpetrick/DerCooleZoo/actions/workflows/pipeline.yml?query=branch%3Amain)
+[![Mutation score](https://img.shields.io/endpoint?url=https%3A%2F%2Fmarcelpetrick.github.io%2FDerCooleZoo%2Fbadges%2Fmutation.json)](https://github.com/marcelpetrick/DerCooleZoo/actions/workflows/pipeline.yml?query=branch%3Amain)
 [![Container](https://img.shields.io/badge/container-GHCR-2496ed.svg)](https://github.com/marcelpetrick/DerCooleZoo/pkgs/container/dercoolezoo)
 
 An isometric zoo-building browser game for children aged eight and up. Start with
@@ -125,11 +127,19 @@ npx playwright install --with-deps chromium firefox
 ./localPipeline.sh
 ```
 
-The pipeline checks formatting, ESLint, strict TypeScript, unit and integration
-tests, coverage, the production build, browser end-to-end tests, and the production
-Docker image. Coverage must reach **99% statements, branches, functions, and lines**
+The pipeline checks formatting, ESLint, strict TypeScript, links between the
+documents, unit and integration tests, coverage, the production build, browser
+end-to-end tests, and the production Docker image. Coverage must reach **99% statements, branches, functions, and lines**
 across application TypeScript. Reports are written to `coverage/`,
 `playwright-report/`, and `test-results/`.
+
+Mutation tests take much longer and run separately: `npm run mutation` changes the
+application code in thousands of small ways and checks that a test notices. At
+least **80%** of these mutants must be detected. GitHub Actions enforces this for
+every push to `main`.
+
+The badges for line coverage, branch coverage and mutation score show what the last
+successful run on `main` measured, not the required minimum.
 
 Useful commands:
 
@@ -141,9 +151,11 @@ Useful commands:
 | `npm run lint`              | Check ESLint and Prettier                       |
 | `npm run format`            | Apply formatting                                |
 | `npm run typecheck`         | Run strict TypeScript checks                    |
+| `npm run docs`              | Check links and images in all Markdown files    |
 | `npm test`                  | Run unit and integration tests                  |
 | `npm run coverage`          | Run tests and enforce the coverage gate         |
 | `npm run e2e`               | Run Playwright browser tests                    |
+| `npm run mutation`          | Run all mutation tests and enforce the score    |
 | `./localPipeline.sh`        | Run every release gate                          |
 | `./scripts/check-docker.sh` | Build and smoke-test the container              |
 | `npm run version:patch`     | Increment package and lockfile patch version    |
@@ -178,9 +190,9 @@ registry login; anonymous access was verified for version `0.3.1`.
 
 ## GitHub Pages and releases
 
-Every push to `main` runs the same `localPipeline.sh` used locally. Only successful
-verification permits the separate Pages deployment and GHCR publication jobs.
-Pull requests verify the application without publishing. A manual workflow run can
+Every push to `main` runs the same `localPipeline.sh` used locally, plus the
+mutation tests. Only when all of it succeeds are the website and the container
+image published. Pull requests run `localPipeline.sh` without publishing. A manual workflow run can
 repeat verification and publication for `main`.
 
 The tested `dist/` artifact is deployed to
