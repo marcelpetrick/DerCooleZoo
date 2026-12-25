@@ -460,3 +460,16 @@ describe("frozen places", () => {
     expect(misplaced(parts)).toEqual([]);
   });
 });
+
+test("the engine hears where each picture begins and ends", () => {
+  // Babylon clears up after removed meshes at the end of a picture. Without that
+  // signal the clean-up jobs pile up and memory grows for as long as the zoo runs.
+  const { engine, scene, frame } = setup();
+  const order: string[] = [];
+  engine.onBeginFrameObservable.add(() => order.push("begin"));
+  scene.onAfterRenderObservable.add(() => order.push("picture"));
+  engine.onEndFrameObservable.add(() => order.push("end"));
+  frame();
+  frame();
+  expect(order).toEqual(["begin", "picture", "end", "begin", "picture", "end"]);
+});

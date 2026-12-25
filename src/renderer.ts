@@ -1988,7 +1988,11 @@ export function createRenderer(
     separateFigures();
     animateCelebration();
     updateCamera();
+    // The game has its own frame loop, so the engine has to be told where a
+    // picture begins and ends: it clears up after removed shapes only then.
+    engine.beginFrame();
     scene.render();
+    engine.endFrame();
   }
   function zoom(delta: number): void {
     extent = Math.max(2, Math.min(18, extent + delta));
