@@ -10,6 +10,7 @@ import {
 } from "../scripts/mutation-shard.mjs";
 import { summarize, toMarkdown } from "../scripts/mutation-score.mjs";
 import { badge, badges } from "../scripts/write-badge.mjs";
+import { releaseNotes } from "../scripts/release-notes.mjs";
 
 const mutant = (line: number, status = "Killed", statusReason?: string) => ({
   id: String(line),
@@ -149,5 +150,25 @@ describe("badges", () => {
     });
     expect(() => badges("coverage", { total: {} })).toThrow();
     expect(() => badges("size", {})).toThrow("Unknown kind");
+  });
+});
+
+describe("release notes", () => {
+  const notes =
+    "# Notes\n\n## 1.2.30\n\nNewer.\n\n## 1.2.3\n\nFirst.\n\n### Fixed\n\n- One\n\n## 1.2.2\n\n## 1.2.1";
+
+  test("contain exactly the section of the tagged version", () => {
+    expect(releaseNotes("v1.2.3", "1.2.3", notes)).toBe(
+      "First.\n\n### Fixed\n\n- One\n",
+    );
+  });
+
+  test("refuse a wrong tag and a missing or empty section", () => {
+    for (const tag of ["v1.2.4", "1.2.3", "v1.2.3-rc.1", ""])
+      expect(() => releaseNotes(tag, "1.2.3", notes)).toThrow("does not match");
+    for (const version of ["1.2.2", "1.2.1", "1.2", "9.9.9"])
+      expect(() => releaseNotes(`v${version}`, version, notes)).toThrow(
+        `no notes for ${version}`,
+      );
   });
 });

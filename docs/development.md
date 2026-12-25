@@ -148,7 +148,32 @@ gh run list --workflow pipeline.yml --branch main
 ```
 
 This pipeline deploys the playable website and versioned container. It does not
-create a GitHub Release page or a Git tag.
+create a GitHub release or a Git tag.
+
+## Releases
+
+[Release](../.github/workflows/release.yml) starts when a tag `vX.Y.Z` is pushed. It
+publishes a GitHub release only if
+
+1. the tagged commit is on `main`,
+2. the tag equals the version in `package.json`,
+3. [release-notes.md](release-notes.md) has a section for this version, and
+4. all gates of the Verify workflow, including the mutation score, pass again.
+
+The release contains `DerCooleZoo-vX.Y.Z.zip`, which is the tested website with the
+license, and its SHA-256 checksum. To publish a version, add its section to the
+release notes in the commit that sets the version, push `main`, wait for the
+pipeline to succeed, and then tag exactly that commit:
+
+```sh
+node scripts/release-notes.mjs vX.Y.Z
+git tag -a vX.Y.Z -m "Der coole Zoo vX.Y.Z"
+git push origin vX.Y.Z
+```
+
+The first command shows the notes and fails if version, tag and notes do not fit
+together. If the workflow fails after a tag was pushed, repair the cause in a new
+version; do not move the tag.
 
 Publishing a GHCR package and making it public are distinct registry settings.
 Check the package's visibility if unauthenticated pulls are required. Otherwise,

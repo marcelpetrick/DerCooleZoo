@@ -1,6 +1,7 @@
 # Der coole Zoo
 
 [![Pipeline](https://github.com/marcelpetrick/DerCooleZoo/actions/workflows/pipeline.yml/badge.svg?branch=main)](https://github.com/marcelpetrick/DerCooleZoo/actions/workflows/pipeline.yml)
+[![Release](https://img.shields.io/github/v/release/marcelpetrick/DerCooleZoo)](https://github.com/marcelpetrick/DerCooleZoo/releases)
 [![Play on GitHub Pages](https://img.shields.io/badge/play-GitHub%20Pages-508565)](https://marcelpetrick.github.io/DerCooleZoo/)
 [![License: GPL v3 or later](https://img.shields.io/badge/license-GPLv3%20or%20later-blue.svg)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6.svg)](tsconfig.json)
@@ -199,6 +200,11 @@ The tested `dist/` artifact is deployed to
 <https://marcelpetrick.github.io/DerCooleZoo/>. The Docker image rebuilds the same
 commit with the committed dependency lockfile. Base images and GitHub Actions are
 pinned by digest or commit for reproducibility.
+
+A pushed tag such as `v1.2.3` publishes a
+[GitHub release](https://github.com/marcelpetrick/DerCooleZoo/releases) with the
+tested website as a zip file and its SHA-256 checksum, after all gates have passed
+for the tagged commit. What changed is in the [release notes](docs/release-notes.md).
 
 Work happens directly on `main` in small Conventional Commits. Each commit changes
 the semantic version: patches for fixes and maintenance, minor bumps for major
