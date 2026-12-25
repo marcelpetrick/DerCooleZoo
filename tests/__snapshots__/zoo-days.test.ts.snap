@@ -3,7 +3,7 @@
 exports[`a balloon day 1`] = `
 [
   [
-    "20s seed 1083814273 coins 22 stars 1 revision 1 "welcome" "balloon"",
+    "20s seed 1083814273 coins 22 stars 1 "welcome" "balloon"",
     "income 1/0/0 attraction 1 balloon",
     "goals open",
     "counters eventIndex:1 eventStarted:20 eventType:5",
@@ -13,7 +13,7 @@ exports[`a balloon day 1`] = `
     "mess ",
   ],
   [
-    "32s seed 1613448261 coins 23 stars 1 revision 2 "welcome" "coin"",
+    "32s seed 1613448261 coins 23 stars 1 "welcome" "coin"",
     "income 1/1/0 attraction 1 balloon",
     "goals open",
     "counters eventIndex:1 eventStarted:20 eventType:5",
@@ -23,7 +23,7 @@ exports[`a balloon day 1`] = `
     "mess 62:1path",
   ],
   [
-    "41s seed 3664477795 coins 25 stars 1 revision 2 "welcome" "coin"",
+    "41s seed 3664477795 coins 25 stars 1 "welcome" "coin"",
     "income 3/1/0 attraction 1 quiet",
     "goals open",
     "counters eventIndex:1 eventStarted:20 eventType:5",
@@ -40,7 +40,7 @@ exports[`a balloon day 1`] = `
 exports[`a birthday day 1`] = `
 [
   [
-    "20s seed 378494188 coins 22 stars 1 revision 1 "welcome" "birthday"",
+    "20s seed 378494188 coins 22 stars 1 "welcome" "birthday"",
     "income 1/0/0 attraction 1 birthday",
     "goals open",
     "counters eventIndex:1 eventStarted:20 eventType:1",
@@ -50,7 +50,7 @@ exports[`a birthday day 1`] = `
     "mess ",
   ],
   [
-    "32s seed 110225632 coins 22 stars 1 revision 2 "welcome" "birthday"",
+    "32s seed 110225632 coins 22 stars 1 "welcome" "birthday"",
     "income 1/0/0 attraction 1 birthday",
     "goals open",
     "counters eventIndex:1 eventStarted:20 eventType:1",
@@ -60,7 +60,7 @@ exports[`a birthday day 1`] = `
     "mess 51:1path",
   ],
   [
-    "41s seed 3699926152 coins 24 stars 1 revision 2 "welcome" "coin"",
+    "41s seed 3699926152 coins 24 stars 1 "welcome" "coin"",
     "income 3/0/0 attraction 1 quiet",
     "goals open",
     "counters eventIndex:1 eventStarted:20 eventType:1",
@@ -77,7 +77,7 @@ exports[`a birthday day 1`] = `
 exports[`a busy zoo with helpers, stalls, playgrounds and pigs 1`] = `
 [
   [
-    "0s seed 42 coins 390 stars 3 revision 3 "hired" "arrival"",
+    "0s seed 42 coins 390 stars 3 "hired" "arrival"",
     "income 0/0/0 attraction 2 quiet",
     "goals ",
     "counters adopted:1 enclosure:1",
@@ -91,7 +91,7 @@ exports[`a busy zoo with helpers, stalls, playgrounds and pigs 1`] = `
     "mess ",
   ],
   [
-    "15s seed 42 coins 397 stars 3 revision 4 "done" "goal"",
+    "15s seed 42 coins 397 stars 3 "done" "goal"",
     "income 0/0/0 attraction 2 quiet",
     "goals open secondAnimal stars",
     "counters adopted:1 enclosure:1 walk:1",
@@ -105,7 +105,7 @@ exports[`a busy zoo with helpers, stalls, playgrounds and pigs 1`] = `
     "mess ",
   ],
   [
-    "30s seed 42 coins 397 stars 3 revision 4 "done" "goal"",
+    "30s seed 42 coins 397 stars 3 "done" "goal"",
     "income 0/0/0 attraction 2 quiet",
     "goals open secondAnimal stars",
     "counters adopted:1 enclosure:1 walk:1",
@@ -119,7 +119,7 @@ exports[`a busy zoo with helpers, stalls, playgrounds and pigs 1`] = `
     "mess ",
   ],
   [
-    "45s seed 2479403867 coins 398 stars 3 revision 6 "feed" "goal"",
+    "45s seed 2479403867 coins 398 stars 3 "feed" "goal"",
     "income 0/0/0 attraction 2 quiet",
     "goals open secondAnimal stars feed",
     "counters adopted:1 enclosure:1 feed:1 walk:2",
@@ -133,7 +133,7 @@ exports[`a busy zoo with helpers, stalls, playgrounds and pigs 1`] = `
     "mess ",
   ],
   [
-    "60s seed 3699926152 coins 393 stars 3 revision 21 "walk" "sunny"",
+    "60s seed 3699926152 coins 393 stars 3 "walk" "sunny"",
     "income 2/0/0 attraction 2 sunny",
     "goals open secondAnimal stars feed clear",
     "counters adopted:1 clean:1 clear:5 enclosure:1 eventIndex:1 eventStarted:60 eventType:2 feed:2 walk:6",
@@ -149,7 +149,7 @@ exports[`a busy zoo with helpers, stalls, playgrounds and pigs 1`] = `
     "mess 36:2bin 92:1",
   ],
   [
-    "75s seed 3562223158 coins 399 stars 3 revision 31 "clear" "coin"",
+    "75s seed 3562223158 coins 399 stars 3 "clear" "coin"",
     "income 2/1/5 attraction 2 sunny",
     "goals open secondAnimal stars feed clear",
     "counters adopted:1 clean:2 clear:11 enclosure:1 eventIndex:1 eventStarted:60 eventType:2 feed:2 happy:2 walk:9",
@@ -165,7 +165,7 @@ exports[`a busy zoo with helpers, stalls, playgrounds and pigs 1`] = `
     "mess 92:1",
   ],
   [
-    "90s seed 420590723 coins 401 stars 3 revision 38 "clear" "coin"",
+    "90s seed 420590723 coins 401 stars 3 "clear" "coin"",
     "income 4/1/5 attraction 2 quiet",
     "goals open secondAnimal stars feed clear",
     "counters adopted:1 clean:4 clear:13 enclosure:1 eventIndex:1 eventStarted:60 eventType:2 feed:2 happy:2 walk:11",
@@ -188,7 +188,7 @@ exports[`a busy zoo with helpers, stalls, playgrounds and pigs 1`] = `
 exports[`a family day 1`] = `
 [
   [
-    "20s seed 1083814273 coins 22 stars 1 revision 1 "welcome" "family"",
+    "20s seed 1083814273 coins 22 stars 1 "welcome" "family"",
     "income 1/0/0 attraction 1 family",
     "goals open",
     "counters eventIndex:1 eventStarted:20 eventType:3",
@@ -198,7 +198,7 @@ exports[`a family day 1`] = `
     "mess ",
   ],
   [
-    "32s seed 1613448261 coins 23 stars 1 revision 2 "welcome" "coin"",
+    "32s seed 1613448261 coins 23 stars 1 "welcome" "coin"",
     "income 1/1/0 attraction 1 family",
     "goals open",
     "counters eventIndex:1 eventStarted:20 eventType:3",
@@ -208,7 +208,7 @@ exports[`a family day 1`] = `
     "mess 62:1path",
   ],
   [
-    "41s seed 3664477795 coins 25 stars 1 revision 2 "welcome" "coin"",
+    "41s seed 3664477795 coins 25 stars 1 "welcome" "coin"",
     "income 3/1/0 attraction 1 quiet",
     "goals open",
     "counters eventIndex:1 eventStarted:20 eventType:3",
@@ -225,7 +225,7 @@ exports[`a family day 1`] = `
 exports[`a photo day 1`] = `
 [
   [
-    "20s seed 1083814273 coins 22 stars 1 revision 1 "welcome" "photo"",
+    "20s seed 1083814273 coins 22 stars 1 "welcome" "photo"",
     "income 1/0/0 attraction 1 photo",
     "goals open",
     "counters eventIndex:1 eventStarted:20 eventType:4",
@@ -235,7 +235,7 @@ exports[`a photo day 1`] = `
     "mess ",
   ],
   [
-    "32s seed 1613448261 coins 23 stars 1 revision 2 "welcome" "coin"",
+    "32s seed 1613448261 coins 23 stars 1 "welcome" "coin"",
     "income 1/1/0 attraction 1 photo",
     "goals open",
     "counters eventIndex:1 eventStarted:20 eventType:4",
@@ -245,7 +245,7 @@ exports[`a photo day 1`] = `
     "mess 62:1path",
   ],
   [
-    "41s seed 3664477795 coins 25 stars 1 revision 2 "welcome" "coin"",
+    "41s seed 3664477795 coins 25 stars 1 "welcome" "coin"",
     "income 3/1/0 attraction 1 quiet",
     "goals open",
     "counters eventIndex:1 eventStarted:20 eventType:4",
@@ -262,7 +262,7 @@ exports[`a photo day 1`] = `
 exports[`a school day 1`] = `
 [
   [
-    "20s seed 1083814273 coins 22 stars 1 revision 1 "welcome" "school"",
+    "20s seed 1083814273 coins 22 stars 1 "welcome" "school"",
     "income 1/0/0 attraction 1 school",
     "goals open",
     "counters eventIndex:1 eventStarted:20 eventType:0",
@@ -272,7 +272,7 @@ exports[`a school day 1`] = `
     "mess ",
   ],
   [
-    "32s seed 1613448261 coins 23 stars 1 revision 2 "welcome" "coin"",
+    "32s seed 1613448261 coins 23 stars 1 "welcome" "coin"",
     "income 1/1/0 attraction 1 school",
     "goals open",
     "counters eventIndex:1 eventStarted:20 eventType:0",
@@ -282,7 +282,7 @@ exports[`a school day 1`] = `
     "mess 62:1path",
   ],
   [
-    "41s seed 3699926152 coins 26 stars 1 revision 2 "walk" "coin"",
+    "41s seed 3699926152 coins 26 stars 1 "walk" "coin"",
     "income 4/1/0 attraction 1 quiet",
     "goals open",
     "counters eventIndex:1 eventStarted:20 eventType:0",
@@ -300,7 +300,7 @@ exports[`a school day 1`] = `
 exports[`a sunny day 1`] = `
 [
   [
-    "20s seed 1083814273 coins 22 stars 1 revision 1 "welcome" "sunny"",
+    "20s seed 1083814273 coins 22 stars 1 "welcome" "sunny"",
     "income 1/0/0 attraction 1 sunny",
     "goals open",
     "counters eventIndex:1 eventStarted:20 eventType:2",
@@ -310,7 +310,7 @@ exports[`a sunny day 1`] = `
     "mess ",
   ],
   [
-    "32s seed 1921058495 coins 25 stars 1 revision 2 "welcome" "coin"",
+    "32s seed 1921058495 coins 25 stars 1 "welcome" "coin"",
     "income 3/1/0 attraction 1 sunny",
     "goals open",
     "counters eventIndex:1 eventStarted:20 eventType:2",
@@ -322,7 +322,7 @@ exports[`a sunny day 1`] = `
     "mess 62:1path",
   ],
   [
-    "41s seed 3699926152 coins 25 stars 1 revision 3 "done" "coin"",
+    "41s seed 3699926152 coins 25 stars 1 "done" "coin"",
     "income 3/1/0 attraction 1 quiet",
     "goals open",
     "counters eventIndex:1 eventStarted:20 eventType:2 walk:1",
@@ -339,7 +339,7 @@ exports[`a sunny day 1`] = `
 exports[`the first minutes of a new zoo 1`] = `
 [
   [
-    "0s seed 42 coins 0 stars 1 revision 1 "welcome" "welcome"",
+    "0s seed 42 coins 0 stars 1 "welcome" "welcome"",
     "income 0/0/0 attraction 1 quiet",
     "goals ",
     "counters ",
@@ -348,7 +348,7 @@ exports[`the first minutes of a new zoo 1`] = `
     "mess ",
   ],
   [
-    "40s seed 955863294 coins 7 stars 2 revision 7 "done" "coin"",
+    "40s seed 955863294 coins 7 stars 2 "done" "coin"",
     "income 1/0/0 attraction 1 quiet",
     "goals clear repair feed stars open",
     "counters clear:1 feed:1 repair:1 repaired:1 walk:2",
@@ -358,7 +358,7 @@ exports[`the first minutes of a new zoo 1`] = `
     "mess 28:1",
   ],
   [
-    "60s seed 4080598076 coins 9 stars 2 revision 10 "done" "school"",
+    "60s seed 4080598076 coins 9 stars 2 "done" "school"",
     "income 3/0/0 attraction 1 school",
     "goals clear repair feed stars open",
     "counters clear:1 eventIndex:1 eventStarted:60 eventType:0 feed:1 repair:1 repaired:1 walk:3",
@@ -370,7 +370,7 @@ exports[`the first minutes of a new zoo 1`] = `
     "mess 28:1 48:1path 49:1entrance",
   ],
   [
-    "80s seed 420590723 coins 12 stars 2 revision 10 "done" "coin"",
+    "80s seed 420590723 coins 12 stars 2 "done" "coin"",
     "income 6/0/0 attraction 1 quiet",
     "goals clear repair feed stars open",
     "counters clear:1 eventIndex:1 eventStarted:60 eventType:0 feed:1 repair:1 repaired:1 walk:3",
@@ -384,7 +384,7 @@ exports[`the first minutes of a new zoo 1`] = `
     "mess 28:1 48:1path 49:1entrance",
   ],
   [
-    "100s seed 4208939882 coins 13 stars 2 revision 11 "done" "coin"",
+    "100s seed 4208939882 coins 13 stars 2 "done" "coin"",
     "income 7/0/0 attraction 1 quiet",
     "goals clear repair feed stars open",
     "counters clear:1 eventIndex:1 eventStarted:60 eventType:0 feed:1 happy:1 repair:1 repaired:1 walk:3",
@@ -397,7 +397,7 @@ exports[`the first minutes of a new zoo 1`] = `
     "mess 28:1 48:1path 49:1entrance 54:1path",
   ],
   [
-    "120s seed 657804912 coins 15 stars 2 revision 15 "done" "photo"",
+    "120s seed 657804912 coins 15 stars 2 "done" "photo"",
     "income 9/0/0 attraction 1 photo",
     "goals clear repair feed stars open",
     "counters clear:1 eventIndex:2 eventStarted:120 eventType:4 feed:1 happy:1 repair:1 repaired:1 walk:3",

@@ -32,7 +32,7 @@ const round = (value: number) => Number(value.toFixed(3));
 function diary(g: Game): string[] {
   const place = (p: { x: number; z: number }) => `${p.x},${p.z}`;
   return [
-    `${round(g.time)}s seed ${g.seed} coins ${g.coins} stars ${g.stars} revision ${g.revision} "${g.message}" "${g.event}"`,
+    `${round(g.time)}s seed ${g.seed} coins ${g.coins} stars ${g.stars} "${g.message}" "${g.event}"`,
     `income ${g.income.tickets}/${g.income.donations}/${g.income.sales} attraction ${attractiveness(g)} ${activeEvent(g) || "quiet"}`,
     `goals ${g.goals.join(" ")}`,
     `counters ${Object.entries(g.counters)

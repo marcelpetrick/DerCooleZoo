@@ -3,14 +3,18 @@
 import { describe, expect, test } from "vitest";
 import {
   activeEvent,
+  addAnimal,
   adopt,
   advance,
   animalRoutine,
+  build,
   buildEnclosure,
   command,
   createGame,
+  expand,
   fence,
   homeFor,
+  paint,
   points,
   random,
   startEvent,
@@ -293,4 +297,60 @@ test("fences between two tiles can be swapped but never doubled", () => {
   expect(g.message).toBe("fenceRemoved");
   expect(fence(g, a, b, "remove")).toBe(false);
   expect(g.coins).toBe(6);
+});
+
+// The renderer rebuilds the zoo when the revision changes. A forgotten change
+// would leave the old picture on the screen.
+test.each<[string, (g: Game) => unknown]>([
+  ["a new animal", (g) => addAnimal(g, "goat", { x: 3, z: 1 })],
+  ["a building", (g) => build(g, "bench", { x: 2, z: 7 })],
+  ["new ground", (g) => paint(g, "sand", { x: 2, z: 7 })],
+  ["a new fence", (g) => fence(g, { x: 2, z: 7 }, { x: 2, z: 8 }, "fence")],
+  [
+    "a removed fence",
+    (g) => fence(g, { x: 3, z: 3 }, { x: 3, z: 4 }, "remove"),
+  ],
+  ["a ready-made home", (g) => buildEnclosure(g, "grass", 3, { x: 9, z: 7 })],
+  ["more land", (g) => expand(g)],
+  [
+    "a finished job",
+    (g) => {
+      g.keeper.task = {
+        kind: "clear",
+        target: { x: 2, z: 6 },
+        animal: 0,
+        route: [],
+        progress: 100,
+        carrying: "",
+      };
+      tick(g, 0.25);
+      expect(g.keeper.task).toBeNull();
+    },
+  ],
+  [
+    "droppings",
+    (g) => {
+      g.animals[0].digestion = 0.1;
+      tick(g, 0.25);
+      expect(tile(g, g.animals[0]).dirt).toBe(1);
+    },
+  ],
+  [
+    "litter",
+    (g) => {
+      const visitor = guest(g, 3, 4);
+      g.open = true;
+      g.time = 27;
+      visit(g, visitor, 0.25);
+      expect(g.tiles.some((t) => t.dirt > 0)).toBe(true);
+    },
+  ],
+])("%s is drawn at once", (_, change) => {
+  const g = createGame();
+  g.coins = 500;
+  g.stars = 3;
+  tile(g, { x: 2, z: 7 }).object = "";
+  const before = g.revision;
+  change(g);
+  expect(g.revision).toBeGreaterThan(before);
 });
