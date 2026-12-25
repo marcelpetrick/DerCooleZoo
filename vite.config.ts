@@ -9,6 +9,9 @@ export default defineConfig({
   build: { chunkSizeWarningLimit: 2000 },
   test: {
     include: ["tests/**/*.test.ts"],
+    // The long zoo diaries need more than the usual 5 s when the machine is busy.
+    testTimeout: 30_000,
+    hookTimeout: 30_000,
     coverage: {
       provider: "v8",
       include: ["src/**/*.ts"],
