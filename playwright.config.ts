@@ -8,8 +8,10 @@ export default defineConfig({
   fullyParallel: true,
   // Software WebGL competes for CPU; keep both browser engines responsive in CI.
   workers: 2,
-  timeout: 90000,
-  expect: { timeout: 10000 },
+  // Every click waits for a picture, and one picture in software WebGL can take
+  // seconds on a busy machine.
+  timeout: 300_000,
+  expect: { timeout: 30_000 },
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
     baseURL: origin,
