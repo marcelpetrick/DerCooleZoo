@@ -214,6 +214,10 @@ export function mount(root: HTMLElement, options: AppOptions = {}) {
       jobs.push([`job:clear:${weed.x},${weed.z}`, `🌱 ${tr("todo.clear")}`]);
     return jobs.slice(0, 5);
   }
+  function ticketAdvice(): string {
+    const fair = attractiveness(game);
+    return `${tr(game.ticket < fair ? "ui.priceCheap" : game.ticket === fair ? "ui.priceFair" : game.ticket <= fair * 1.5 ? "ui.priceHigh" : "ui.priceExpensive")} · ${tr("ui.recommended")}: ${fair} 🪙`;
+  }
   function title(key: string, icon: string, subtitle = "") {
     return `<div class="panel-heading"><span class="eyebrow">${tr("app.subtitle")}</span><h2>${icon} ${tr(key)}</h2>${subtitle ? `<p>${subtitle}</p>` : ""}</div>`;
   }
@@ -376,7 +380,7 @@ export function mount(root: HTMLElement, options: AppOptions = {}) {
       }
       const jobs = todo();
       panel.innerHTML += `<div class="todo"><h3>📋 ${tr("ui.todo")}</h3>${jobs.length ? jobs.map(([action, label]) => actionButton(action, label, 'class="todo-item"')).join("") : `<p>${tr("ui.allDone")}</p>`}</div>`;
-      panel.innerHTML += `<button class="primary gate-button" data-action="gate">${game.open ? "🚪 " + tr("ui.close") : "🎟️ " + tr("ui.open")}</button><div class="ticket"><label for="ticket">${tr("ui.ticket")} <strong id="ticket-price">${game.ticket} 🪙</strong></label><input id="ticket" data-input="ticket" type="range" min="1" max="20" value="${game.ticket}"/><p id="ticket-feedback">${tr(game.ticket < attractiveness(game) ? "ui.priceCheap" : game.ticket === attractiveness(game) ? "ui.priceFair" : game.ticket <= attractiveness(game) * 1.5 ? "ui.priceHigh" : "ui.priceExpensive")} · ${tr("ui.recommended")}: ${attractiveness(game)} 🪙</p></div>`;
+      panel.innerHTML += `<button class="primary gate-button" data-action="gate">${game.open ? "🚪 " + tr("ui.close") : "🎟️ " + tr("ui.open")}</button><div class="ticket"><label for="ticket">${tr("ui.ticket")} <strong id="ticket-price">${game.ticket} 🪙</strong></label><input id="ticket" data-input="ticket" type="range" min="1" max="20" value="${game.ticket}"/><p id="ticket-feedback">${ticketAdvice()}</p></div>`;
     }
     if (tab === "build") {
       panel.innerHTML =
@@ -531,8 +535,7 @@ export function mount(root: HTMLElement, options: AppOptions = {}) {
     const ticketPrice = root.querySelector("#ticket-price");
     if (ticketPrice) {
       ticketPrice.textContent = `${game.ticket} 🪙`;
-      root.querySelector("#ticket-feedback")!.textContent =
-        `${tr(game.ticket < attractiveness(game) ? "ui.priceCheap" : game.ticket === attractiveness(game) ? "ui.priceFair" : game.ticket <= attractiveness(game) * 1.5 ? "ui.priceHigh" : "ui.priceExpensive")} · ${tr("ui.recommended")}: ${attractiveness(game)} 🪙`;
+      root.querySelector("#ticket-feedback")!.textContent = ticketAdvice();
     }
     renderer.setPlacementMode(tool !== null);
     canvas.style.cursor = tool ? "crosshair" : "pointer";

@@ -22,8 +22,11 @@ export const inside = (p: Point, size: number): boolean =>
   p.z >= 0 &&
   p.x < size &&
   p.z < size;
-export const edgeKey = (a: Point, b: Point): string =>
-  [key(a), key(b)].sort().join("|");
+export const edgeKey = (a: Point, b: Point): string => {
+  const first = key(a),
+    second = key(b);
+  return first < second ? `${first}|${second}` : `${second}|${first}`;
+};
 export function pathfind(
   start: Point,
   target: Point,
@@ -63,14 +66,16 @@ export function enclosure(
   size: number,
   fences: Record<string, "fence" | "highfence" | "gate">,
 ): Point[] {
-  const visited = new Set([key(at)]);
+  // Numbers are much cheaper to remember than text; the border counts as well.
+  const cell = (p: Point) => (p.z + 1) * (size + 2) + p.x + 1;
+  const visited = new Set([cell(at)]);
   const region = [at];
   for (let i = 0; i < region.length; i++) {
     for (const n of neighbors(region[i])) {
       if (fences[edgeKey(region[i], n)]) continue;
       if (!inside(n, size)) return [];
-      if (!visited.has(key(n))) {
-        visited.add(key(n));
+      if (!visited.has(cell(n))) {
+        visited.add(cell(n));
         region.push(n);
       }
     }

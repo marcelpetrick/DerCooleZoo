@@ -5,15 +5,18 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { NullEngine } from "@babylonjs/core/Engines/nullEngine.js";
 import { mount } from "../src/app";
 import * as zooAudio from "../src/audio";
+import * as zooRules from "../src/game";
 import {
   addAnimal,
   adopt,
+  attractiveness,
   buildEnclosure,
   createGame,
   points,
   tile,
   type Visitor,
 } from "../src/game";
+import { t } from "../src/i18n";
 import { exportGame } from "../src/storage";
 const resources: ReturnType<typeof mount>[] = [];
 const engines: NullEngine[] = [];
@@ -227,4 +230,49 @@ test("playing children laugh at most every ten seconds, also after loading an ol
   g.time = 12;
   app.step(0);
   expect(laughs()).toBe(3);
+});
+
+describe("advice on the ticket price", () => {
+  /** A zoo worth four coins, so that one and a half times as much is a whole price. */
+  function worthFour() {
+    const zoo = setup();
+    const g = zoo.app.game;
+    const meadow = points(g).filter((p) => tile(g, p).object === "");
+    while (attractiveness(g) < 4) tile(g, meadow.pop()!).object = "bench";
+    expect(attractiveness(g)).toBe(4);
+    return zoo;
+  }
+  const advice = (root: HTMLElement) =>
+    root.querySelector("#ticket-feedback")!.textContent;
+
+  test.each([
+    [1, "ui.priceCheap"],
+    [3, "ui.priceCheap"],
+    [4, "ui.priceFair"],
+    [5, "ui.priceHigh"],
+    [6, "ui.priceHigh"],
+    [7, "ui.priceExpensive"],
+    [20, "ui.priceExpensive"],
+  ])("%i coins", (price, level) => {
+    const { root, app } = worthFour();
+    const expected = `${t("en", level)} · ${t("en", "ui.recommended")}: 4 🪙`;
+    // Moving the slider changes the open panel.
+    const slider = root.querySelector<HTMLInputElement>("#ticket")!;
+    slider.value = String(price);
+    slider.dispatchEvent(new Event("input", { bubbles: true }));
+    expect(app.game.ticket).toBe(price);
+    expect(advice(root)).toBe(expected);
+    // Opening the panel again writes it anew.
+    app.action("tab:build");
+    expect(root.querySelector("#ticket-feedback")).toBeNull();
+    app.action("tab:inspect");
+    expect(advice(root)).toBe(expected);
+  });
+
+  test("rates the zoo only once per picture", () => {
+    const { app } = worthFour();
+    const rating = vi.spyOn(zooRules, "attractiveness");
+    app.step(0);
+    expect(rating).toHaveBeenCalledTimes(1);
+  });
 });

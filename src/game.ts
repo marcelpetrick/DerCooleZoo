@@ -106,6 +106,16 @@ export function random(g: Game): number {
 export const tile = (g: Game, p: Point): Tile => g.tiles[p.z * g.size + p.x];
 export const points = (g: Game): Point[] =>
   g.tiles.map((_, i) => ({ x: i % g.size, z: Math.floor(i / g.size) }));
+/** The tiles within a few steps of a point, in the order of points(). */
+export const nearby = (g: Game, at: Point, steps: number): Point[] => {
+  const result: Point[] = [];
+  for (let z = at.z - steps; z <= at.z + steps; z++)
+    for (let x = at.x - steps; x <= at.x + steps; x++) {
+      const p = { x, z };
+      if (inside(p, g.size) && distance(p, at) <= steps) result.push(p);
+    }
+  return result;
+};
 export const isPath = (g: Game, p: Point): boolean =>
   inside(p, g.size) &&
   ["path", "stonepath", "woodpath", "familypath", "entrance"].includes(
@@ -228,6 +238,7 @@ export function addAnimal(g: Game, id: string, p: Point): void {
 export function habitat(
   g: Game,
   a: Animal,
+  area = enclosure(a, g.size, g.fences),
 ): Record<
   | "space"
   | "terrain"
@@ -239,8 +250,7 @@ export function habitat(
   | "rocks",
   boolean
 > {
-  const s = getSpecies(a.species),
-    area = enclosure(a, g.size, g.fences);
+  const s = getSpecies(a.species);
   const cells = area.map((p) => tile(g, p));
   const preferred = cells.filter(
     (t) =>
@@ -286,13 +296,11 @@ export function habitat(
   };
 }
 export function welfare(g: Game, a: Animal): number {
-  const h = habitat(g, a);
+  const area = enclosure(a, g.size, g.fences);
+  const h = habitat(g, a, area);
   const quality =
     Object.values(h).filter(Boolean).length / Object.keys(h).length;
-  const dirt = enclosure(a, g.size, g.fences).reduce(
-    (sum, p) => sum + tile(g, p).dirt,
-    0,
-  );
+  const dirt = area.reduce((sum, p) => sum + tile(g, p).dirt, 0);
   return clamp(
     ((a.hunger + a.water + a.joy) / 3) * (0.5 + quality * 0.5) - dirt * 3,
   );
@@ -1039,7 +1047,7 @@ export function visit(
     v.activity = "walk";
     return;
   }
-  const around = points(g).filter((p) => distance(p, v) <= 2);
+  const around = nearby(g, v, 2);
   const amenity = around.map((p) => tile(g, p).object);
   const rest = amenity.some((id) =>
     buildings.some((b) => b.id === id && b.kind === "rest"),
