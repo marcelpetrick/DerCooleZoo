@@ -8,7 +8,8 @@
  *
  * score = killed / all mutants
  *
- * Raw counts are added before dividing. Only a failed test detects a mutant.
+ * Raw counts are added before dividing. Only a failed test detects a mutant, and
+ * a test that merely ran into Vitest's time limit counts as a timeout.
  * Timeouts and mutants without a test result (runtime error, compile error,
  * ignored) count against the score, which is stricter than Stryker's own formula:
  * neither a crashing test runner nor an ignored mutant can raise it. The result is
@@ -38,6 +39,14 @@ const COLUMNS = /** @type {const} */ ({
  *   location: { start: { line: number, column: number }, end: object } }} Mutant
  * @typedef {{ files: Record<string, { mutants: Mutant[] }> }} Report
  */
+
+/** Vitest's message for a test or hook that took too long; Stryker calls it killed. */
+const TIME_LIMIT = /^(Test|Hook) timed out in \d+ms/;
+/** @param {Mutant} mutant */
+const statusOf = ({ status, statusReason }) =>
+  status === "Killed" && TIME_LIMIT.test(statusReason ?? "")
+    ? "Timeout"
+    : status;
 
 /** @param {string} file @param {Mutant} mutant */
 const identify = (file, mutant) =>
@@ -88,8 +97,9 @@ export function summarize(reports, shards = reports.length) {
     if (results.length !== 1 && !ignored)
       throw new Error(`Tested ${results.length} times instead of once: ${id}`);
     const [mutant] = results;
-    const column = COLUMNS[mutant.status];
-    if (!column) throw new Error(`Unfinished mutant (${mutant.status}): ${id}`);
+    const status = statusOf(mutant);
+    const column = COLUMNS[status];
+    if (!column) throw new Error(`Unfinished mutant (${status}): ${id}`);
     files[file] ??= empty();
     total[column]++;
     files[file][column]++;
@@ -99,7 +109,7 @@ export function summarize(reports, shards = reports.length) {
         line: mutant.location.start.line,
         mutator: mutant.mutatorName,
         replacement: mutant.replacement ?? "",
-        status: mutant.status,
+        status,
       });
   }
   return { ...rate(total), files: mapValues(files, rate), undetected };

@@ -123,6 +123,26 @@ describe("mutation score", () => {
     }
   });
 
+  test("counts a test that ran out of time as a timeout, not as a detected mutant", () => {
+    const summary = summarize([
+      report(
+        mutant(
+          1,
+          "Killed",
+          "Test timed out in 30000ms.\nIf this is a long test",
+        ),
+        mutant(2, "Killed", "Hook timed out in 30000ms."),
+        mutant(3, "Killed", "expected 'Test timed out in 5ms' to be ''"),
+        mutant(4),
+      ),
+    ]);
+    expect(summary).toMatchObject({ killed: 2, timedOut: 2, score: 50 });
+    expect(summary.undetected.map((m) => m.status)).toEqual([
+      "Timeout",
+      "Timeout",
+    ]);
+  });
+
   test("counts an ignored mutant once although every shard reports it", () => {
     const ignored = mutant(1, "Ignored", "Ignored in the source");
     expect(
