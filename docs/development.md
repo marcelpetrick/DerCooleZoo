@@ -132,10 +132,18 @@ When all of them succeed on `main`, the pipeline publishes:
    revision OCI labels, provenance, and an SBOM. It then pulls the immutable commit
    tag and runs the same container smoke test against the published image.
 
-Pages and GHCR jobs run only on `main`, never for pull requests. Workflow
-concurrency cancels obsolete runs for the same branch. Verification has a timeout
-and does not require any application secrets. The image job alone receives
-`packages: write`; the Pages job alone receives Pages and OIDC permissions.
+Pages and GHCR jobs run only on `main`, never for pull requests. A new push cancels
+the older run of a pull request, but runs on `main` are never cancelled: every
+push there is verified completely. Because an older run can end after a newer one,
+both jobs run `scripts/check-newest.sh` directly before publishing. If `main` has a
+newer commit by then, they publish nothing and the run shows a notice. After several
+pushes in a row, only the newest commit gets a website and an image; the versions in
+between have no image tag. If the newest commit fails a gate, the last published
+version stays online.
+
+Verification has a timeout and does not require any application secrets. The image
+job alone receives `packages: write`; the Pages job alone receives Pages and OIDC
+permissions.
 
 The repository's Pages build source must be **GitHub Actions**. The deployment URL
 is <https://marcelpetrick.github.io/DerCooleZoo/>. Relative Vite asset URLs permit

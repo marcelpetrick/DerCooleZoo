@@ -192,8 +192,8 @@ registry login; anonymous access was verified for version `0.3.1`.
 ## GitHub Pages and releases
 
 Every push to `main` runs the same `localPipeline.sh` used locally, plus the
-mutation tests. Only when all of it succeeds are the website and the container
-image published. Pull requests run `localPipeline.sh` without publishing. A manual workflow run can
+mutation tests. Only when all of it succeeds, and `main` has no newer commit by then,
+are the website and the container image published. Pull requests run `localPipeline.sh` without publishing. A manual workflow run can
 repeat verification and publication for `main`.
 
 The tested `dist/` artifact is deployed to
