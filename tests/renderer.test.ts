@@ -535,10 +535,9 @@ test("walking uses elapsed time, swings limbs gently and eases to a standstill",
     const leg = a.getChildMeshes().find((mesh) => mesh.name === "person-leg")!;
     expect(Math.abs(leg.rotation.x)).toBeGreaterThan(0.01);
     const swing = Math.abs(leg.rotation.x);
-    for (let frame = 7; frame < 120; frame++) {
-      now = (frame * 1000) / 60;
-      fast.renderer.render();
-    }
+    // Motion smoothing integrates at most 50 ms per frame, so these steps cover
+    // the same two seconds as 60 fps with a third of the full-scene renders.
+    for (now = 150; now <= 2000; now += 50) fast.renderer.render();
     expect(a.position.x).toBeCloseTo(2, 6);
     expect(Math.abs(leg.rotation.x)).toBeLessThan(swing / 10);
     expect(a.position.y).toBeLessThan(0.002);

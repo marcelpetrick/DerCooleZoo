@@ -341,9 +341,12 @@ describe("playable interface wired to real simulation and renderer", () => {
     resources.push(app);
     callbacks.shift()!(performance.now() + 100);
     app.action("start");
-    for (let i = 1; i <= 110; i++)
-      callbacks.shift()!(performance.now() + i * 100);
-    expect(app.game.time).toBeGreaterThan(0);
+    // One-second frames are the longest the loop accepts, so eleven of them
+    // cover eleven seconds without a hundred redundant full-scene renders.
+    for (let i = 1; i <= 11; i++)
+      callbacks.shift()!(performance.now() + i * 1000);
+    expect(app.game.time).toBeGreaterThan(10);
+    expect(app.game.time).toBeLessThanOrEqual(11);
     window.dispatchEvent(new Event("pagehide"));
     expect(root.querySelector("#save-status")!.textContent).toContain("saved");
     app.dispose();
