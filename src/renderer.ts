@@ -10,6 +10,9 @@ import { Color3, Color4 } from "@babylonjs/core/Maths/math.color.js";
 import { HemisphericLight } from "@babylonjs/core/Lights/hemisphericLight.js";
 import { DirectionalLight } from "@babylonjs/core/Lights/directionalLight.js";
 import { MeshBuilder } from "@babylonjs/core/Meshes/meshBuilder.js";
+import type { AbstractMesh } from "@babylonjs/core/Meshes/abstractMesh.js";
+// Adds createInstance() to meshes; granular imports register it separately.
+import "@babylonjs/core/Meshes/instancedMesh.js";
 import { Mesh } from "@babylonjs/core/Meshes/mesh.js";
 import { VertexData } from "@babylonjs/core/Meshes/mesh.vertexData.js";
 import { TransformNode } from "@babylonjs/core/Meshes/transformNode.js";
@@ -39,13 +42,13 @@ export interface ZooRenderer {
 }
 interface Figure {
   node: TransformNode;
-  head: Mesh;
-  carry: Mesh;
+  head: AbstractMesh;
+  carry: AbstractMesh;
   bubble: TransformNode;
   bubbleKind: string;
   bubbleHeight: number;
   signature: string;
-  limbs: Mesh[];
+  limbs: AbstractMesh[];
   walkBlend: number;
   logical: Point;
   lane: Point;
@@ -123,6 +126,49 @@ export function createRenderer(
     }
     return materials.get(color)!;
   }
+  const templates = new Map<string, Mesh>();
+  /**
+   * Every part is an instance of one hidden template per shape and colour. The
+   * whole zoo then needs one draw call per template instead of one per part.
+   */
+  function part(
+    kind: "box" | "sphere" | "cylinder" | "rugged",
+    name: string,
+    color: string,
+  ): AbstractMesh {
+    const id = `template-${kind}-${color}`;
+    let source = templates.get(id);
+    if (!source) {
+      const options = {
+        size: 1,
+        diameter: 1,
+        height: 1,
+        segments: 8,
+        tessellation: 10,
+      };
+      source =
+        kind === "box"
+          ? MeshBuilder.CreateBox(id, options, scene)
+          : kind === "sphere"
+            ? MeshBuilder.CreateSphere(id, options, scene)
+            : kind === "cylinder"
+              ? MeshBuilder.CreateCylinder(id, options, scene)
+              : MeshBuilder.CreateIcoSphere(
+                  id,
+                  { radius: 0.5, subdivisions: 1, flat: true },
+                  scene,
+                );
+      source.material = material(color);
+      source.isVisible = false;
+      source.isPickable = false;
+      // The light shader takes its correction for stretched shapes from the
+      // template, so the template itself has to be a stretched one.
+      source.scaling.y = 0.5;
+      source.computeWorldMatrix(true);
+      templates.set(id, source);
+    }
+    return source.createInstance(name);
+  }
   function shape(
     kind: "box" | "sphere" | "cylinder",
     parent: TransformNode,
@@ -131,24 +177,11 @@ export function createRenderer(
     pos: number[],
     scale: number[],
     at: Point,
-  ): Mesh {
-    const options = {
-      size: 1,
-      diameter: 1,
-      height: 1,
-      segments: 8,
-      tessellation: 10,
-    };
-    const m =
-      kind === "box"
-        ? MeshBuilder.CreateBox(name, options, scene)
-        : kind === "sphere"
-          ? MeshBuilder.CreateSphere(name, options, scene)
-          : MeshBuilder.CreateCylinder(name, options, scene);
+  ): AbstractMesh {
+    const m = part(kind, name, color);
     m.parent = parent;
     m.position.set(pos[0], pos[1], pos[2]);
     m.scaling.set(scale[0], scale[1], scale[2]);
-    m.material = material(color);
     m.metadata = { tile: { x: at.x, z: at.z } };
     return m;
   }
@@ -159,7 +192,7 @@ export function createRenderer(
     pos: number[],
     scale: number[],
     at: Point,
-  ): Mesh {
+  ): AbstractMesh {
     return shape("box", parent, name, color, pos, scale, at);
   }
   function ball(
@@ -169,7 +202,7 @@ export function createRenderer(
     pos: number[],
     scale: number[],
     at: Point,
-  ): Mesh {
+  ): AbstractMesh {
     return shape("sphere", parent, name, color, pos, scale, at);
   }
   function pole(
@@ -179,7 +212,7 @@ export function createRenderer(
     pos: number[],
     scale: number[],
     at: Point,
-  ): Mesh {
+  ): AbstractMesh {
     return shape("cylinder", parent, name, color, pos, scale, at);
   }
   function rugged(
@@ -189,17 +222,12 @@ export function createRenderer(
     pos: number[],
     scale: number[],
     at: Point,
-  ): Mesh {
-    const mesh = MeshBuilder.CreateIcoSphere(
-      name,
-      { radius: 0.5, subdivisions: 1, flat: true },
-      scene,
-    );
+  ): AbstractMesh {
+    const mesh = part("rugged", name, color);
     mesh.parent = parent;
     mesh.position.set(pos[0], pos[1], pos[2]);
     mesh.scaling.set(scale[0], scale[1], scale[2]);
     mesh.rotation.set(0.12 * (at.x % 3), at.z * 0.47, 0.13 * (at.z % 2));
-    mesh.material = material(color);
     mesh.metadata = { tile: { x: at.x, z: at.z } };
     return mesh;
   }
@@ -1184,9 +1212,7 @@ export function createRenderer(
       bubbleKind: "",
       bubbleHeight: tall ? 1.95 : 1.5,
       signature: "",
-      limbs: node
-        .getChildMeshes()
-        .filter((mesh) => mesh.name === "animal-leg") as Mesh[],
+      limbs: node.getChildMeshes().filter((mesh) => mesh.name === "animal-leg"),
       walkBlend: 0,
       logical: { ...at },
       lane: { x: 0, z: 0 },
@@ -1347,7 +1373,7 @@ export function createRenderer(
         .getChildMeshes()
         .filter(
           (mesh) => mesh.name === "person-leg" || mesh.name === "person-arm",
-        ) as Mesh[],
+        ),
       walkBlend: 0,
       logical: { ...at },
       lane: { x: 0, z: 0 },
@@ -1484,6 +1510,8 @@ export function createRenderer(
         }
       }
     }
+    // Land, buildings and fences stand still until the next rebuild.
+    for (const mesh of world.getChildMeshes()) mesh.freezeWorldMatrix();
     reconcileFigures();
     if (size === -1) {
       const focus = Math.min(center, 4.5);
